@@ -11,6 +11,20 @@ import pypdf
 FINAL = Path('/home/claude/final')
 V2 = Path('/home/claude/v2')
 FICHES = Path('/home/claude/fiches/out')
+ANNEXES_DIR = Path('/home/claude/final/annexes')
+# Documents complémentaires rattachés à un chapitre : livre -> [(texte contenu dans le titre du chapitre, fichier, libellé)]
+ANNEXES = {
+    'tp-courants-faibles': [('Mesure, signaux et filtre RC', 'bilan-rc-bode.pdf', 'Bilan PSpice : circuit RC et Bode (PDF)')],
+}
+
+
+def poser_annexes(ident, chapitres, d):
+    """Copie les annexes d'un livre dans docs/<livre>/ et les rattache à leur chapitre."""
+    for motif, fichier, libelle in ANNEXES.get(ident, []):
+        shutil.copy(ANNEXES_DIR / fichier, d / fichier)
+        for c in chapitres:
+            if motif in c['titre']:
+                c.setdefault('annexes', []).append({'titre': libelle, 'pdf': f'docs/{ident}/{fichier}'})
 SITE = Path(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/site')
 
 MATIERES = [
@@ -26,7 +40,7 @@ LIVRES = [
     (2, 'metrologie-circuits-puissance', 'electricite', 'Métrologie et circuits de puissance',
      "Unités et incertitudes, instruments et mesures électriques, puissance en monophasé et systèmes triphasés."),
     (16, 'tp-courants-faibles', 'electricite', "TP de circuits (courants faibles) : consignes et préparations",
-     "Consignes de la salle de TP et mode d'emploi des appareils (GBF, oscilloscope, multimètre), prise en main de PLECS et PSpice, puis pour chaque TP (simulation RLC, instrumentation et ordre 1, bobine réelle) : ce qu'il faut préparer, la théorie, les réglages et les résultats attendus chiffrés."),
+     "Consignes de la salle de TP et mode d'emploi des appareils (GBF, oscilloscope, multimètre), prise en main de PLECS et PSpice, puis pour chaque TP (simulation RLC, instrumentation et ordre 1, bobine réelle) : ce qu'il faut préparer, la théorie, les réglages et les résultats attendus chiffrés. Compte rendu de la séance mesure, signaux et filtre RC, avec son bilan PSpice."),
     ('4a', 'logique-combinatoire', 'numerique', 'Logique combinatoire',
      "Conception des systèmes logiques, partie I : algèbre de Boole, tables de vérité, Karnaugh, états indéterminés ; codage et numération binaire (complément à 2, virgule fixe et flottante, codes)."),
     ('4b', 'logique-sequentielle', 'numerique', 'Logique séquentielle',
@@ -148,6 +162,7 @@ def texte_seul(s, L, avertir):
     s = re.sub(r'\\pr\{', r'\\prx{', s)
     for _ in range(6):  # commandes imbriquées : de l'intérieur vers l'extérieur
         avant = s
+        s = re.sub(r'\\href\{([^{}]*)\}\{([^{}]*)\}', r'<a href="\1" target="_blank" rel="noopener">\2</a>', s)
         s = re.sub(r'\\prx\{([^{}]*)\}', r'<span class="pr">«&#8239;\1&#8239;»</span>', s)
         for c, t in SIMPLES.items():
             fin = t.split()[0]
@@ -286,6 +301,7 @@ def main():
             with open(d / f"chapitre-{c['n']:02d}.pdf", 'wb') as f:
                 w.write(f)
             c['pdf'] = f"docs/{ident}/chapitre-{c['n']:02d}.pdf"
+        poser_annexes(ident, chapitres, d)
         fiche = None
         if (FICHES / f'{ident}.pdf').exists():
             shutil.copy(FICHES / f'{ident}.pdf', d / 'fiche-revision.pdf')

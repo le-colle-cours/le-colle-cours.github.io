@@ -516,8 +516,8 @@ window.LC = {
    "id": "tp-courants-faibles",
    "matiere": "electricite",
    "titre": "TP de circuits (courants faibles) : consignes et préparations",
-   "description": "Consignes de la salle de TP et mode d'emploi des appareils (GBF, oscilloscope, multimètre), prise en main de PLECS et PSpice, puis pour chaque TP (simulation RLC, instrumentation et ordre 1, bobine réelle) : ce qu'il faut préparer, la théorie, les réglages et les résultats attendus chiffrés.",
-   "pages": 36,
+   "description": "Consignes de la salle de TP et mode d'emploi des appareils (GBF, oscilloscope, multimètre), prise en main de PLECS et PSpice, puis pour chaque TP (simulation RLC, instrumentation et ordre 1, bobine réelle) : ce qu'il faut préparer, la théorie, les réglages et les résultats attendus chiffrés. Compte rendu de la séance mesure, signaux et filtre RC, avec son bilan PSpice.",
+   "pages": 40,
    "pdf": "docs/tp-courants-faibles.pdf",
    "fiche": "docs/tp-courants-faibles/fiche-revision.pdf",
    "chapitres": [
@@ -693,7 +693,7 @@ window.LC = {
      "titre": "TP1 — Prise en main de PLECS et PSpice",
      "intro": "Ce premier TP se fait entièrement en simulation. On y étudie le circuit RLC série sous deux angles : comme <em>filtre</em> passe-bas du second ordre (PLECS), puis comme <em>impédance</em> qui présente une résonance (PSpice). La partie « pour aller plus loin » explique pourquoi un oscilloscope perturbe une mesure et comment une sonde passive compensée corrige ce défaut.",
      "objectifs": "<ul><li>Simuler un circuit quelconque : réponse temporelle, fréquentielle, analyse paramétrique.</li><li>Distinguer, pour un filtre d'ordre 2, la coupure à §I-3dB, la fréquence propre et la fréquence du maximum de gain.</li><li>Connaître les propriétés d'une impédance à la résonance.</li><li>Comprendre et régler une sonde passive compensée.</li></ul>",
-     "prerequis": "Chapitres 2 et 3 ; annexe du chapitre 7.",
+     "prerequis": "Chapitres 2 et 3 ; annexe du chapitre 8.",
      "essentiel": "",
      "debut": 16,
      "fin": 24,
@@ -758,82 +758,119 @@ window.LC = {
     },
     {
      "n": 6,
+     "titre": "Bilan — Mesure, signaux et filtre RC",
+     "intro": "Compte rendu court de la séance : pour chaque partie, ce qu'on a fait, comment, pourquoi, et ce qu'il faut en retenir. La simulation PSpice du filtre RC est détaillée dans un bilan séparé de cinq pages (procédure complète, diagrammes de Bode tracés, réponses justifiées) : <a href=\"https://le-colle-cours.github.io/docs/tp-courants-faibles/bilan-rc-bode.pdf\" target=\"_blank\" rel=\"noopener\"><span>bilan RC et Bode sous PSpice (PDF)</span></a>.",
+     "objectifs": "<ul><li>Comprendre pourquoi un voltmètre peut fausser une mesure, et estimer sa résistance d'entrée.</li><li>Calculer valeur moyenne et valeur efficace d'une sinusoïde, d'une sinusoïde décalée et d'un créneau.</li><li>Mesurer $\\tau$ et $f_0$ d'un RC, et vérifier leur cohérence.</li><li>Simuler un RC sous PSpice et exploiter son diagramme de Bode.</li></ul>",
+     "prerequis": "Chapitres 3 et 5.",
+     "essentiel": "",
+     "debut": 30,
+     "fin": 33,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Mesure au voltmètre : la résistance d'entrée",
+       "page": 30
+      },
+      {
+       "titre": "Valeur moyenne et valeur efficace",
+       "page": 31
+      },
+      {
+       "titre": "Rappels sur le RC du premier ordre",
+       "page": 31
+      },
+      {
+       "titre": "Simulation PSpice du filtre RC",
+       "page": 32
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp-courants-faibles/chapitre-06.pdf",
+     "annexes": [
+      {
+       "titre": "Bilan PSpice : circuit RC et Bode (PDF)",
+       "pdf": "docs/tp-courants-faibles/bilan-rc-bode.pdf"
+      }
+     ]
+    },
+    {
+     "n": 7,
      "titre": "TP3 — Caractérisation d'une bobine réelle",
      "intro": "Une bobine réelle n'est pas une inductance pure : son fil a une résistance $R_L$, et ses spires forment entre elles une petite capacité $C_L$. Ce TP réutilise les méthodes des TP1 et TP2 (résonance, réponse indicielle, Bode) pour <em>mesurer</em> $R_L$, $L$ et $C_L$, puis montre l'effet de $R_L$ sur un filtre passe-haut.",
      "objectifs": "<ul><li>Choisir une méthode de mesure temporelle ou fréquentielle adaptée à la grandeur cherchée.</li><li>Mesurer $R_L$ (résonance, continu), $L$ (réponse indicielle) et $C_L$ (filtre réjecteur).</li><li>Expliquer les conséquences de la non-idéalité de la bobine sur un montage.</li></ul>",
      "prerequis": "TP1 (résonance, second ordre) et TP2 (Bode, temps de montée) : chapitres 4 et 5.",
      "essentiel": "",
-     "debut": 30,
-     "fin": 34,
+     "debut": 34,
+     "fin": 38,
      "partie": null,
      "sections": [
       {
        "titre": "À préparer : la bobine réelle",
-       "page": 30
+       "page": 34
       },
       {
        "titre": "Pendant la séance : mesurer RL",
-       "page": 31
+       "page": 35
       },
       {
        "titre": "Pendant la séance : mesurer L",
-       "page": 32
+       "page": 36
       },
       {
        "titre": "Pendant la séance : la bobine dans un filtre passe-haut",
-       "page": 33
+       "page": 37
       },
       {
        "titre": "Pour aller plus loin : mesurer CL",
-       "page": 34
+       "page": 38
       },
       {
        "titre": "Ce qui est évalué",
-       "page": 34
-      }
-     ],
-     "methodes": [
-      {
-       "num": "6.1",
-       "titre": "Mesurer $R_L$ à la résonance",
-       "page": 32
-      },
-      {
-       "num": "6.2",
-       "titre": "Mesurer $L$ par la réponse indicielle",
-       "page": 33
-      }
-     ],
-     "pdf": "docs/tp-courants-faibles/chapitre-06.pdf"
-    },
-    {
-     "n": 7,
-     "titre": "Annexe : fonctions de transfert du second ordre",
-     "intro": "Les quatre filtres du second ordre partagent le même dénominateur ; seul le numérateur change. Cette annexe donne les formes standards et les résultats à connaître pour caractériser un filtre à partir de ses mesures.",
-     "objectifs": "<ul><li>Reconnaître les formes standards passe-bas, passe-haut, passe-bande, coupe-bande.</li><li>Relier $m$ et $Q$ à l'allure du Bode : maximum, coupure, bande passante.</li></ul>",
-     "prerequis": "Diagrammes de Bode d'ordre 1.",
-     "essentiel": "",
-     "debut": 35,
-     "fin": 36,
-     "partie": null,
-     "sections": [
-      {
-       "titre": "Dénominateur commun",
-       "page": 35
-      },
-      {
-       "titre": "Les quatre filtres",
-       "page": 35
+       "page": 38
       }
      ],
      "methodes": [
       {
        "num": "7.1",
-       "titre": "Caractériser un filtre du second ordre à partir de mesures",
+       "titre": "Mesurer $R_L$ à la résonance",
        "page": 36
+      },
+      {
+       "num": "7.2",
+       "titre": "Mesurer $L$ par la réponse indicielle",
+       "page": 37
       }
      ],
      "pdf": "docs/tp-courants-faibles/chapitre-07.pdf"
+    },
+    {
+     "n": 8,
+     "titre": "Annexe : fonctions de transfert du second ordre",
+     "intro": "Les quatre filtres du second ordre partagent le même dénominateur ; seul le numérateur change. Cette annexe donne les formes standards et les résultats à connaître pour caractériser un filtre à partir de ses mesures.",
+     "objectifs": "<ul><li>Reconnaître les formes standards passe-bas, passe-haut, passe-bande, coupe-bande.</li><li>Relier $m$ et $Q$ à l'allure du Bode : maximum, coupure, bande passante.</li></ul>",
+     "prerequis": "Diagrammes de Bode d'ordre 1.",
+     "essentiel": "",
+     "debut": 39,
+     "fin": 40,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Dénominateur commun",
+       "page": 39
+      },
+      {
+       "titre": "Les quatre filtres",
+       "page": 39
+      }
+     ],
+     "methodes": [
+      {
+       "num": "8.1",
+       "titre": "Caractériser un filtre du second ordre à partir de mesures",
+       "page": 40
+      }
+     ],
+     "pdf": "docs/tp-courants-faibles/chapitre-08.pdf"
     }
    ]
   },
