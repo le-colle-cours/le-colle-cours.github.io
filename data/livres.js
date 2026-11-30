@@ -517,7 +517,7 @@ window.LC = {
    "matiere": "electricite",
    "titre": "TP de circuits (courants faibles) : consignes et préparations",
    "description": "Consignes de la salle de TP et mode d'emploi des appareils (GBF, oscilloscope, multimètre), prise en main de PLECS et PSpice, puis pour chaque TP (simulation RLC, instrumentation et ordre 1, bobine réelle) : ce qu'il faut préparer, la théorie, les réglages et les résultats attendus chiffrés. Compte rendu de la séance mesure, signaux et filtre RC, avec son bilan PSpice.",
-   "pages": 44,
+   "pages": 46,
    "pdf": "docs/tp-courants-faibles.pdf",
    "fiche": "docs/tp-courants-faibles/fiche-revision.pdf",
    "chapitres": [
@@ -696,7 +696,7 @@ window.LC = {
      "prerequis": "Chapitres 2 et 3 ; annexe du chapitre 8.",
      "essentiel": "",
      "debut": 17,
-     "fin": 25,
+     "fin": 26,
      "partie": null,
      "sections": [
       {
@@ -705,7 +705,7 @@ window.LC = {
       },
       {
        "titre": "Pendant la séance : simulations PLECS",
-       "page": 20
+       "page": 19
       },
       {
        "titre": "PSpice : impédance du RLC série et résonance",
@@ -717,11 +717,11 @@ window.LC = {
       },
       {
        "titre": "Sonde passive : pont diviseur compensé",
-       "page": 23
+       "page": 24
       },
       {
        "titre": "Bilan à savoir (réutilisé au TP3)",
-       "page": 25
+       "page": 26
       }
      ],
      "methodes": [],
@@ -734,13 +734,13 @@ window.LC = {
      "objectifs": "<ul><li>Utiliser les appareils de la salle, sans « autoscale ».</li><li>Mesurer une fréquence de coupure à §I-3dB et un déphasage ; relever un diagramme de Bode.</li><li>Distinguer régime transitoire et régime permanent ; mesurer une constante de temps et un temps de montée.</li><li>Lire un Bode pour prévoir la réponse à un signal donné ; utiliser la FFT de l'oscilloscope.</li></ul>",
      "prerequis": "Chapitre 1.",
      "essentiel": "",
-     "debut": 26,
-     "fin": 31,
+     "debut": 27,
+     "fin": 33,
      "partie": null,
      "sections": [
       {
        "titre": "À préparer : la théorie utile",
-       "page": 26
+       "page": 27
       },
       {
        "titre": "Pendant la séance",
@@ -751,7 +751,7 @@ window.LC = {
       {
        "num": "5.1",
        "titre": "Relever le Bode d'un système d'ordre 1",
-       "page": 30
+       "page": 31
       }
      ],
      "pdf": "docs/tp-courants-faibles/chapitre-05.pdf"
@@ -763,25 +763,25 @@ window.LC = {
      "objectifs": "<ul><li>Comprendre pourquoi un voltmètre peut fausser une mesure, et estimer sa résistance d'entrée.</li><li>Calculer valeur moyenne et valeur efficace d'une sinusoïde, d'une sinusoïde décalée et d'un créneau.</li><li>Mesurer $\\tau$ et $f_0$ d'un RC, et vérifier leur cohérence.</li><li>Simuler un RC sous PSpice et exploiter son diagramme de Bode.</li></ul>",
      "prerequis": "Chapitres 3 et 5.",
      "essentiel": "",
-     "debut": 32,
-     "fin": 36,
+     "debut": 34,
+     "fin": 37,
      "partie": null,
      "sections": [
       {
        "titre": "Mesure au voltmètre : la résistance d'entrée",
-       "page": 32
+       "page": 34
       },
       {
        "titre": "Valeur moyenne et valeur efficace",
-       "page": 33
+       "page": 35
       },
       {
        "titre": "Rappels sur le RC du premier ordre",
-       "page": 34
+       "page": 36
       },
       {
        "titre": "Simulation PSpice du filtre RC",
-       "page": 34
+       "page": 36
       }
      ],
      "methodes": [],
@@ -800,45 +800,45 @@ window.LC = {
      "objectifs": "<ul><li>Choisir une méthode de mesure temporelle ou fréquentielle adaptée à la grandeur cherchée.</li><li>Mesurer $R_L$ (résonance, continu), $L$ (réponse indicielle) et $C_L$ (filtre réjecteur).</li><li>Expliquer les conséquences de la non-idéalité de la bobine sur un montage.</li></ul>",
      "prerequis": "TP1 (résonance, second ordre) et TP2 (Bode, temps de montée) : chapitres 4 et 5.",
      "essentiel": "",
-     "debut": 37,
-     "fin": 42,
+     "debut": 38,
+     "fin": 44,
      "partie": null,
      "sections": [
       {
        "titre": "À préparer : la bobine réelle",
-       "page": 37
-      },
-      {
-       "titre": "Pendant la séance : mesurer RL",
        "page": 38
       },
       {
-       "titre": "Pendant la séance : mesurer L",
+       "titre": "Pendant la séance : mesurer RL",
        "page": 39
       },
       {
-       "titre": "Pendant la séance : la bobine dans un filtre passe-haut",
-       "page": 40
-      },
-      {
-       "titre": "Pour aller plus loin : mesurer CL",
+       "titre": "Pendant la séance : mesurer L",
        "page": 41
       },
       {
-       "titre": "Ce qui est évalué",
+       "titre": "Pendant la séance : la bobine dans un filtre passe-haut",
        "page": 42
+      },
+      {
+       "titre": "Pour aller plus loin : mesurer CL",
+       "page": 43
+      },
+      {
+       "titre": "Ce qui est évalué",
+       "page": 43
       }
      ],
      "methodes": [
       {
        "num": "7.1",
        "titre": "Mesurer $R_L$ à la résonance",
-       "page": 39
+       "page": 40
       },
       {
        "num": "7.2",
        "titre": "Mesurer $L$ par la réponse indicielle",
-       "page": 40
+       "page": 41
       }
      ],
      "pdf": "docs/tp-courants-faibles/chapitre-07.pdf"
@@ -850,24 +850,24 @@ window.LC = {
      "objectifs": "<ul><li>Reconnaître les formes standards passe-bas, passe-haut, passe-bande, coupe-bande.</li><li>Relier $m$ et $Q$ à l'allure du Bode : maximum, coupure, bande passante.</li></ul>",
      "prerequis": "Diagrammes de Bode d'ordre 1.",
      "essentiel": "",
-     "debut": 43,
-     "fin": 44,
+     "debut": 45,
+     "fin": 46,
      "partie": null,
      "sections": [
       {
        "titre": "Dénominateur commun",
-       "page": 43
+       "page": 45
       },
       {
        "titre": "Les quatre filtres",
-       "page": 43
+       "page": 45
       }
      ],
      "methodes": [
       {
        "num": "8.1",
        "titre": "Caractériser un filtre du second ordre à partir de mesures",
-       "page": 44
+       "page": 46
       }
      ],
      "pdf": "docs/tp-courants-faibles/chapitre-08.pdf"
