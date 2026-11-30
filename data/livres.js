@@ -1400,7 +1400,7 @@ window.LC = {
    "matiere": "numerique",
    "titre": "BE de logique : l'armoire à vidéoprojecteurs",
    "description": "Compte rendu illustré des séances 1 à 3 (MA7, MCV, MD20, MA20), préparation détaillée des séances 4 à 6 (MCC, chef d'orchestre), fiche de synthèse et boîte à outils Quartus : composants, bus, constantes, bascules, compilation, recherche de pannes.",
-   "pages": 36,
+   "pages": 38,
    "pdf": "docs/be-logique-armoire.pdf",
    "fiche": null,
    "chapitres": [
@@ -1491,9 +1491,9 @@ window.LC = {
      "intro": "Le bloc BGC laisse 20 s à l'utilisateur pour taper le code <strong>« 31 »</strong> avec les boutons. Il réutilise MD20 et MA20 ; le seul module nouveau est MCC, une machine d'états codée cette fois en binaire.",
      "objectifs": "<ul><li>Traduire le cahier des charges du code en machine d'états.</li><li>La synthétiser avec des bascules D (codage binaire naturel).</li><li>Assembler et tester le bloc BGC complet.</li></ul>",
      "prerequis": "Séances 2 et 3.",
-     "essentiel": "<ul><li>MCC : 5 états ($E_0$ attente, $E_1$ « 3 », $E_2$ attente, $E_3$ OK, $E_4$ erreur), codés en binaire sur 3 <code>dffe</code>.</li><li>Chaque appui mène à un état qui attend le relâchement : pas besoin de détecteur de front.</li><li>$D_1 = \\nb{Q_1}Q_0R + Q_1\\nb{Q_0}\\,\\nb{T_2}\\,\\nb{T_3} + Q_1Q_0$, etc. ; <code>CODE_OK</code> $=Q_1Q_0$.</li><li><code>ENA</code> = ACTIF ; reset sur les trois <code>CLRN</code>.</li><li>BGC = MCC + MD20 + MA20 ; sorties <code>CODE_OK</code> et <code>TIME_OUT</code>.</li></ul>",
+     "essentiel": "<ul><li>MCC : 5 états ($E_0$ attente, $E_1$ « 3 », $E_2$ attente, $E_3$ OK, $E_4$ erreur), codés en binaire sur 3 <code>dffe</code>.</li><li>Chaque appui mène à un état qui attend le relâchement : pas besoin de détecteur de front.</li><li>Expressions des états par Karnaugh des codes (101, 110, 111 en indifférences) : $E_1=\\nb{Q_1}Q_0$, $E_2=Q_1\\nb{Q_0}$, $E_3=Q_1Q_0$, $E_4=Q_2$.</li><li>Table de transitions en binaire, puis $D_i$ = OU des lignes où $Q_i^+=1$ (« état $\\cdot$ condition ») ; <code>CODE_OK</code> $=Q_1Q_0$.</li><li><code>ENA</code> = ACTIF ; reset sur les trois <code>CLRN</code>.</li><li>BGC = MCC + MD20 + MA20 ; sorties <code>CODE_OK</code> et <code>TIME_OUT</code>.</li></ul>",
      "debut": 20,
-     "fin": 23,
+     "fin": 24,
      "partie": null,
      "sections": [
       {
@@ -1502,7 +1502,7 @@ window.LC = {
       },
       {
        "titre": "Points de vigilance",
-       "page": 22
+       "page": 23
       }
      ],
      "methodes": [],
@@ -1515,17 +1515,17 @@ window.LC = {
      "objectifs": "<ul><li>Intégrer MPAV et MCS, et tester BGV et BGS.</li><li>Concevoir le chef d'orchestre (machine 1 parmi $N$).</li><li>Assembler l'application et la tester sur l'armoire virtuelle.</li></ul>",
      "prerequis": "Séances 1 à 4.",
      "essentiel": "<ul><li>MPAV et MCS sont fournis : on les intègre et on fait leurs tests unitaires.</li><li>Convention : RESET actif à 1 au niveau des blocs, porte NON avant <code>PRN</code>/<code>CLRN</code> dans les modules.</li><li>Chef d'orchestre : 4 états 1 parmi N ; $E_1$ = reset général, $E_2$, $E_3$, $E_4$ = activation de BGV, BGC, BGS ; retour en $E_1$ sur les fins de temporisation.</li><li>Afficheurs : HEX0-1 pour BGV, HEX2-3 pour BGC, HEX4-5 pour BGS ; serrures et présences vers l'armoire.</li></ul>",
-     "debut": 24,
-     "fin": 27,
+     "debut": 25,
+     "fin": 28,
      "partie": null,
      "sections": [
       {
        "titre": "Les étapes",
-       "page": 24
+       "page": 25
       },
       {
        "titre": "Points de vigilance",
-       "page": 26
+       "page": 27
       }
      ],
      "methodes": [],
@@ -1538,13 +1538,13 @@ window.LC = {
      "objectifs": "<ul><li>Connaître les rubriques attendues.</li><li>Disposer d'un test unitaire complet déjà rédigé.</li><li>Préparer difficultés et amélioration au fil des séances.</li></ul>",
      "prerequis": "Tout le carnet.",
      "essentiel": "<ul><li>Une page A4 recto verso au maximum, sept rubriques imposées.</li><li>Le test unitaire détaille les entrées, les sorties, et chaque action avec son effet observé.</li><li>Noter difficultés et idées au fil des séances : c'est ce qui rend la fiche concrète.</li></ul>",
-     "debut": 28,
-     "fin": 29,
+     "debut": 29,
+     "fin": 30,
      "partie": null,
      "sections": [
       {
        "titre": "Le brouillon",
-       "page": 28
+       "page": 29
       }
      ],
      "methodes": [],
@@ -1557,37 +1557,37 @@ window.LC = {
      "objectifs": "<ul><li>Savoir quel composant prendre et comment le régler.</li><li>Câbler sans erreur de nom, de largeur ou de polarité.</li><li>Diagnostiquer seul une panne sur la carte.</li></ul>",
      "prerequis": "Aucun.",
      "essentiel": "<ul><li>Un module : <code>.bdf</code>, symbole (à régénérer après chaque changement d'E/S), <em>Update Symbol</em> dans la page principale.</li><li>Fil fin = un bit <code>A[i]</code> ; bus épais = <code>A[n..0]</code> ; même nom = même fil ; un fil, un nom ; un nom, une source ; entrée non branchée = 1.</li><li>Portes de 2, 3, 4, 6, 8, 12 entrées ; <code>lpm_constant</code> (décimal), <code>lpm_compare</code> (une sortie), <code>lpm_mux</code> (données bout à bout, entrée 0 en poids faible).</li><li>Bascules : CLK = <code>clock50</code>, événements sur <code>ENA</code>, forçage par <code>PRN</code>/<code>CLRN</code> actifs à 0.</li><li>Panne : bon <code>.sof</code>, warnings, LED en binaire, comparaison bit à bit.</li></ul>",
-     "debut": 30,
-     "fin": 36,
+     "debut": 31,
+     "fin": 38,
      "partie": null,
      "sections": [
       {
        "titre": "Fiche 1 : créer un module et l'utiliser",
-       "page": 30
-      },
-      {
-       "titre": "Fiche 2 : les composants utilisés et leurs réglages",
-       "page": 30
-      },
-      {
-       "titre": "Fiche 3 : fils, bus et noms",
        "page": 31
       },
       {
-       "titre": "Fiche 4 : constantes, comparateurs, multiplexeurs",
+       "titre": "Fiche 2 : les composants utilisés et leurs réglages",
+       "page": 31
+      },
+      {
+       "titre": "Fiche 3 : fils, bus et noms",
        "page": 32
       },
       {
-       "titre": "Fiche 5 : bascules, horloge, forçage",
+       "titre": "Fiche 4 : constantes, comparateurs, multiplexeurs",
        "page": 33
       },
       {
-       "titre": "Fiche 6 : la carte, compiler, programmer",
+       "titre": "Fiche 5 : bascules, horloge, forçage",
        "page": 34
       },
       {
-       "titre": "Fiche 7 : trouver une panne",
+       "titre": "Fiche 6 : la carte, compiler, programmer",
        "page": 35
+      },
+      {
+       "titre": "Fiche 7 : trouver une panne",
+       "page": 36
       }
      ],
      "methodes": [],
