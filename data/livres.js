@@ -1399,8 +1399,8 @@ window.LC = {
    "id": "be-logique-armoire",
    "matiere": "numerique",
    "titre": "BE de logique : l'armoire à vidéoprojecteurs",
-   "description": "Compte rendu illustré des séances 1 à 3 (MA7, MCV, MD20, MA20), préparation détaillée des séances 4 à 6 (MCC, chef d'orchestre), fiche de synthèse et boîte à outils Quartus : composants, bus, constantes, bascules, compilation, recherche de pannes.",
-   "pages": 38,
+   "description": "Compte rendu illustré des séances 1 à 4 (MA7, MCV, MD20, MA20, MCC et bloc BGC validés), préparation détaillée des séances 5 et 6 (chef d'orchestre), fiche de synthèse et boîte à outils Quartus : composants, bus, constantes, bascules, compilation, recherche de pannes.",
+   "pages": 37,
    "pdf": "docs/be-logique-armoire.pdf",
    "fiche": null,
    "chapitres": [
@@ -1453,10 +1453,10 @@ window.LC = {
     {
      "n": 3,
      "titre": "Séance 3 : décompteur 20 s et afficheur (MD20, MA20)",
-     "intro": "Deux modules génériques, utilisés deux fois chacun (dans BGC et dans BGS) : un décompteur synchrone de 20 à 0 cadencé à la seconde, et un afficheur qui le montre sur deux chiffres. Les deux modules sont câblés et décomptent correctement sur la carte ; il reste un réglage (le « 20 » trop bref) et la série de tests de validation, prévus pour la séance suivante.",
+     "intro": "Deux modules génériques, utilisés deux fois chacun (dans BGC et dans BGS) : un décompteur synchrone de 20 à 0 cadencé à la seconde, et un afficheur qui le montre sur deux chiffres. Les deux modules sont câblés et décomptent correctement sur la carte, de 20 à 00 : <strong>validés</strong>, après correction de la constante du multiplexeur (8720).",
      "objectifs": "<ul><li>Synthétiser un décompteur synchrone 20 → 0 avec des bascules D.</li><li>Gérer le forçage à 20 (reset, bloc inactif) et l'activation.</li><li>Réaliser un décodeur binaire → BCD avec comparateurs, multiplexeur et constantes.</li></ul>",
      "prerequis": "Séances 1 et 2 ; <code>LPM_COMPARE</code>, <code>LPM_MUX</code>, <code>LPM_CONSTANT</code>.",
-     "essentiel": "<ul><li>MD20 : 5 <code>dffe</code> sur 50 MHz, <code>ENA</code> = impulsion 1 s ; codage binaire : les Q sont le compteur.</li><li>Forçage à $10100_2$ (<code>PRN</code> sur $Q_4,Q_2$) par $\\nb{\\texttt{RESET}}\\cdot\\texttt{ACTIF}$.</li><li><code>TIME_OUT</code> : NON-OU des Q (<code>nor6</code>, une entrée à <code>gnd</code>), resynchronisée par une <code>dff</code>.</li><li>BCD : unités en portes ($u_0=A_0$) ; dizaines = deux <code>lpm_compare</code> (sortie <code>agb</code> seule) sur la sélection d'un <code>LPM_MUX</code> alimenté par une seule <code>lpm_constant</code> de 16 bits.</li><li>Débogage : lire le compteur en binaire sur les LED, comparer bit à bit.</li><li>Constante du multiplexeur : $8720 = \\texttt{0010\\,0010\\,0001\\,0000}_2$ (data3 = 2 pour $N = 20$), et non 528.</li><li>Reste à faire : passer la constante à 8720, tests 1 à 6, validation.</li></ul>",
+     "essentiel": "<ul><li>MD20 : 5 <code>dffe</code> sur 50 MHz, <code>ENA</code> = impulsion 1 s ; codage binaire : les Q sont le compteur.</li><li>Forçage à $10100_2$ (<code>PRN</code> sur $Q_4,Q_2$) par $\\nb{\\texttt{RESET}}\\cdot\\texttt{ACTIF}$.</li><li><code>TIME_OUT</code> : NON-OU des Q (<code>nor6</code>, une entrée à <code>gnd</code>), resynchronisée par une <code>dff</code>.</li><li>BCD : unités en portes ($u_0=A_0$) ; dizaines = deux <code>lpm_compare</code> (sortie <code>agb</code> seule) sur la sélection d'un <code>LPM_MUX</code> alimenté par une seule <code>lpm_constant</code> de 16 bits.</li><li>Débogage : lire le compteur en binaire sur les LED, comparer bit à bit.</li><li>Constante du multiplexeur : $8720 = \\texttt{0010\\,0010\\,0001\\,0000}_2$ (data3 = 2 pour $N = 20$), et non 528.</li><li>MD20 et MA20 validés sur la carte (tests 1 à 6), avec la constante 8720.</li></ul>",
      "debut": 12,
      "fin": 19,
      "partie": null,
@@ -1474,7 +1474,7 @@ window.LC = {
        "page": 17
       },
       {
-       "titre": "Les tests de la séance suivante",
+       "titre": "Les tests de validation",
        "page": 18
       },
       {
@@ -1491,7 +1491,7 @@ window.LC = {
      "intro": "Le bloc BGC laisse 20 s à l'utilisateur pour taper le code <strong>« 31 »</strong> avec les boutons. Il réutilise MD20 et MA20 ; le seul module nouveau est MCC, une machine d'états codée cette fois en binaire.",
      "objectifs": "<ul><li>Traduire le cahier des charges du code en machine d'états.</li><li>La synthétiser avec des bascules D (codage binaire naturel).</li><li>Assembler et tester le bloc BGC complet.</li></ul>",
      "prerequis": "Séances 2 et 3.",
-     "essentiel": "<ul><li>MCC : 5 états ($E_0$ attente, $E_1$ « 3 », $E_2$ attente, $E_3$ OK, $E_4$ erreur), codés en binaire sur 3 <code>dffe</code>.</li><li>Chaque appui mène à un état qui attend le relâchement : pas besoin de détecteur de front.</li><li>Expressions des états par Karnaugh des codes (101, 110, 111 en indifférences) : $E_1=\\nb{Q_1}Q_0$, $E_2=Q_1\\nb{Q_0}$, $E_3=Q_1Q_0$, $E_4=Q_2$.</li><li>Table de transitions en binaire, puis $D_i$ = OU des lignes où $Q_i^+=1$ (« état $\\cdot$ condition ») ; <code>CODE_OK</code> $=Q_1Q_0$.</li><li><code>ENA</code> = ACTIF ; reset sur les trois <code>CLRN</code>.</li><li>BGC = MCC + MD20 + MA20 ; sorties <code>CODE_OK</code> et <code>TIME_OUT</code>.</li></ul>",
+     "essentiel": "<ul><li>MCC : 5 états ($E_0$ attente, $E_1$ « 3 », $E_2$ attente, $E_3$ OK, $E_4$ erreur), codés en binaire sur 3 <code>dffe</code>.</li><li>Chaque appui mène à un état qui attend le relâchement : pas besoin de détecteur de front.</li><li>Expressions des états par Karnaugh des codes (101, 110, 111 en indifférences) : $E_1=\\nb{Q_1}Q_0$, $E_2=Q_1\\nb{Q_0}$, $E_3=Q_1Q_0$, $E_4=Q_2$.</li><li>Table de transitions en binaire, puis $D_i$ = OU des lignes où $Q_i^+=1$ (« état $\\cdot$ condition ») ; <code>CODE_OK</code> $=Q_1Q_0$.</li><li><code>ENA</code> = ACTIF ; reset sur les trois <code>CLRN</code>.</li><li>BGC = MCC + MD20 + MA20 ; sorties <code>CODE_OK</code> et <code>TIME_OUT</code>.</li><li><strong>Bloc BGC terminé et validé sur la carte.</strong></li></ul>",
      "debut": 20,
      "fin": 24,
      "partie": null,
@@ -1558,7 +1558,7 @@ window.LC = {
      "prerequis": "Aucun.",
      "essentiel": "<ul><li>Un module : <code>.bdf</code>, symbole (à régénérer après chaque changement d'E/S), <em>Update Symbol</em> dans la page principale.</li><li>Fil fin = un bit <code>A[i]</code> ; bus épais = <code>A[n..0]</code> ; même nom = même fil ; un fil, un nom ; un nom, une source ; entrée non branchée = 1.</li><li>Portes de 2, 3, 4, 6, 8, 12 entrées ; <code>lpm_constant</code> (décimal), <code>lpm_compare</code> (une sortie), <code>lpm_mux</code> (données bout à bout, entrée 0 en poids faible).</li><li>Bascules : CLK = <code>clock50</code>, événements sur <code>ENA</code>, forçage par <code>PRN</code>/<code>CLRN</code> actifs à 0.</li><li>Panne : bon <code>.sof</code>, warnings, LED en binaire, comparaison bit à bit.</li></ul>",
      "debut": 31,
-     "fin": 38,
+     "fin": 37,
      "partie": null,
      "sections": [
       {
