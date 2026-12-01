@@ -1399,8 +1399,8 @@ window.LC = {
    "id": "be-logique-armoire",
    "matiere": "numerique",
    "titre": "BE de logique : l'armoire à vidéoprojecteurs",
-   "description": "Compte rendu illustré des séances 1 à 4 (MA7, MCV, MD20, MA20, MCC et bloc BGC validés), préparation détaillée des séances 5 et 6 (chef d'orchestre), fiche de synthèse et boîte à outils Quartus : composants, bus, constantes, bascules, compilation, recherche de pannes.",
-   "pages": 37,
+   "description": "Compte rendu illustré des séances 1 à 4 (MA7, MCV, MD20, MA20, MCC et bloc BGC validés), fiches d'identité de tous les modules et blocs (brochage, entrées, sorties, utilité), préparation des séances 5 et 6 (chef d'orchestre), fiche de synthèse et boîte à outils Quartus.",
+   "pages": 43,
    "pdf": "docs/be-logique-armoire.pdf",
    "fiche": null,
    "chapitres": [
@@ -1421,7 +1421,7 @@ window.LC = {
       },
       {
        "titre": "Les obstacles",
-       "page": 5
+       "page": 6
       }
      ],
      "methodes": [],
@@ -1435,16 +1435,16 @@ window.LC = {
      "prerequis": "Séance 1 ; bascule D, machine à états.",
      "essentiel": "<ul><li>MCV : six bascules D, une par état ; $E_i^+=E_{i-1}P+E_{i+1}M+E_i\\,\\nb P\\,\\nb M$ ; sorties $S_0=E_1+E_3+E_5$, $S_1=E_2+E_3+E_6$, $S_2=E_4+E_5+E_6$.</li><li>Boutons via détecteur de front ; activation par <code>ENA</code> ; reset sur <code>PRN</code> de $E_1$ et <code>CLRN</code> des autres.</li><li>Version finale : NON du reset et détecteurs de front à l'intérieur du MCV, qui reçoit les boutons bruts.</li><li>Pannes : espace dans un nom ; entrée non branchée = VCC ; reset via détecteur ; mauvaise horloge ; reset inversé.</li><li>Reste à faire : simuler le module final et le faire valider.</li></ul>",
      "debut": 7,
-     "fin": 11,
+     "fin": 12,
      "partie": null,
      "sections": [
       {
        "titre": "Les étapes",
-       "page": 7
+       "page": 8
       },
       {
        "titre": "Les obstacles",
-       "page": 9
+       "page": 10
       }
      ],
      "methodes": [],
@@ -1457,29 +1457,29 @@ window.LC = {
      "objectifs": "<ul><li>Synthétiser un décompteur synchrone 20 → 0 avec des bascules D.</li><li>Gérer le forçage à 20 (reset, bloc inactif) et l'activation.</li><li>Réaliser un décodeur binaire → BCD avec comparateurs, multiplexeur et constantes.</li></ul>",
      "prerequis": "Séances 1 et 2 ; <code>LPM_COMPARE</code>, <code>LPM_MUX</code>, <code>LPM_CONSTANT</code>.",
      "essentiel": "<ul><li>MD20 : 5 <code>dffe</code> sur 50 MHz, <code>ENA</code> = impulsion 1 s ; codage binaire : les Q sont le compteur.</li><li>Forçage à $10100_2$ (<code>PRN</code> sur $Q_4,Q_2$) par $\\nb{\\texttt{RESET}}\\cdot\\texttt{ACTIF}$.</li><li><code>TIME_OUT</code> : NON-OU des Q (<code>nor6</code>, une entrée à <code>gnd</code>), resynchronisée par une <code>dff</code>.</li><li>BCD : unités en portes ($u_0=A_0$) ; dizaines = deux <code>lpm_compare</code> (sortie <code>agb</code> seule) sur la sélection d'un <code>LPM_MUX</code> alimenté par une seule <code>lpm_constant</code> de 16 bits.</li><li>Débogage : lire le compteur en binaire sur les LED, comparer bit à bit.</li><li>Constante du multiplexeur : $8720 = \\texttt{0010\\,0010\\,0001\\,0000}_2$ (data3 = 2 pour $N = 20$), et non 528.</li><li>MD20 et MA20 validés sur la carte (tests 1 à 6), avec la constante 8720.</li></ul>",
-     "debut": 12,
-     "fin": 19,
+     "debut": 13,
+     "fin": 22,
      "partie": null,
      "sections": [
       {
        "titre": "Le décompteur MD20",
-       "page": 12
+       "page": 13
       },
       {
        "titre": "Le décodeur binaire → BCD et MA20",
-       "page": 15
-      },
-      {
-       "titre": "Les obstacles",
        "page": 17
       },
       {
+       "titre": "Les obstacles",
+       "page": 20
+      },
+      {
        "titre": "Les tests de validation",
-       "page": 18
+       "page": 21
       },
       {
        "titre": "Points de vigilance",
-       "page": 19
+       "page": 22
       }
      ],
      "methodes": [],
@@ -1492,17 +1492,17 @@ window.LC = {
      "objectifs": "<ul><li>Traduire le cahier des charges du code en machine d'états.</li><li>La synthétiser avec des bascules D (codage binaire naturel).</li><li>Assembler et tester le bloc BGC complet.</li></ul>",
      "prerequis": "Séances 2 et 3.",
      "essentiel": "<ul><li>MCC : 5 états ($E_0$ attente, $E_1$ « 3 », $E_2$ attente, $E_3$ OK, $E_4$ erreur), codés en binaire sur 3 <code>dffe</code>.</li><li>Chaque appui mène à un état qui attend le relâchement : pas besoin de détecteur de front.</li><li>Expressions des états par Karnaugh des codes (101, 110, 111 en indifférences) : $E_1=\\nb{Q_1}Q_0$, $E_2=Q_1\\nb{Q_0}$, $E_3=Q_1Q_0$, $E_4=Q_2$.</li><li>Table de transitions en binaire, puis $D_i$ = OU des lignes où $Q_i^+=1$ (« état $\\cdot$ condition ») ; <code>CODE_OK</code> $=Q_1Q_0$.</li><li><code>ENA</code> = ACTIF ; reset sur les trois <code>CLRN</code>.</li><li>BGC = MCC + MD20 + MA20 ; sorties <code>CODE_OK</code> et <code>TIME_OUT</code>.</li><li><strong>Bloc BGC terminé et validé sur la carte.</strong></li></ul>",
-     "debut": 20,
-     "fin": 24,
+     "debut": 23,
+     "fin": 28,
      "partie": null,
      "sections": [
       {
        "titre": "Les étapes",
-       "page": 20
+       "page": 24
       },
       {
        "titre": "Points de vigilance",
-       "page": 23
+       "page": 27
       }
      ],
      "methodes": [],
@@ -1515,17 +1515,17 @@ window.LC = {
      "objectifs": "<ul><li>Intégrer MPAV et MCS, et tester BGV et BGS.</li><li>Concevoir le chef d'orchestre (machine 1 parmi $N$).</li><li>Assembler l'application et la tester sur l'armoire virtuelle.</li></ul>",
      "prerequis": "Séances 1 à 4.",
      "essentiel": "<ul><li>MPAV et MCS sont fournis : on les intègre et on fait leurs tests unitaires.</li><li>Convention : RESET actif à 1 au niveau des blocs, porte NON avant <code>PRN</code>/<code>CLRN</code> dans les modules.</li><li>Chef d'orchestre : 4 états 1 parmi N ; $E_1$ = reset général, $E_2$, $E_3$, $E_4$ = activation de BGV, BGC, BGS ; retour en $E_1$ sur les fins de temporisation.</li><li>Afficheurs : HEX0-1 pour BGV, HEX2-3 pour BGC, HEX4-5 pour BGS ; serrures et présences vers l'armoire.</li></ul>",
-     "debut": 25,
-     "fin": 28,
+     "debut": 29,
+     "fin": 34,
      "partie": null,
      "sections": [
       {
        "titre": "Les étapes",
-       "page": 25
+       "page": 29
       },
       {
        "titre": "Points de vigilance",
-       "page": 27
+       "page": 34
       }
      ],
      "methodes": [],
@@ -1538,13 +1538,13 @@ window.LC = {
      "objectifs": "<ul><li>Connaître les rubriques attendues.</li><li>Disposer d'un test unitaire complet déjà rédigé.</li><li>Préparer difficultés et amélioration au fil des séances.</li></ul>",
      "prerequis": "Tout le carnet.",
      "essentiel": "<ul><li>Une page A4 recto verso au maximum, sept rubriques imposées.</li><li>Le test unitaire détaille les entrées, les sorties, et chaque action avec son effet observé.</li><li>Noter difficultés et idées au fil des séances : c'est ce qui rend la fiche concrète.</li></ul>",
-     "debut": 29,
-     "fin": 30,
+     "debut": 35,
+     "fin": 36,
      "partie": null,
      "sections": [
       {
        "titre": "Le brouillon",
-       "page": 29
+       "page": 35
       }
      ],
      "methodes": [],
@@ -1557,37 +1557,37 @@ window.LC = {
      "objectifs": "<ul><li>Savoir quel composant prendre et comment le régler.</li><li>Câbler sans erreur de nom, de largeur ou de polarité.</li><li>Diagnostiquer seul une panne sur la carte.</li></ul>",
      "prerequis": "Aucun.",
      "essentiel": "<ul><li>Un module : <code>.bdf</code>, symbole (à régénérer après chaque changement d'E/S), <em>Update Symbol</em> dans la page principale.</li><li>Fil fin = un bit <code>A[i]</code> ; bus épais = <code>A[n..0]</code> ; même nom = même fil ; un fil, un nom ; un nom, une source ; entrée non branchée = 1.</li><li>Portes de 2, 3, 4, 6, 8, 12 entrées ; <code>lpm_constant</code> (décimal), <code>lpm_compare</code> (une sortie), <code>lpm_mux</code> (données bout à bout, entrée 0 en poids faible).</li><li>Bascules : CLK = <code>clock50</code>, événements sur <code>ENA</code>, forçage par <code>PRN</code>/<code>CLRN</code> actifs à 0.</li><li>Panne : bon <code>.sof</code>, warnings, LED en binaire, comparaison bit à bit.</li></ul>",
-     "debut": 31,
-     "fin": 37,
+     "debut": 37,
+     "fin": 43,
      "partie": null,
      "sections": [
       {
        "titre": "Fiche 1 : créer un module et l'utiliser",
-       "page": 31
+       "page": 37
       },
       {
        "titre": "Fiche 2 : les composants utilisés et leurs réglages",
-       "page": 31
+       "page": 37
       },
       {
        "titre": "Fiche 3 : fils, bus et noms",
-       "page": 32
+       "page": 38
       },
       {
        "titre": "Fiche 4 : constantes, comparateurs, multiplexeurs",
-       "page": 33
+       "page": 39
       },
       {
        "titre": "Fiche 5 : bascules, horloge, forçage",
-       "page": 34
+       "page": 40
       },
       {
        "titre": "Fiche 6 : la carte, compiler, programmer",
-       "page": 35
+       "page": 41
       },
       {
        "titre": "Fiche 7 : trouver une panne",
-       "page": 36
+       "page": 42
       }
      ],
      "methodes": [],
