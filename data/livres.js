@@ -3549,7 +3549,7 @@ window.LC = {
    "matiere": "langues",
    "titre": "Allemand",
    "description": "Lire et écrire, noms et verbes, phrase et négation, cas et lieux, nombres et dates, se présenter, humeurs et préférences, vocabulaire, lexique complet allemand–français ; tout est traduit.",
-   "pages": 40,
+   "pages": 37,
    "pdf": "docs/allemand-le-colle.pdf",
    "fiche": "docs/allemand-le-colle/fiche-revision.pdf",
    "chapitres": [
@@ -3585,24 +3585,18 @@ window.LC = {
        "page": 7
       }
      ],
-     "methodes": [
-      {
-       "num": "1.1",
-       "titre": "Lire un mot inconnu",
-       "page": 8
-      }
-     ],
+     "methodes": [],
      "pdf": "docs/allemand-le-colle/chapitre-01.pdf"
     },
     {
      "n": 2,
      "titre": "Les noms et les verbes",
-     "intro": "Chaque nom allemand a un genre, que l'article rend visible, et un pluriel qu'il faut apprendre avec lui. Le verbe, lui, s'accorde avec son sujet par une terminaison : un seul modèle suffit pour presque tous les verbes, plus trois irréguliers à connaître par cœur.",
+     "intro": "Chaque nom allemand a un genre, que l'article rend visible, et un pluriel qu'il faut apprendre avec lui. Le verbe, lui, s'accorde avec son sujet par une terminaison : un seul modèle suffit pour presque tous les verbes, plus quelques irréguliers à connaître par cœur.",
      "objectifs": "",
      "prerequis": "",
      "essentiel": "",
      "debut": 9,
-     "fin": 12,
+     "fin": 11,
      "partie": null,
      "sections": [
       {
@@ -3623,10 +3617,10 @@ window.LC = {
       },
       {
        "titre": "Le présent des verbes réguliers",
-       "page": 11
+       "page": 10
       },
       {
-       "titre": "Trois verbes irréguliers et man",
+       "titre": "Verbes irréguliers et verbes de modalité",
        "page": 11
       }
      ],
@@ -3636,44 +3630,44 @@ window.LC = {
     {
      "n": 3,
      "titre": "Construire une phrase",
-     "intro": "Ce qui structure la phrase allemande, c'est la place du verbe conjugué : en tête, en deuxième position ou à la fin selon le type de phrase. Le reste de l'ordre des mots en découle, y compris la place de la négation.",
+     "intro": "Ce qui structure la phrase allemande, c'est la place du verbe conjugué : en tête, en deuxième position ou à la fin selon le type de phrase. Le reste de l'ordre des mots en découle, y compris la place de la négation et de l'infinitif.",
      "objectifs": "",
      "prerequis": "",
      "essentiel": "",
-     "debut": 13,
-     "fin": 16,
+     "debut": 12,
+     "fin": 14,
      "partie": null,
      "sections": [
       {
        "titre": "La place du verbe conjugué",
-       "page": 13
+       "page": 12
       },
       {
        "titre": "Poser une question",
-       "page": 13
+       "page": 12
       },
       {
        "titre": "« Quel ? » : welcher",
-       "page": 14
+       "page": 13
       },
       {
        "titre": "L'impératif",
-       "page": 15
+       "page": 13
       },
       {
        "titre": "Donner une raison : weil",
-       "page": 15
+       "page": 14
       },
       {
        "titre": "La négation",
-       "page": 15
+       "page": 14
       }
      ],
      "methodes": [
       {
        "num": "3.1",
-       "titre": "Conjuguer un verbe au présent",
-       "page": 13
+       "titre": "Répondre à « Warum? » avec weil",
+       "page": 14
       }
      ],
      "pdf": "docs/allemand-le-colle/chapitre-03.pdf"
@@ -3681,36 +3675,36 @@ window.LC = {
     {
      "n": 4,
      "titre": "Les cas, la possession et les lieux",
-     "intro": "En allemand, l'article et le possessif changent selon la <em>fonction</em> du nom dans la phrase : c'est le système des cas. Trois cas ont été vus ; ils suffisent pour dire à qui appartient quelque chose, pour situer un lieu et pour dire comment va quelqu'un.",
+     "intro": "En allemand, l'article et le possessif changent selon la <em>fonction</em> du nom dans la phrase : c'est le système des cas. Trois cas ont été vus ; ils suffisent pour dire à qui appartient quelque chose, pour situer un lieu et pour parler de quelqu'un.",
      "objectifs": "",
      "prerequis": "",
      "essentiel": "",
-     "debut": 17,
-     "fin": 19,
+     "debut": 15,
+     "fin": 17,
      "partie": null,
      "sections": [
       {
        "titre": "Les trois cas",
-       "page": 17
+       "page": 15
       },
       {
        "titre": "Les possessifs",
-       "page": 17
+       "page": 15
       },
       {
        "titre": "Le possesseur : nom + s ou von + datif",
-       "page": 18
+       "page": 16
       },
       {
        "titre": "Où ? D'où ? Où aller ?",
-       "page": 18
+       "page": 16
       }
      ],
      "methodes": [
       {
        "num": "4.1",
-       "titre": "Construire une phrase",
-       "page": 17
+       "titre": "Choisir le possessif",
+       "page": 16
       }
      ],
      "pdf": "docs/allemand-le-colle/chapitre-04.pdf"
@@ -3718,60 +3712,66 @@ window.LC = {
     {
      "n": 5,
      "titre": "Nombres, dates et temps",
-     "intro": "Les nombres allemands se lisent « à l'envers » : l'unité avant la dizaine, le tout en un seul mot. Avec les nombres ordinaux, on dit ensuite la date ; avec <span class=\"de\">am</span> et <span class=\"de\">im</span>, on situe un anniversaire dans l'année.",
+     "intro": "Les nombres allemands se lisent « à l'envers » : l'unité avant la dizaine, le tout en un seul mot. Avec les nombres ordinaux, on dit ensuite la date ; avec <span class=\"de\">am</span>, <span class=\"de\">im</span> et <span class=\"de\">seit</span>, on situe un événement dans le temps.",
      "objectifs": "",
      "prerequis": "",
      "essentiel": "",
-     "debut": 20,
-     "fin": 23,
+     "debut": 18,
+     "fin": 21,
      "partie": null,
      "sections": [
       {
        "titre": "Compter",
-       "page": 20
+       "page": 18
       },
       {
        "titre": "Jours, mois, saisons",
-       "page": 21
+       "page": 19
       },
       {
        "titre": "Les ordinaux et la date",
-       "page": 21
+       "page": 19
       },
       {
        "titre": "Le temps qui passe",
-       "page": 22
+       "page": 20
       },
       {
        "titre": "Naissance, âge, anniversaire",
-       "page": 22
+       "page": 21
       }
      ],
-     "methodes": [],
+     "methodes": [
+      {
+       "num": "5.1",
+       "titre": "Écrire un nombre en lettres",
+       "page": 18
+      }
+     ],
      "pdf": "docs/allemand-le-colle/chapitre-05.pdf"
     },
     {
      "n": 6,
      "titre": "Saluer, se présenter, présenter quelqu'un",
-     "intro": "Ce chapitre réunit les chapitres précédents dans la situation la plus fréquente : saluer, se présenter, puis parler d'un ami. Les phrases sont à apprendre telles quelles ; chacune est traduite.",
+     "intro": "Ce chapitre réunit les chapitres précédents dans la situation la plus fréquente : saluer, se présenter, interroger un camarade, puis présenter son meilleur ami. Les phrases sont à apprendre telles quelles ; chacune est traduite.",
      "objectifs": "",
      "prerequis": "",
      "essentiel": "",
-     "debut": 24,
-     "fin": 28,
+     "debut": 22,
+     "fin": 27,
      "partie": null,
      "sections": [
       {
        "titre": "Saluer et prendre congé",
-       "page": 24
+       "page": 22
       },
       {
        "titre": "Se présenter",
-       "page": 24
+       "page": 22
       },
       {
-       "titre": "Parler de son meilleur ami",
-       "page": 25
+       "titre": "Présenter son meilleur ami : la grille de la séance",
+       "page": 23
       },
       {
        "titre": "Textes modèles",
@@ -3785,8 +3785,8 @@ window.LC = {
      "methodes": [
       {
        "num": "6.1",
-       "titre": "Choisir le possessif",
-       "page": 21
+       "titre": "Présenter quelqu'un à l'écrit",
+       "page": 26
       }
      ],
      "pdf": "docs/allemand-le-colle/chapitre-06.pdf"
@@ -3794,38 +3794,32 @@ window.LC = {
     {
      "n": 7,
      "titre": "Comment ça va ? Humeurs et préférences",
-     "intro": "Pour dire comment on va, l'allemand ne met pas la personne en sujet : il dit « ça va bien à moi ». Ce chapitre donne cette construction, le vocabulaire des sensations et des émotions, puis la façon de décrire une situation et de dire ce qu'on aime, en justifiant avec <span class=\"de\">weil</span>.",
+     "intro": "Pour dire comment on va, l'allemand ne met pas la personne en sujet : il dit « ça va bien <em>à moi</em> ». Ce chapitre donne cette construction, le vocabulaire des sensations et des émotions, puis la façon de décrire une situation et de dire ce qu'on aime, en justifiant avec <span class=\"de\">weil</span>.",
      "objectifs": "",
      "prerequis": "",
      "essentiel": "",
-     "debut": 29,
-     "fin": 31,
+     "debut": 28,
+     "fin": 29,
      "partie": null,
      "sections": [
       {
        "titre": "Wie geht's?",
-       "page": 29
+       "page": 28
       },
       {
        "titre": "Sensations : faim, soif, chaud, froid",
-       "page": 29
+       "page": 28
       },
       {
        "titre": "Émotions et santé",
-       "page": 30
+       "page": 29
       },
       {
        "titre": "Décrire une situation, dire ce qu'on aime",
-       "page": 30
+       "page": 29
       }
      ],
-     "methodes": [
-      {
-       "num": "7.1",
-       "titre": "Écrire un nombre en lettres",
-       "page": 24
-      }
-     ],
+     "methodes": [],
      "pdf": "docs/allemand-le-colle/chapitre-07.pdf"
     },
     {
@@ -3835,34 +3829,28 @@ window.LC = {
      "objectifs": "",
      "prerequis": "",
      "essentiel": "",
-     "debut": 32,
-     "fin": 36,
+     "debut": 30,
+     "fin": 33,
      "partie": null,
      "sections": [
       {
        "titre": "Études, métiers, langues, entourage",
-       "page": 32
+       "page": 30
       },
       {
        "titre": "Géographie : se situer",
-       "page": 33
+       "page": 31
       },
       {
        "titre": "Vie quotidienne",
-       "page": 35
+       "page": 32
       },
       {
        "titre": "Histoire : dates et vocabulaire",
-       "page": 36
+       "page": 33
       }
      ],
-     "methodes": [
-      {
-       "num": "8.1",
-       "titre": "Présenter quelqu'un (à l'écrit)",
-       "page": 28
-      }
-     ],
+     "methodes": [],
      "pdf": "docs/allemand-le-colle/chapitre-08.pdf"
     },
     {
@@ -3872,8 +3860,8 @@ window.LC = {
      "objectifs": "",
      "prerequis": "",
      "essentiel": "",
-     "debut": 37,
-     "fin": 40,
+     "debut": 34,
+     "fin": 37,
      "partie": null,
      "sections": [],
      "methodes": [],
