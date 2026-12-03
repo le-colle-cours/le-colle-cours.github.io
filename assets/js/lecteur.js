@@ -15,8 +15,8 @@
   $('#rd-dl').setAttribute('download', nomPdf(fichier));
   if (C) {
     const prec = L.chapitres.find(c => c.n === C.n - 1), suiv = L.chapitres.find(c => c.n === C.n + 1);
-    $('#rd-chap').innerHTML = `${prec ? `<a href="${urlLecteur(L, prec)}" title="Chapitre précédent">← <span class="rd-hide-sm">Ch. ${prec.n}</span></a>` : ''}
-      ${suiv ? `<a href="${urlLecteur(L, suiv)}" title="Chapitre suivant"><span class="rd-hide-sm">Ch. ${suiv.n} </span>→</a>` : ''}`;
+    $('#rd-chap').innerHTML = `${prec ? `<a href="${urlLecteur(L, prec)}" title="Chapitre précédent" aria-label="Chapitre précédent">← <span class="rd-hide-sm">Ch. ${prec.n}</span></a>` : ''}
+      ${suiv ? `<a href="${urlLecteur(L, suiv)}" title="Chapitre suivant" aria-label="Chapitre suivant"><span class="rd-hide-sm">Ch. ${suiv.n} </span>→</a>` : ''}`;
   }
 
   // le PDF du livre est chargé une fois ; un chapitre en affiche les pages debut..fin (numérotation du livre)
