@@ -14,13 +14,19 @@
   --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
   color-scheme: light;
 }
+:root[data-theme="dark"] {
+    --bg: #15181c; --ink: #e6e8eb; --ink-2: #b9bfc6; --muted: #8b929b;
+    --line: #2a2f35; --soft: #1c2025; --accent: #8db6dd; --ocre: #d9a75a;
+    color-scheme: dark;
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #15181c; --ink: #e6e8eb; --ink-2: #b9bfc6; --muted: #8b929b;
     --line: #2a2f35; --soft: #1c2025; --accent: #8db6dd; --ocre: #d9a75a;
     color-scheme: dark;
   }
 }
+:root[data-theme="light"] { color-scheme: light; }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
@@ -170,3 +176,10 @@ body.reader { height: 100vh; height: 100dvh; overflow: hidden; display: flex; fl
   .rd-bar button, .rd-bar a { min-height: 44px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; }
   .rd-outline button { padding-top: 10px; padding-bottom: 10px; }
 }
+
+/* bouton mode clair / sombre */
+.theme-btn { margin-left: auto; align-self: center; flex: none; width: 34px; height: 34px; display: inline-grid; place-items: center;
+  border: 1px solid var(--line); border-radius: 50%; background: var(--bg); color: var(--ink-2); font: 17px/1 var(--sans); cursor: pointer; }
+.theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+.rd-bar .theme-btn { margin-left: 0; color: var(--ink-2); border: 1px solid var(--line); padding: 0; }
+@media (pointer: coarse) { .theme-btn, .rd-bar .theme-btn { width: 44px; height: 44px; } }
