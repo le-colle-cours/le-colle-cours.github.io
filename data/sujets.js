@@ -32,7 +32,7 @@ window.LC_SUJETS = {
   "logique-combinatoire": [
     {
       "titre": "Examen blanc",
-      "description": "Trois exercices : numération (hexadécimal, BCD, complément à 2 et dépassement, virgule fixe, IEEE 754), algèbre de Boole et Karnaugh (consensus, OU exclusif, états indéterminés, De Morgan), synthèse d'un décodeur de chiffre BCD.",
+      "description": "Trois exercices : numération (hexadécimal, BCD, complément à 2 et dépassement, virgule fixe, IEEE 754), algèbre de Boole et Karnaugh (consensus, OU exclusif, états indéterminés, De Morgan), synthèse : reconnaissance d'un chiffre BCD.",
       "duree": "1 h",
       "sujet": "docs/sujets/logique-combinatoire/examen-blanc-v2-sujet.pdf",
       "corrige": "docs/sujets/logique-combinatoire/examen-blanc-v2-corrige.pdf"
