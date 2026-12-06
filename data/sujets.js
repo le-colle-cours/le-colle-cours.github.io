@@ -32,19 +32,19 @@ window.LC_SUJETS = {
   "logique-combinatoire": [
     {
       "titre": "Examen blanc",
-      "description": "Trois exercices : codage (binaire, hexadécimal, complément à 2 et dépassement, IEEE 754), algèbre de Boole et Karnaugh (consensus, indifférents, réalisation en NAND), conception d'un décodeur « nombre premier / multiple de 3 » avec multiplexeurs.",
+      "description": "Trois exercices : numération (hexadécimal, BCD, complément à 2 et dépassement, virgule fixe, IEEE 754), algèbre de Boole et Karnaugh (consensus, OU exclusif, états indéterminés, De Morgan), synthèse d'un décodeur de chiffre BCD.",
       "duree": "1 h",
-      "sujet": "docs/sujets/logique-combinatoire/examen-blanc-sujet.pdf",
-      "corrige": "docs/sujets/logique-combinatoire/examen-blanc-corrige.pdf"
+      "sujet": "docs/sujets/logique-combinatoire/examen-blanc-v2-sujet.pdf",
+      "corrige": "docs/sujets/logique-combinatoire/examen-blanc-v2-corrige.pdf"
     }
   ],
   "logique-sequentielle": [
     {
       "titre": "Examen blanc",
-      "description": "Trois exercices : graphe d'états d'un détecteur de séquence avec chevauchement, synthèse en binaire naturel (maintien, table des transitions, Karnaugh), synthèse 1 parmi N et initialisation par set/clear.",
+      "description": "Trois exercices : graphe d'états d'un détecteur de séquence avec chevauchement, synthèse en binaire naturel (maintien, table des transitions, Karnaugh), synthèse 1 parmi N et initialisation par set/clear (priorité au clear).",
       "duree": "1 h",
-      "sujet": "docs/sujets/logique-sequentielle/examen-blanc-sujet.pdf",
-      "corrige": "docs/sujets/logique-sequentielle/examen-blanc-corrige.pdf"
+      "sujet": "docs/sujets/logique-sequentielle/examen-blanc-v2-sujet.pdf",
+      "corrige": "docs/sujets/logique-sequentielle/examen-blanc-v2-corrige.pdf"
     }
   ]
 };
