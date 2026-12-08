@@ -18,7 +18,7 @@ $('#contenu').innerHTML = `
     ${lienPdf(C.pdf, 'Télécharger le chapitre (PDF)', 'btn')}
     ${(C.annexes || []).map(a => `<a class="btn" href="${a.pdf}" target="_blank" rel="noopener">${esc(a.titre)}</a>`).join('')}
   </div>
-  <p class="links" style="margin-top:10px"><span class="tag">${C.fin - C.debut + 1} pages · pages ${C.debut} à ${C.fin} du livre</span>${lienPdf(L.pdf, 'Livre complet (PDF)')}${L.fiche ? `<a class="dl" href="${L.fiche}" target="_blank" rel="noopener">Fiche de révision</a>` : ''}${(C.annexes || []).map(a => lienPdf(a.pdf, 'Télécharger le bilan')).join('')}</p>
+  <p class="links" style="margin-top:10px"><span class="tag">${C.fin - C.debut + 1} pages · pages ${C.debut} à ${C.fin} du livre</span>${lienPdf(L.pdf, 'Livre complet (PDF)')}${L.fiche ? `<a class="dl" href="${L.fiche}" target="_blank" rel="noopener">Fiche de révision</a>` : ''}${(C.annexes || []).map(a => lienPdf(a.pdf, a.lien || 'Télécharger le bilan')).join('')}</p>
   ${C.objectifs || C.prerequis ? `<div class="cadre formules">
     ${C.objectifs ? `<div class="bloc"><h3>Objectifs</h3>${C.objectifs}</div>` : ''}
     ${C.prerequis ? `<div class="bloc"><h3>Prérequis</h3><p>${C.prerequis}</p></div>` : ''}

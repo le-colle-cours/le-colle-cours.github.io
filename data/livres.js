@@ -2607,7 +2607,7 @@ window.LC = {
    "id": "be-interaction-champ-courant",
    "matiere": "physique",
    "titre": "BE Interaction champ-courant : la machine synchrone autopilotée",
-   "description": "Carnet de bureau d'études : aimant permanent et droite de charge, champ dans l'entrefer d'un moteur à flux axial, force électromotrice et couple par phase (nombre de spires), influence des bobinages, séquence d'autopilotage, puis les mesures à faire en séance (constante k, fem, calage, rendement) et le plan du rapport.",
+   "description": "Carnet de bureau d'études : aimant permanent et droite de charge, champ dans l'entrefer d'un moteur à flux axial, force électromotrice et couple par phase (nombre de spires), influence des bobinages, séquence d'autopilotage, puis les mesures à faire en séance (constante k, fem, calage, rendement) et le plan du rapport. Avec le compte rendu final en deux versions : celle rendue, et une version détaillée qui explique chaque étape pour pouvoir refaire le BE seul.",
    "pages": 20,
    "pdf": "docs/be-interaction-champ-courant.pdf",
    "fiche": null,
@@ -2816,7 +2816,7 @@ window.LC = {
     {
      "n": 8,
      "titre": "Rédiger le rapport",
-     "intro": "Le BE se conclut par un rapport technique et scientifique. Il suit les cinq étapes du sujet ; voici le plan et les règles qui font la différence.",
+     "intro": "Le BE se conclut par un rapport technique et scientifique. Il suit les cinq étapes du sujet ; voici le plan et les règles qui font la différence. Le compte rendu final est joint en deux versions : celle rendue, et une version détaillée qui explique pour chaque étape quoi faire, comment et pourquoi.",
      "objectifs": "<ul><li>Construire un plan qui suit les étapes du sujet.</li><li>Présenter calculs, figures et mesures proprement.</li></ul>",
      "prerequis": "Tout le carnet.",
      "essentiel": "<ul><li>Plan = les cinq étapes du sujet, puis une conclusion chiffrée.</li><li>Établir, appliquer, commenter ; comparer théorie et mesure avec un écart relatif expliqué.</li></ul>",
@@ -2834,6 +2834,18 @@ window.LC = {
       }
      ],
      "methodes": [],
+     "annexes": [
+      {
+       "titre": "Compte rendu, version rendue (PDF)",
+       "lien": "Compte rendu (version rendue)",
+       "pdf": "docs/be-interaction-champ-courant/compte-rendu.pdf"
+      },
+      {
+       "titre": "Compte rendu, version détaillée (PDF)",
+       "lien": "Compte rendu (version détaillée)",
+       "pdf": "docs/be-interaction-champ-courant/compte-rendu-detaille.pdf"
+      }
+     ],
      "pdf": "docs/be-interaction-champ-courant/chapitre-08.pdf"
     }
    ]

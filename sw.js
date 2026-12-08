@@ -2,7 +2,7 @@
    Pages, scripts et données : réseau d'abord (toujours à jour), cache si hors ligne.
    PDF : cache d'abord (lecture immédiate), mise à jour en arrière-plan. */
 'use strict';
-const APP = 'lc-app-v7';
+const APP = 'lc-app-v8';
 const DOCS = 'lc-docs-v1';
 const COQUILLE = [
   './', 'index.html', 'matiere.html', 'chapitre.html', 'lecteur.html', '404.html', 'manifest.webmanifest',
