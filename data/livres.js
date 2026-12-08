@@ -14,7 +14,7 @@ window.LC = {
   {
    "id": "physique",
    "titre": "Physique",
-   "description": "Électromagnétisme, propagation dans les lignes et physique des matériaux."
+   "description": "Électromagnétisme, BE interaction champ-courant, propagation dans les lignes et physique des matériaux."
   },
   {
    "id": "maths",
@@ -2600,6 +2600,241 @@ window.LC = {
      ],
      "methodes": [],
      "pdf": "docs/electromagnetisme/chapitre-10.pdf"
+    }
+   ]
+  },
+  {
+   "id": "be-interaction-champ-courant",
+   "matiere": "physique",
+   "titre": "BE Interaction champ-courant : la machine synchrone autopilotée",
+   "description": "Carnet de bureau d'études : aimant permanent et droite de charge, champ dans l'entrefer d'un moteur à flux axial, force électromotrice et couple par phase (nombre de spires), influence des bobinages, séquence d'autopilotage, puis les mesures à faire en séance (constante k, fem, calage, rendement) et le plan du rapport.",
+   "pages": 20,
+   "pdf": "docs/be-interaction-champ-courant.pdf",
+   "fiche": null,
+   "chapitres": [
+    {
+     "n": 1,
+     "titre": "Le bureau d'études en bref",
+     "intro": "Ce BE fait passer de la force de Laplace à un vrai moteur : on dimensionne une petite machine synchrone à aimants permanents à flux axial, on la bobine, puis on la fait tourner en commutant ses phases selon la position du rotor. Ce chapitre répond aux questions d'introduction et fixe le vocabulaire.",
+     "objectifs": "<ul><li>Expliquer ce qu'est une machine synchrone autopilotée et où on la trouve.</li><li>Définir le synchronisme et le lien entre fréquence et vitesse.</li><li>Maîtriser le vocabulaire des machines électriques.</li></ul>",
+     "prerequis": "Force de Laplace, induction (loi de Faraday).",
+     "essentiel": "<ul><li>Machine synchrone autopilotée = aimants au rotor + phases commutées selon la position mesurée du rotor ; c'est le moteur brushless.</li><li>Synchronisme : $\\Omega=\\omega/p$. L'autopilotage asservit $\\omega$ à la position, donc pas de décrochage.</li><li>Angle électrique $\\theta_e=p\\,\\theta$ ; phases décalées de 120° électriques.</li></ul>",
+     "debut": 3,
+     "fin": 4,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Déroulement et livrable",
+       "page": 3
+      },
+      {
+       "titre": "Les trois questions d'introduction",
+       "page": 3
+      },
+      {
+       "titre": "Vocabulaire",
+       "page": 4
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-interaction-champ-courant/chapitre-01.pdf"
+    },
+    {
+     "n": 2,
+     "titre": "L'aimant dans un circuit magnétique",
+     "intro": "Avant de parler de moteur, il faut savoir combien de champ un aimant donne dans un entrefer. On reprend le circuit élémentaire : un aimant, deux pièces polaires et une armature mobile.",
+     "objectifs": "<ul><li>Établir la droite de charge d'un circuit à aimant.</li><li>Comprendre la droite de recul et pourquoi on travaille dessus.</li><li>Calculer le point de fonctionnement $(H_a,B_a)$.</li><li>Comparer un aimant et un électroaimant.</li></ul>",
+     "prerequis": "Théorème d'Ampère, conservation du flux, $B=\\mu_0H$ dans l'air.",
+     "essentiel": "<ul><li>Droite de charge : $B_a=-\\mu_0\\frac{l_a}{2l_e}H_a$ ; droite de recul : $B_a=\\mu_0\\mu_{ra}H_a+J_a$.</li><li>Point de fonctionnement : $B_a=J_a/(1+\\mu_{ra}\\,2l_e/l_a)$ ; plus l'entrefer est grand, plus le champ baisse.</li><li>Un aimant de 5 mm vaut environ 5000 ampères-tours sans aucune perte.</li></ul>",
+     "debut": 5,
+     "fin": 7,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le circuit et ses hypothèses",
+       "page": 5
+      },
+      {
+       "titre": "Droite de charge",
+       "page": 5
+      },
+      {
+       "titre": "Droite de recul et point de fonctionnement",
+       "page": 6
+      },
+      {
+       "titre": "Aimant ou électroaimant ? (question II.1)",
+       "page": 7
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-interaction-champ-courant/chapitre-02.pdf"
+    },
+    {
+     "n": 3,
+     "titre": "Le champ dans l'entrefer du moteur à flux axial",
+     "intro": "On applique le chapitre 2 au moteur du BE : des aimants alternés N/S collés sur un disque, des bobines sans fer placées dans l'entrefer.",
+     "objectifs": "<ul><li>Tracer le contour d'Ampère dans la machine et compter aimants et entrefers.</li><li>Établir $B_e$ et donner sa valeur numérique.</li><li>Décrire la répartition du champ le long de l'entrefer.</li></ul>",
+     "prerequis": "Chapitre 2.",
+     "essentiel": "<ul><li>Contour d'Ampère : compter les aimants et les entrefers traversés, puis reprendre le chapitre 2.</li><li>Deux disques : $B_e=J_a/(1+\\mu_{ra}e/(2l_a))$ ; un disque : $B_e=J_a/(1+\\mu_{ra}e/l_a)$.</li><li>Le champ alterne $\\pm B_e$ d'un pôle à l'autre (créneau en fonction de $\\theta_e$).</li></ul>",
+     "debut": 8,
+     "fin": 9,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "La structure",
+       "page": 8
+      },
+      {
+       "titre": "Calcul du champ d'entrefer",
+       "page": 8
+      },
+      {
+       "titre": "Répartition le long de l'entrefer",
+       "page": 9
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-interaction-champ-courant/chapitre-03.pdf"
+    },
+    {
+     "n": 4,
+     "titre": "Force électromotrice, couple et nombre de spires",
+     "intro": "Les conducteurs du stator sont radiaux, le champ est axial : chaque conducteur parcouru par un courant subit une force de Laplace orthoradiale, donc un couple.",
+     "objectifs": "<ul><li>Calculer le couple d'un conducteur radial puis d'une phase.</li><li>Calculer la fem d'une phase et vérifier le bilan de puissance.</li><li>En déduire le nombre de spires pour 0,075 N·m par phase.</li></ul>",
+     "prerequis": "Force de Laplace, loi de Faraday, chapitre 3.",
+     "essentiel": "<ul><li>Conducteur radial dans un champ axial : $C_1=\\frac12IB_e(R_2^2-R_1^2)$ ; une spire : deux fois plus.</li><li>Phase de $N$ spires : $C=kI$ et $e=k\\Omega$ avec $k=NB_e(R_2^2-R_1^2)$ ; bilan $eI=C\\Omega$.</li><li>$N=C/(B_eI(R_2^2-R_1^2))$ : il faut connaître $I$.</li></ul>",
+     "debut": 10,
+     "fin": 11,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Couple d'un conducteur",
+       "page": 10
+      },
+      {
+       "titre": "Force électromotrice",
+       "page": 11
+      },
+      {
+       "titre": "Nombre de spires (dimensionnement)",
+       "page": 11
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-interaction-champ-courant/chapitre-04.pdf"
+    },
+    {
+     "n": 5,
+     "titre": "Influence des bobinages",
+     "intro": "Le couple d'une phase dépend de la façon dont ses conducteurs sont répartis : concentrés dans une encoche par pôle, ou étalés sur 2 ou 3 encoches.",
+     "objectifs": "<ul><li>Tracer le couple d'une phase pour 1, 2 et 3 encoches par pôle et par phase.</li><li>Expliquer l'effet du nombre d'encoches et du nombre de phases sur le couple.</li></ul>",
+     "prerequis": "Chapitre 4 (couple d'un conducteur).",
+     "essentiel": "<ul><li>$m$ encoches par pôle et par phase, décalées de $60°/m$ : couple en marches d'escalier.</li><li>Répartir adoucit le couple sans changer son maximum ; ajouter des phases réduit l'ondulation et permet de démarrer partout.</li></ul>",
+     "debut": 12,
+     "fin": 13,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Couple d'une phase selon la répartition",
+       "page": 12
+      },
+      {
+       "titre": "Ce qu'il faut en dire",
+       "page": 13
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-interaction-champ-courant/chapitre-05.pdf"
+    },
+    {
+     "n": 6,
+     "titre": "Le principe de l'autopilotage",
+     "intro": "Pour que le couple garde toujours le même signe, chaque phase doit recevoir un courant du signe de sa fem. On mesure donc la position du rotor et on commande les interrupteurs en conséquence.",
+     "objectifs": "<ul><li>Présenter le schéma électrique d'alimentation des phases.</li><li>Établir la séquence d'allumage des phases et celle des interrupteurs.</li><li>Expliquer comment cette séquence est réalisée en pratique.</li></ul>",
+     "prerequis": "Chapitres 4 et 5.",
+     "essentiel": "<ul><li>Principe : courant de chaque phase du signe de sa fem, commuté par la position du rotor.</li><li>Commande à 120° : 2 phases alimentées, 6 secteurs de 60° électriques, ordre $K_1K_6\\to K_1K_2\\to K_3K_2\\to K_3K_4\\to K_5K_4\\to K_5K_6$.</li><li>Une porte ET par interrupteur à partir de 3 capteurs décalés de 120°.</li></ul>",
+     "debut": 14,
+     "fin": 16,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le schéma électrique",
+       "page": 14
+      },
+      {
+       "titre": "Séquence d'allumage (commande à 120°)",
+       "page": 15
+      },
+      {
+       "titre": "Réalisation pratique",
+       "page": 15
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-interaction-champ-courant/chapitre-06.pdf"
+    },
+    {
+     "n": 7,
+     "titre": "La partie pratique : quoi mesurer",
+     "intro": "Pour chaque mesure : le montage, ce qu'on relève, comment on l'exploite. Les tableaux sont à remplir en séance.",
+     "objectifs": "<ul><li>Relever les paramètres de la platine.</li><li>Mesurer $k$ et le comparer à la théorie ; relever les fem.</li><li>Régler le calage ; tracer le rendement en fonction de la vitesse.</li></ul>",
+     "prerequis": "Chapitres 4 à 6 ; oscilloscope.",
+     "essentiel": "<ul><li>$k$ se mesure par la fem à vide : $k=E/\\Omega$ avec $\\Omega=2\\pi/(pT)$ ; comparer à $NB_e(R_2^2-R_1^2)$.</li><li>Calage de référence : commutations au milieu des rampes ; une légère avance augmente la vitesse maximale.</li><li>$\\eta=(1-I_0/I)(1-I/I_{cc})$, maximum $(1-\\sqrt{I_0/I_{cc}})^2$, proche de la vitesse à vide.</li></ul>",
+     "debut": 17,
+     "fin": 19,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Les éléments de la platine",
+       "page": 17
+      },
+      {
+       "titre": "Mesure de la constante k",
+       "page": 17
+      },
+      {
+       "titre": "Les fem du moteur complètement bobiné",
+       "page": 18
+      },
+      {
+       "titre": "Le calage du rotor par rapport au stator",
+       "page": 18
+      },
+      {
+       "titre": "Rendement en fonction de la vitesse",
+       "page": 18
+      },
+      {
+       "titre": "Améliorer le moteur",
+       "page": 19
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-interaction-champ-courant/chapitre-07.pdf"
+    },
+    {
+     "n": 8,
+     "titre": "Rédiger le rapport",
+     "intro": "Le BE se conclut par un rapport technique et scientifique. Il suit les cinq étapes du sujet ; voici le plan et les règles qui font la différence.",
+     "objectifs": "<ul><li>Construire un plan qui suit les étapes du sujet.</li><li>Présenter calculs, figures et mesures proprement.</li></ul>",
+     "prerequis": "Tout le carnet.",
+     "essentiel": "<ul><li>Plan = les cinq étapes du sujet, puis une conclusion chiffrée.</li><li>Établir, appliquer, commenter ; comparer théorie et mesure avec un écart relatif expliqué.</li></ul>",
+     "debut": 20,
+     "fin": 20,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Plan type",
+       "page": 20
+      },
+      {
+       "titre": "Les règles",
+       "page": 20
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-interaction-champ-courant/chapitre-08.pdf"
     }
    ]
   },
