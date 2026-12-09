@@ -1560,7 +1560,17 @@ window.LC = {
       }
      ],
      "methodes": [],
-     "pdf": "docs/be-logique-armoire/chapitre-06.pdf"
+     "pdf": "docs/be-logique-armoire/chapitre-06.pdf",
+     "annexes": [
+      {
+       "titre": "Rapport à rendre (PDF)",
+       "pdf": "docs/be-logique-armoire/rapport-be-logique.pdf"
+      },
+      {
+       "titre": "Fiche de synthèse A4 à rendre (PDF)",
+       "pdf": "docs/be-logique-armoire/fiche-synthese-be-logique.pdf"
+      }
+     ]
     },
     {
      "n": 7,

@@ -15,6 +15,8 @@ ANNEXES_DIR = Path('/home/claude/final/annexes')
 # Documents complémentaires rattachés à un chapitre : livre -> [(texte contenu dans le titre du chapitre, fichier, libellé)]
 ANNEXES = {
     'tp-courants-faibles': [('Mesure, signaux et filtre RC', 'bilan-rc-bode.pdf', 'Bilan PSpice : circuit RC et Bode (PDF)')],
+    'be-logique-armoire': [('La fiche de synthèse', 'rapport-be-logique.pdf', 'Rapport à rendre (PDF)'),
+                           ('La fiche de synthèse', 'fiche-synthese-be-logique.pdf', 'Fiche de synthèse A4 à rendre (PDF)')],
 }
 
 
