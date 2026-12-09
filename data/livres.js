@@ -1599,7 +1599,7 @@ window.LC = {
    "id": "be-eros",
    "matiere": "numerique",
    "titre": "BE EROS : programmer un processeur en assembleur",
-   "description": "Carnet de bureau d'études : langage machine et assembleur, micro-instructions, modes d'adressage, premiers programmes, puis entrées/sorties et pilotage de PINGOO. Programmes vérifiés sur simulateur.",
+   "description": "Carnet de bureau d'études : langage machine et assembleur, micro-instructions, modes d'adressage, premiers programmes, puis entrées/sorties et pilotage de PINGOO. Programmes vérifiés sur simulateur. Avec le rapport du BE : décodage d'adresse, tests des périphériques et algorithmes de contrôle.",
    "pages": 17,
    "pdf": "docs/be-eros.pdf",
    "fiche": null,
@@ -1710,7 +1710,14 @@ window.LC = {
       }
      ],
      "methodes": [],
-     "pdf": "docs/be-eros/chapitre-04.pdf"
+     "pdf": "docs/be-eros/chapitre-04.pdf",
+     "annexes": [
+      {
+       "titre": "Rapport du BE (PDF)",
+       "lien": "Rapport du BE",
+       "pdf": "docs/be-eros/rapport.pdf"
+      }
+     ]
     }
    ]
   },
