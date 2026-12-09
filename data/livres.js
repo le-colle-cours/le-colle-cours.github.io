@@ -19,7 +19,7 @@ window.LC = {
   {
    "id": "maths",
    "titre": "Mathématiques",
-   "description": "Intégration et analyse de Fourier, analyse complexe, probabilités."
+   "description": "Intégration et analyse de Fourier, analyse complexe, probabilités et BE probabilités avec MATLAB."
   },
   {
    "id": "langues",
@@ -3788,6 +3788,221 @@ window.LC = {
       }
      ],
      "pdf": "docs/probabilites/chapitre-04.pdf"
+    }
+   ]
+  },
+  {
+   "id": "be-probabilites-matlab",
+   "matiere": "maths",
+   "titre": "BE Probabilités avec MATLAB : simuler des variables aléatoires",
+   "description": "Carnet de bureau d'études : générateur congruentiel et sa période, validation d'un générateur par histogramme, puis simulation des lois usuelles (Bernoulli, binomiale, Poisson, exponentielle par inversion, gaussienne par Box-Muller), illustration du théorème central limite, lois discrètes quelconques et estimation de probabilités par simulation. Programmes MATLAB commentés et figures.",
+   "pages": 19,
+   "pdf": "docs/be-probabilites-matlab.pdf",
+   "fiche": null,
+   "chapitres": [
+    {
+     "n": 1,
+     "titre": "Le BE en bref et le MATLAB utile",
+     "intro": "Ce BE apprend à fabriquer du hasard sur ordinateur et à vérifier qu'il suit bien la loi voulue. Ce chapitre donne le fil conducteur et les commandes MATLAB qui servent partout.",
+     "objectifs": "<ul><li>Savoir ce qu'on attend d'un générateur de nombres aléatoires.</li><li>Connaître les commandes MATLAB du BE.</li><li>Normaliser un histogramme pour le comparer à une loi.</li></ul>",
+     "prerequis": "Cours de probabilités : lois discrètes et continues, espérance, variance.",
+     "essentiel": "<ul><li>Tout part de nombres uniformes ; on compare toujours moyenne, variance et histogramme à la théorie.</li><li>Histogramme : effectifs $/N$ pour une loi discrète, $/(N\\Delta)$ pour une densité.</li></ul>",
+     "debut": 3,
+     "fin": 4,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le fil conducteur",
+       "page": 3
+      },
+      {
+       "titre": "Les commandes qui servent",
+       "page": 3
+      },
+      {
+       "titre": "Histogramme normalisé",
+       "page": 4
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-probabilites-matlab/chapitre-01.pdf"
+    },
+    {
+     "n": 2,
+     "titre": "Le générateur congruentiel linéaire",
+     "intro": "Un ordinateur ne tire pas au hasard : il calcule une suite qui en a l'air. On programme le générateur congruentiel et on observe ses défauts.",
+     "objectifs": "<ul><li>Programmer $x_{n+1}=(ax_n+b)\\bmod m$.</li><li>Observer la périodicité et le rôle de la graine.</li><li>Vérifier les conditions de période maximale.</li></ul>",
+     "prerequis": "Division euclidienne, PGCD, nombres premiers.",
+     "essentiel": "<ul><li>La suite est périodique, de période au plus $m$ : elle est pseudo-aléatoire.</li><li>$(3,3,5)$ : période 4 (1 absent) ou bloquée sur 1 ; $(5,3,8)$ : période 8 pour toute graine.</li></ul>",
+     "debut": 5,
+     "fin": 6,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le principe",
+       "page": 5
+      },
+      {
+       "titre": "Premier essai : a=3, b=3, m=5",
+       "page": 5
+      },
+      {
+       "titre": "Conditions de période maximale",
+       "page": 6
+      },
+      {
+       "titre": "Graine aléatoire",
+       "page": 6
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-probabilites-matlab/chapitre-02.pdf"
+    },
+    {
+     "n": 3,
+     "titre": "Valider un générateur : l'histogramme",
+     "intro": "Avant d'utiliser le générateur de MATLAB, on vérifie qu'il donne des entiers uniformes, avec l'histogramme des fréquences relatives.",
+     "objectifs": "<ul><li>Tracer les fréquences relatives des réalisations de randi.</li><li>Observer l'effet du nombre de tirages.</li></ul>",
+     "prerequis": "Chapitre 1.",
+     "essentiel": "<ul><li>Fréquence relative = effectif$/N$ ; elle tend vers la probabilité.</li><li>L'écart est en $1/\\sqrt N$.</li></ul>",
+     "debut": 7,
+     "fin": 8,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le test",
+       "page": 7
+      },
+      {
+       "titre": "Ce qu'il faut en dire",
+       "page": 8
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-probabilites-matlab/chapitre-03.pdf"
+    },
+    {
+     "n": 4,
+     "titre": "Lois discrètes : Bernoulli, binomiale, Poisson",
+     "intro": "À partir d'uniformes, on fabrique des variables discrètes : un seuil donne une Bernoulli, une somme une binomiale, un produit d'uniformes une loi de Poisson.",
+     "objectifs": "<ul><li>Générer Bernoulli et binomiale.</li><li>Programmer l'algorithme de Poisson et le valider.</li></ul>",
+     "prerequis": "Lois de Bernoulli, binomiale et de Poisson.",
+     "essentiel": "<ul><li>Bernoulli : $X=(U<p)$ ; binomiale : somme de $n$ Bernoulli.</li><li>Poisson : nombre de produits d'uniformes avant de passer sous $e^{-\\lambda}$ ; $E=\\mathrm{Var}=\\lambda$.</li></ul>",
+     "debut": 9,
+     "fin": 11,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Bernoulli par seuil",
+       "page": 9
+      },
+      {
+       "titre": "Binomiale comme somme de Bernoulli",
+       "page": 10
+      },
+      {
+       "titre": "Poisson par produit d'uniformes",
+       "page": 10
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-probabilites-matlab/chapitre-04.pdf"
+    },
+    {
+     "n": 5,
+     "titre": "Lois continues : exponentielle et Box-Muller",
+     "intro": "Pour une loi continue : inverser la fonction de répartition (loi exponentielle) ou faire un changement de variables (Box-Muller pour la loi normale).",
+     "objectifs": "<ul><li>Appliquer la méthode d'inversion.</li><li>Générer des gaussiennes par Box-Muller.</li><li>Comparer un histogramme normalisé à une densité.</li></ul>",
+     "prerequis": "Fonction de répartition, densité.",
+     "essentiel": "<ul><li>Exponentielle : $X=-\\ln(U)/\\lambda$, $E=1/\\lambda$, $\\mathrm{Var}=1/\\lambda^2$.</li><li>Box-Muller : $\\sqrt{-2\\ln U_1}\\cos(2\\pi U_2)$ suit $\\mathcal N(0,1)$.</li></ul>",
+     "debut": 12,
+     "fin": 13,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Méthode d'inversion",
+       "page": 12
+      },
+      {
+       "titre": "Méthode de Box-Muller",
+       "page": 13
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-probabilites-matlab/chapitre-05.pdf"
+    },
+    {
+     "n": 6,
+     "titre": "Le théorème central limite",
+     "intro": "Additionner beaucoup de variables indépendantes de même loi, centrer et réduire, donne une gaussienne. On le vérifie avec des sommes d'uniformes.",
+     "objectifs": "<ul><li>Calculer les paramètres du théorème pour des uniformes.</li><li>Observer la convergence quand $K$ augmente.</li></ul>",
+     "prerequis": "Espérance et variance d'une somme de variables indépendantes.",
+     "essentiel": "<ul><li>$(S_K-Km)/(\\sigma\\sqrt K)\\to\\mathcal N(0,1)$ ; uniformes : $m=1/2$, $\\sigma^2=1/12$.</li><li>$K=12$ : $S_{12}-6$ est presque gaussienne.</li></ul>",
+     "debut": 14,
+     "fin": 15,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "L'énoncé et les paramètres",
+       "page": 14
+      },
+      {
+       "titre": "La convergence",
+       "page": 15
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-probabilites-matlab/chapitre-06.pdf"
+    },
+    {
+     "n": 7,
+     "titre": "Compléments : lois discrètes quelconques",
+     "intro": "Générer n'importe quelle loi discrète en découpant $[0,1]$ en intervalles de longueurs $p_k$, d'abord sur un exemple puis dans une fonction générale.",
+     "objectifs": "<ul><li>Générer une variable discrète donnée par sa table.</li><li>Écrire et tester la fonction variables_discretes.</li></ul>",
+     "prerequis": "Chapitre 4.",
+     "essentiel": "<ul><li>Bornes = probabilités cumulées ; $X=x_k$ si $y\\in[P_{k-1},P_k[$.</li><li>Des poids se normalisent en divisant par leur somme.</li></ul>",
+     "debut": 16,
+     "fin": 17,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Une variable à quatre valeurs",
+       "page": 16
+      },
+      {
+       "titre": "La fonction générale variables_discretes",
+       "page": 17
+      },
+      {
+       "titre": "Le fichier test.m",
+       "page": 17
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-probabilites-matlab/chapitre-07.pdf"
+    },
+    {
+     "n": 8,
+     "titre": "Compléments : estimer des probabilités par simulation",
+     "intro": "Deux problèmes dont on connaît la réponse : des triplets d'entiers égaux, puis la loi du maximum d'un échantillon uniforme. On mesure la précision des estimations.",
+     "objectifs": "<ul><li>Estimer une probabilité par une fréquence relative.</li><li>Relier la précision au nombre de tirages.</li><li>Vérifier l'espérance et la variance du maximum.</li></ul>",
+     "prerequis": "Chapitres 3 et 7 ; loi binomiale.",
+     "essentiel": "<ul><li>Erreur relative d'une fréquence $\\approx1/\\sqrt{Mp}$ : un événement rare demande énormément de tirages.</li><li>$E[Z_N]=\\frac N{N+1}\\theta$, $\\mathrm{Var}(Z_N)=\\big(\\frac N{N+2}-\\frac{N^2}{(N+1)^2}\\big)\\theta^2$.</li></ul>",
+     "debut": 18,
+     "fin": 19,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Triplets d'entiers",
+       "page": 18
+      },
+      {
+       "titre": "Loi du maximum d'un échantillon uniforme",
+       "page": 19
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-probabilites-matlab/chapitre-08.pdf"
     }
    ]
   },
