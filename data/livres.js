@@ -1399,8 +1399,8 @@ window.LC = {
    "id": "be-logique-armoire",
    "matiere": "numerique",
    "titre": "BE de logique : l'armoire à vidéoprojecteurs",
-   "description": "Compte rendu illustré des séances 1 à 4 (MA7, MCV, MD20, MA20, MCC et bloc BGC validés), BGV et BGS validés, chef d'orchestre pas à pas (graphe, transitions, équations, schéma complet, tests) et assemblage de l'application, fiches d'identité de tous les modules et blocs, fiche de synthèse et boîte à outils Quartus.",
-   "pages": 49,
+   "description": "Compte rendu illustré des six séances, jusqu'à l'application complète validée sur l'armoire virtuelle : MA7, MCV, MD20, MA20, MCC, blocs BGV, BGC, BGS et chef d'orchestre (graphe, équations, schéma complet, assemblage, tests), obstacles et solutions, fiches d'identité de tous les modules, fiche de synthèse remplie et boîte à outils Quartus.",
+   "pages": 50,
    "pdf": "docs/be-logique-armoire.pdf",
    "fiche": null,
    "chapitres": [
@@ -1514,9 +1514,9 @@ window.LC = {
      "intro": "On termine les blocs BGV (avec MPAV) et BGS (avec MCS), deux modules <em>fournis</em>, puis on conçoit le chef d'orchestre qui enchaîne les trois blocs, et on teste l'ensemble avec l'armoire virtuelle.",
      "objectifs": "<ul><li>Intégrer MPAV et MCS, et tester BGV et BGS.</li><li>Concevoir le chef d'orchestre (machine 1 parmi $N$).</li><li>Assembler l'application et la tester sur l'armoire virtuelle.</li></ul>",
      "prerequis": "Séances 1 à 4.",
-     "essentiel": "<ul><li>MPAV et MCS sont fournis : on les intègre et on fait leurs tests unitaires.</li><li>Convention : RESET actif à 1 au niveau des blocs, porte NON avant <code>PRN</code>/<code>CLRN</code> dans les modules.</li><li>Chef d'orchestre : 4 <code>dffe</code> 1 parmi N, <code>ENA</code> à <code>vcc</code>, forcées à $E_1$ par <code>KEY[0]</code> ; sorties = bascules ($E_1$ reset des blocs, $E_2$, $E_3$, $E_4$ activation de BGV, BGC, BGS).</li><li>$E_i^+$ = « j'arrive » + « je reste » : $E_2^+ = E_1\\,\\text{REV} + E_2\\,\\nb{\\text{OKV}}$, etc. ; retour en $E_1$ sur les deux fins de temporisation ; code bon prioritaire.</li><li>Assemblage par fils nommés ; réveil = OU des deux boutons de choix ; tester le CO seul avec des interrupteurs avant de le brancher.</li><li>Afficheurs : HEX0-1 pour BGV, HEX2-3 pour BGC, HEX4-5 pour BGS ; serrures et présences vers l'armoire.</li></ul>",
+     "essentiel": "<ul><li>MPAV et MCS sont fournis : on les intègre et on fait leurs tests unitaires.</li><li>Convention : RESET actif à 1 au niveau des blocs, porte NON avant <code>PRN</code>/<code>CLRN</code> dans les modules.</li><li>Chef d'orchestre : 4 <code>dffe</code> 1 parmi N, <code>ENA</code> à <code>vcc</code>, forcées à $E_1$ par <code>KEY[0]</code> ; sorties = bascules ($E_1$ reset des blocs, $E_2$, $E_3$, $E_4$ activation de BGV, BGC, BGS).</li><li>$E_i^+$ = « j'arrive » + « je reste » : $E_2^+ = E_1\\,\\text{REV} + E_2\\,\\nb{\\text{OKV}}$, etc. ; retour en $E_1$ sur les deux fins de temporisation ; code bon prioritaire.</li><li>Assemblage par fils nommés ; réveil = OU des deux boutons de choix ; tester le CO seul avec des interrupteurs avant de le brancher.</li><li>Afficheurs : HEX5-4 pour BGV, HEX3-2 pour BGC, HEX1-0 pour BGS ; serrures et présences vers l'armoire.</li><li>Forçage : entrées <code>PRN</code>/<code>CLRN</code> inutilisées sur <code>vcc</code>, jamais sur <code>gnd</code> (actives à 0).</li><li><strong>Application complète validée sur l'armoire virtuelle.</strong></li></ul>",
      "debut": 29,
-     "fin": 40,
+     "fin": 41,
      "partie": null,
      "sections": [
       {
@@ -1528,8 +1528,16 @@ window.LC = {
        "page": 32
       },
       {
+       "titre": "Le compte rendu des séances 5 et 6",
+       "page": 39
+      },
+      {
+       "titre": "Les obstacles des séances 5 et 6",
+       "page": 39
+      },
+      {
        "titre": "Points de vigilance",
-       "page": 38
+       "page": 40
       }
      ],
      "methodes": [],
@@ -1538,17 +1546,17 @@ window.LC = {
     {
      "n": 6,
      "titre": "La fiche de synthèse",
-     "intro": "À la fin du projet, chaque binôme rend une fiche A4 recto verso au maximum. Ce chapitre en donne le plan imposé et un brouillon déjà rempli avec ce qui est fait ; les parties grisées sont à compléter en fin de projet.",
+     "intro": "À la fin du projet, chaque binôme rend une fiche A4 recto verso au maximum. Ce chapitre en donne le plan imposé et la fiche remplie, projet terminé. La version à rendre, mise en page sur une feuille A4 recto verso, est fournie à part avec le rapport complet.",
      "objectifs": "<ul><li>Connaître les rubriques attendues.</li><li>Disposer d'un test unitaire complet déjà rédigé.</li><li>Préparer difficultés et amélioration au fil des séances.</li></ul>",
      "prerequis": "Tout le carnet.",
      "essentiel": "<ul><li>Une page A4 recto verso au maximum, sept rubriques imposées.</li><li>Le test unitaire détaille les entrées, les sorties, et chaque action avec son effet observé.</li><li>Noter difficultés et idées au fil des séances : c'est ce qui rend la fiche concrète.</li></ul>",
-     "debut": 41,
-     "fin": 42,
+     "debut": 42,
+     "fin": 43,
      "partie": null,
      "sections": [
       {
        "titre": "Le brouillon",
-       "page": 41
+       "page": 42
       }
      ],
      "methodes": [],
@@ -1561,37 +1569,37 @@ window.LC = {
      "objectifs": "<ul><li>Savoir quel composant prendre et comment le régler.</li><li>Câbler sans erreur de nom, de largeur ou de polarité.</li><li>Diagnostiquer seul une panne sur la carte.</li></ul>",
      "prerequis": "Aucun.",
      "essentiel": "<ul><li>Un module : <code>.bdf</code>, symbole (à régénérer après chaque changement d'E/S), <em>Update Symbol</em> dans la page principale.</li><li>Fil fin = un bit <code>A[i]</code> ; bus épais = <code>A[n..0]</code> ; même nom = même fil ; un fil, un nom ; un nom, une source ; entrée non branchée = 1.</li><li>Portes de 2, 3, 4, 6, 8, 12 entrées ; <code>lpm_constant</code> (décimal), <code>lpm_compare</code> (une sortie), <code>lpm_mux</code> (données bout à bout, entrée 0 en poids faible).</li><li>Bascules : CLK = <code>clock50</code>, événements sur <code>ENA</code>, forçage par <code>PRN</code>/<code>CLRN</code> actifs à 0.</li><li>Panne : bon <code>.sof</code>, warnings, LED en binaire, comparaison bit à bit.</li></ul>",
-     "debut": 43,
-     "fin": 49,
+     "debut": 44,
+     "fin": 50,
      "partie": null,
      "sections": [
       {
        "titre": "Fiche 1 : créer un module et l'utiliser",
-       "page": 43
-      },
-      {
-       "titre": "Fiche 2 : les composants utilisés et leurs réglages",
-       "page": 43
-      },
-      {
-       "titre": "Fiche 3 : fils, bus et noms",
        "page": 44
       },
       {
-       "titre": "Fiche 4 : constantes, comparateurs, multiplexeurs",
+       "titre": "Fiche 2 : les composants utilisés et leurs réglages",
+       "page": 44
+      },
+      {
+       "titre": "Fiche 3 : fils, bus et noms",
        "page": 45
       },
       {
-       "titre": "Fiche 5 : bascules, horloge, forçage",
+       "titre": "Fiche 4 : constantes, comparateurs, multiplexeurs",
        "page": 46
       },
       {
-       "titre": "Fiche 6 : la carte, compiler, programmer",
+       "titre": "Fiche 5 : bascules, horloge, forçage",
        "page": 47
       },
       {
-       "titre": "Fiche 7 : trouver une panne",
+       "titre": "Fiche 6 : la carte, compiler, programmer",
        "page": 48
+      },
+      {
+       "titre": "Fiche 7 : trouver une panne",
+       "page": 49
       }
      ],
      "methodes": [],
