@@ -14,7 +14,7 @@ Usage : python outils/decouper_tp.py <ancien> <dossier de travail>
     git show <c>:docs/tp-courants-faibles/bilan-rc-bode.pdf > <ancien>/bilan-rc-bode.pdf
     git show <c>:data/livres.js > <ancien>/livres.js
 Écrit docs/<livre>.pdf, docs/<livre>/chapitre-NN.pdf, la fiche et l'annexe, puis remplace dans data/livres.js
-l'entrée « tp-courants-faibles » (ou les trois entrées tp1/tp2/tp3 si le script a déjà tourné).
+l'entrée « tp-courants-faibles » (ou les entrées tp1/tp2 si le script a déjà tourné ; le livre tp3 n'est plus produit ici).
 """
 import copy, json, re, shutil, subprocess, sys
 from pathlib import Path
@@ -37,16 +37,11 @@ LIVRES_TP = [
          ligne1="Matériel de la salle · PSpice",
          ligne2="Bode et réponse indicielle d'un RC · compte rendu de séance · bilan PSpice",
          description="Consignes de la salle de TP et mode d'emploi des appareils, rappels PSpice, puis le TP2 : ce qu'il faut préparer, la théorie utile, les réglages et les résultats attendus chiffrés (Bode, constante de temps, FFT). Compte rendu de la séance mesure, signaux et filtre RC, avec son bilan PSpice."),
-    dict(id='tp3-bobine-reelle', chapitres=[1, 7, 8],
-         titre="TP3 de circuits (courants faibles) : caractérisation d'une bobine réelle",
-         court="TP3 — Caractérisation d'une bobine réelle",
-         ligne1="Matériel de la salle",
-         ligne2="Mesure de R_L, L et C_L · filtre passe-haut · second ordre",
-         description="Consignes de la salle de TP et mode d'emploi des appareils, puis le TP3 : ce qu'il faut préparer, la mesure de la résistance, de l'inductance et de la capacité parasite d'une bobine réelle, son effet sur un filtre passe-haut et ce qui est évalué. Annexe sur les fonctions de transfert du second ordre."),
+    # tp3-bobine-reelle : depuis le 11/12/2026, livre à part (guide de séance pas à pas), écrit en LaTeX et
+    # publié par tp3-sources/publier.py (hors dépôt). Ne pas le remettre ici : une relance l'écraserait.
 ]
 # renvois vers un autre livre, à préciser dans les prérequis affichés sur le site
 PREREQUIS = {
-    ('tp3-bobine-reelle', 7): "TP1 (résonance, second ordre) et TP2 (Bode, temps de montée) : chapitre 4 du livre TP1 et chapitre 5 du livre TP2.",
 }
 
 PREAMBULE = r"""\documentclass[11pt]{article}

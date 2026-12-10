@@ -959,149 +959,306 @@ window.LC = {
    "id": "tp3-bobine-reelle",
    "matiere": "electricite",
    "titre": "TP3 de circuits (courants faibles) : caractérisation d'une bobine réelle",
-   "description": "Consignes de la salle de TP et mode d'emploi des appareils, puis le TP3 : ce qu'il faut préparer, la mesure de la résistance, de l'inductance et de la capacité parasite d'une bobine réelle, son effet sur un filtre passe-haut et ce qui est évalué. Annexe sur les fonctions de transfert du second ordre.",
-   "pages": 16,
+   "description": "Guide de séance pas à pas : ce qui est évalué, les gestes sur le GBF, l'oscilloscope et le multimètre, les rappels de la préparation (résonance, bobine réelle, filtre passe-haut), puis chaque mesure dans l'ordre ($R_L$ à la résonance et en continu, L par la réponse indicielle, simulation et relevé de Bode du filtre) avec schéma, réglages, courbe attendue, valeurs et réponses types pour l'oral.",
+   "pages": 21,
    "pdf": "docs/tp3-bobine-reelle.pdf",
    "fiche": "docs/tp3-bobine-reelle/fiche-revision.pdf",
    "chapitres": [
     {
      "n": 1,
-     "titre": "Consignes et matériel de la salle de TP",
-     "intro": "Les trois TP de circuits reposent sur les mêmes appareils et les mêmes règles de travail. Ce chapitre les regroupe : ce qu'on attend d'un étudiant en séance, puis le mode d'emploi de chaque appareil, avec les pièges qui font perdre du temps.",
-     "objectifs": "<ul><li>Savoir ce qui est attendu avant, pendant et après une séance.</li><li>Lire la valeur d'une résistance ; régler correctement le GBF.</li><li>Régler l'oscilloscope sans « autoscale » et faire des mesures fiables.</li><li>Utiliser le multimètre en voltmètre, ampèremètre et ohmmètre.</li></ul>",
-     "prerequis": "Aucun.",
-     "essentiel": "",
+     "titre": "Le TP3 en un coup d'œil",
+     "intro": "Ce qui est évalué, les valeurs du sujet et l'ordre des mesures : la carte de la séance.",
+     "objectifs": "<ul><li>Savoir ce qui est évalué et comment se déroule la séance.</li><li>Connaître les valeurs du sujet et l'ordre des mesures.</li></ul>",
+     "prerequis": "TP1 (résonance) et TP2 (Bode, réponse indicielle).",
+     "essentiel": "<ul><li>En séance, $f_r\\approx4$ kHz avec $L\\approx50$ mH : on câble $C=33$ nF (et non les 507 nF de la préparation à 1 kHz).</li><li>Apporter le projet PSpice, du papier semi-log et la calculatrice.</li></ul>",
      "debut": 3,
-     "fin": 7,
+     "fin": 4,
      "partie": null,
      "sections": [
       {
-       "titre": "Déroulement d'un TP",
+       "titre": "Ce qui est évalué",
        "page": 3
       },
       {
-       "titre": "Code des couleurs des résistances",
+       "titre": "Les valeurs du sujet",
        "page": 3
       },
       {
-       "titre": "Le générateur de fonctions (GBF)",
+       "titre": "Déroulé de la séance",
        "page": 4
-      },
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp3-bobine-reelle/chapitre-01.pdf"
+    },
+    {
+     "n": 2,
+     "titre": "Les gestes de base : GBF, oscilloscope, multimètre",
+     "intro": "Les quatre gestes du TP : régler une amplitude à vide, lire une amplitude et une fréquence, lire un temps, mesurer un courant continu.",
+     "objectifs": "<ul><li>Régler le GBF en tension à vide et le vérifier.</li><li>Mesurer amplitude, fréquence, déphasage et temps à l'oscilloscope sans « autoscale ».</li><li>Brancher un ampèremètre sans fausser la mesure.</li></ul>",
+     "prerequis": "Chapitre 1 du livre TP1 (appareils de la salle).",
+     "essentiel": "<ul><li>GBF en High Z : l'affichage est la tension à vide $E_g$.</li><li>Petits signaux : moyennage, limitation de bande, V/div réduits.</li></ul>",
+     "debut": 5,
+     "fin": 6,
+     "partie": null,
+     "sections": [
       {
-       "titre": "L'oscilloscope",
+       "titre": "Le GBF : régler 2 V crête à crête à vide",
        "page": 5
       },
       {
-       "titre": "Le multimètre",
-       "page": 6
+       "titre": "L'oscilloscope : lire une amplitude, une fréquence, un temps",
+       "page": 5
       },
       {
-       "titre": "La plaquette de câblage",
-       "page": 7
+       "titre": "Le multimètre et l'alimentation stabilisée",
+       "page": 6
       }
      ],
      "methodes": [
       {
-       "num": "1.1",
-       "titre": "Avant, pendant et après une séance",
-       "page": 3
-      },
-      {
-       "num": "1.2",
-       "titre": "Mettre en route le GBF",
-       "page": 4
-      },
-      {
-       "num": "1.3",
-       "titre": "Régler l'oscilloscope sans autoscale",
+       "num": "2.1",
+       "titre": "Régler et vérifier l'amplitude à vide",
        "page": 5
       },
       {
-       "num": "1.4",
-       "titre": "Câbler et vérifier un montage",
-       "page": 7
+       "num": "2.2",
+       "titre": "Les réglages dans l'ordre",
+       "page": 5
       }
      ],
-     "pdf": "docs/tp3-bobine-reelle/chapitre-01.pdf"
+     "pdf": "docs/tp3-bobine-reelle/chapitre-02.pdf"
     },
     {
-     "n": 7,
-     "titre": "TP3 — Caractérisation d'une bobine réelle",
-     "intro": "Une bobine réelle n'est pas une inductance pure : son fil a une résistance $R_L$, et ses spires forment entre elles une petite capacité $C_L$. Ce TP réutilise les méthodes des TP1 et TP2 (résonance, réponse indicielle, Bode) pour <em>mesurer</em> $R_L$, $L$ et $C_L$, puis montre l'effet de $R_L$ sur un filtre passe-haut.",
-     "objectifs": "<ul><li>Choisir une méthode de mesure temporelle ou fréquentielle adaptée à la grandeur cherchée.</li><li>Mesurer $R_L$ (résonance, continu), $L$ (réponse indicielle) et $C_L$ (filtre réjecteur).</li><li>Expliquer les conséquences de la non-idéalité de la bobine sur un montage.</li></ul>",
-     "prerequis": "TP1 (résonance, second ordre) et TP2 (Bode, temps de montée) : chapitre 4 du livre TP1 et chapitre 5 du livre TP2.",
-     "essentiel": "",
-     "debut": 8,
-     "fin": 14,
+     "n": 3,
+     "titre": "Ce qu'il faut savoir avant la séance",
+     "intro": "La théorie de la préparation qui sert en salle : impédances, résonance, modèle de la bobine réelle et filtre du premier ordre.",
+     "objectifs": "<ul><li>Énoncer la définition et les propriétés de la résonance.</li><li>Lire le Bode de l'impédance d'une bobine réelle.</li><li>Écrire les fonctions de transfert du filtre, bobine idéale et réelle.</li></ul>",
+     "prerequis": "Nombres complexes, diagrammes de Bode d'ordre 1.",
+     "essentiel": "<ul><li>Résonance : impédance réelle, $u$ et $i$ en phase, $|Z|$ extrémal.</li><li>$R_L=R_g\\,V_e/(E_g-V_e)$ ; filtre réel : $K=\\frac{R_L}{R+R_L}$, $\\omega_1=\\frac{R_L}L$, $\\omega_2=\\frac{R+R_L}L$.</li></ul>",
+     "debut": 7,
+     "fin": 9,
      "partie": null,
      "sections": [
       {
-       "titre": "À préparer : la bobine réelle",
+       "titre": "Bobine et condensateur idéaux",
+       "page": 7
+      },
+      {
+       "titre": "La résonance d'une impédance",
+       "page": 7
+      },
+      {
+       "titre": "La bobine réelle et son impédance",
        "page": 8
       },
       {
-       "titre": "Pendant la séance : mesurer RL",
+       "titre": "Le filtre passe-haut, bobine idéale puis réelle",
+       "page": 8
+      },
+      {
+       "titre": "Les deux calculs de la préparation à refaire en salle",
        "page": 9
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp3-bobine-reelle/chapitre-03.pdf"
+    },
+    {
+     "n": 4,
+     "titre": "Mesurer la résistance à la résonance",
+     "intro": "Un circuit $LC$ série sur le GBF : à la résonance, $L$ et $C$ s'annulent et la tension mesurée donne $R_L$ par le pont diviseur.",
+     "objectifs": "<ul><li>Choisir $C$ pour $f_r\\approx4$ kHz.</li><li>Trouver expérimentalement la résonance.</li><li>En déduire $R_L$.</li></ul>",
+     "prerequis": "Chapitre 3.",
+     "essentiel": "<ul><li>$C=33$ nF, $f_r\\approx3{,}9$ kHz : chercher le minimum de $V_e$.</li><li>$R_L=R_g\\,V_e/(E_g-V_e)$, $E_g=2$ V crête à crête.</li></ul>",
+     "debut": 10,
+     "fin": 11,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le choix de C",
+       "page": 10
       },
       {
-       "titre": "Pendant la séance : mesurer L",
+       "titre": "Le montage",
+       "page": 10
+      },
+      {
+       "titre": "Les étapes",
+       "page": 10
+      },
+      {
+       "titre": "Le schéma équivalent à fr et les valeurs attendues",
        "page": 11
-      },
+      }
+     ],
+     "methodes": [
       {
-       "titre": "Pendant la séance : la bobine dans un filtre passe-haut",
+       "num": "4.1",
+       "titre": "Mesurer $R_L$ à la résonance",
+       "page": 10
+      }
+     ],
+     "pdf": "docs/tp3-bobine-reelle/chapitre-04.pdf"
+    },
+    {
+     "n": 5,
+     "titre": "Mesurer la résistance en continu",
+     "intro": "En continu la bobine n'est plus que sa résistance : $R_L=U/I$, mesure de contrôle de fin de séance.",
+     "objectifs": "<ul><li>Donner le modèle de la bobine en continu.</li><li>Tracer le schéma avec l'ampèremètre.</li><li>Juger la cohérence avec la résonance.</li></ul>",
+     "prerequis": "Chapitre 2 (multimètre, alimentation).",
+     "essentiel": "<ul><li>Ampèremètre en série, voltmètre aux bornes de la bobine seule.</li><li>Résultat proche de la valeur à la résonance (un peu plus faible).</li></ul>",
+     "debut": 12,
+     "fin": 13,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le modèle en continu",
        "page": 12
       },
       {
-       "titre": "Pour aller plus loin : mesurer CL",
-       "page": 13
+       "titre": "Le schéma de mesure",
+       "page": 12
       },
       {
-       "titre": "Ce qui est évalué",
-       "page": 13
+       "titre": "Les étapes",
+       "page": 12
+      }
+     ],
+     "methodes": [
+      {
+       "num": "5.1",
+       "titre": "Mesurer $R_L$ en continu",
+       "page": 12
+      }
+     ],
+     "pdf": "docs/tp3-bobine-reelle/chapitre-05.pdf"
+    },
+    {
+     "n": 6,
+     "titre": "Mesurer l'inductance par la réponse indicielle",
+     "intro": "Un échelon de tension sur la bobine : le courant s'établit avec $\\tau=L/(R_g+R_L)$, la mesure de $\\tau$ donne $L$.",
+     "objectifs": "<ul><li>Choisir la fréquence du signal carré ($5\\tau\\ll T/2$).</li><li>Mesurer le temps de descente.</li><li>En déduire $L$ avec $R_g+R_L$.</li></ul>",
+     "prerequis": "TP2 (réponse indicielle, temps de montée).",
+     "essentiel": "<ul><li>Carré $[0;1]$ V : 1 Vpp, offset 0,5 V, $f\\approx50$ Hz.</li><li>$L=(R_g+R_L)\\,t_{90\\to10\\%}/2{,}2$.</li></ul>",
+     "debut": 14,
+     "fin": 15,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le montage et la théorie",
+       "page": 14
+      },
+      {
+       "titre": "Le choix de la fréquence",
+       "page": 14
+      },
+      {
+       "titre": "Les étapes",
+       "page": 15
+      }
+     ],
+     "methodes": [
+      {
+       "num": "6.1",
+       "titre": "Mesurer $L$",
+       "page": 15
+      }
+     ],
+     "pdf": "docs/tp3-bobine-reelle/chapitre-06.pdf"
+    },
+    {
+     "n": 7,
+     "titre": "Le filtre passe-haut : simulation PSpice",
+     "intro": "Le Bode du filtre passe-haut simulé sous PSpice, bobine idéale puis avec $R_L$ : ce qu'on doit trouver en mesure et sur quelle plage mesurer.",
+     "objectifs": "<ul><li>Simuler le Bode et mesurer $f_c$ à $-3$ dB.</li><li>Justifier la plage de mesure.</li><li>Expliquer et chiffrer le plateau en très basse fréquence.</li></ul>",
+     "prerequis": "Chapitre 3 (fonctions de transfert).",
+     "essentiel": "<ul><li>$f_c=R/(2\\pi L)\\approx7$ kHz.</li><li>Plateau à $20\\log\\frac{R_L}{R+R_L}$ en très basse fréquence ; mesurer de 10 Hz à 30 kHz.</li></ul>",
+     "debut": 16,
+     "fin": 17,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le circuit",
+       "page": 16
+      },
+      {
+       "titre": "Les étapes sous PSpice",
+       "page": 16
+      },
+      {
+       "titre": "Les courbes attendues",
+       "page": 17
+      },
+      {
+       "titre": "Les trois justifications demandées",
+       "page": 17
       }
      ],
      "methodes": [
       {
        "num": "7.1",
-       "titre": "Mesurer $R_L$ à la résonance",
-       "page": 10
-      },
-      {
-       "num": "7.2",
-       "titre": "Mesurer $L$ par la réponse indicielle",
-       "page": 11
+       "titre": "Tracer le Bode du filtre",
+       "page": 16
       }
      ],
      "pdf": "docs/tp3-bobine-reelle/chapitre-07.pdf"
     },
     {
      "n": 8,
-     "titre": "Annexe : fonctions de transfert du second ordre",
-     "intro": "Les quatre filtres du second ordre partagent le même dénominateur ; seul le numérateur change. Cette annexe donne les formes standards et les résultats à connaître pour caractériser un filtre à partir de ses mesures.",
-     "objectifs": "<ul><li>Reconnaître les formes standards passe-bas, passe-haut, passe-bande, coupe-bande.</li><li>Relier $m$ et $Q$ à l'allure du Bode : maximum, coupure, bande passante.</li></ul>",
-     "prerequis": "Diagrammes de Bode d'ordre 1.",
-     "essentiel": "",
-     "debut": 15,
-     "fin": 16,
+     "titre": "Le filtre passe-haut : relevé de Bode",
+     "intro": "Le relevé point par point du filtre câblé, très basses fréquences comprises, tracé à la main et rendu en fin de séance.",
+     "objectifs": "<ul><li>Relever un Bode en gain.</li><li>Mesurer les petites tensions en très basse fréquence.</li><li>Annoter le relevé.</li></ul>",
+     "prerequis": "Chapitre 7 ; relevé de Bode du TP2.",
+     "essentiel": "<ul><li>Points serrés autour de $f_1$ et $f_c$, au moins 3 points sur le plateau.</li><li>Annoter asymptotes, plateau, $f_1$, $f_2$, $f_c$, pentes.</li></ul>",
+     "debut": 18,
+     "fin": 19,
      "partie": null,
      "sections": [
       {
-       "titre": "Dénominateur commun",
-       "page": 15
+       "titre": "Les étapes",
+       "page": 18
       },
       {
-       "titre": "Les quatre filtres",
-       "page": 15
+       "titre": "Le relevé à la main",
+       "page": 18
       }
      ],
      "methodes": [
       {
        "num": "8.1",
-       "titre": "Caractériser un filtre du second ordre à partir de mesures",
-       "page": 16
+       "titre": "Relever le Bode du filtre",
+       "page": 18
       }
      ],
      "pdf": "docs/tp3-bobine-reelle/chapitre-08.pdf"
+    },
+    {
+     "n": 9,
+     "titre": "Fiche mémo et questions d'oral",
+     "intro": "Les formules, les idées à retenir et les réponses courtes aux questions d'oral, à relire juste avant la séance.",
+     "objectifs": "<ul><li>Retenir les formules du TP.</li><li>Répondre en une phrase à chaque question de la grille.</li></ul>",
+     "prerequis": "Chapitres 3 à 8.",
+     "essentiel": "<ul><li>Trois mesures de $R_L$ (résonance, continu, plateau) qui doivent concorder.</li><li>Toujours justifier : modèle utilisé, choix de fréquence, cohérence.</li></ul>",
+     "debut": 20,
+     "fin": 21,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Les formules",
+       "page": 20
+      },
+      {
+       "titre": "Pour retenir",
+       "page": 20
+      },
+      {
+       "titre": "Questions d'oral et réponses courtes",
+       "page": 21
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp3-bobine-reelle/chapitre-09.pdf"
     }
    ]
   },

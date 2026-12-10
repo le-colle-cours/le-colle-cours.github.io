@@ -44,6 +44,7 @@ LIVRES = [
     # (16, 'tp-courants-faibles') : retiré le 10/12/2026, remplacé dans data/livres.js par tp1-simulation-rlc,
     # tp2-instrumentation-rc et tp3-bobine-reelle, assemblés par outils/decouper_tp.py à partir du PDF du carnet.
     # Une régénération complète les ferait disparaître : relancer decouper_tp.py ensuite (mode d'emploi en tête du script).
+    # Depuis le 11/12/2026, tp3-bobine-reelle est un guide de séance à part, publié par tp3-sources/publier.py.
     ('4a', 'logique-combinatoire', 'numerique', 'Logique combinatoire',
      "Conception des systèmes logiques, partie I : algèbre de Boole, tables de vérité, Karnaugh, états indéterminés ; codage et numération binaire (complément à 2, virgule fixe et flottante, codes)."),
     ('4b', 'logique-sequentielle', 'numerique', 'Logique séquentielle',
