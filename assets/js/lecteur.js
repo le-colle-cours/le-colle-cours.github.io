@@ -14,7 +14,8 @@
   $('#rd-dl').href = fichier;
   $('#rd-dl').setAttribute('download', nomPdf(fichier));
   if (C) {
-    const prec = L.chapitres.find(c => c.n === C.n - 1), suiv = L.chapitres.find(c => c.n === C.n + 1);
+    // voisins dans l'ordre du livre (les numéros peuvent sauter : livres de TP qui gardent la numérotation du carnet)
+    const iC = L.chapitres.indexOf(C), prec = L.chapitres[iC - 1], suiv = L.chapitres[iC + 1];
     $('#rd-chap').innerHTML = `${prec ? `<a href="${urlLecteur(L, prec)}" title="Chapitre précédent" aria-label="Chapitre précédent">← <span class="rd-hide-sm">Ch. ${prec.n}</span></a>` : ''}
       ${suiv ? `<a href="${urlLecteur(L, suiv)}" title="Chapitre suivant" aria-label="Chapitre suivant"><span class="rd-hide-sm">Ch. ${suiv.n} </span>→</a>` : ''}`;
   }

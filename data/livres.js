@@ -513,13 +513,13 @@ window.LC = {
    ]
   },
   {
-   "id": "tp-courants-faibles",
+   "id": "tp1-simulation-rlc",
    "matiere": "electricite",
-   "titre": "TP de circuits (courants faibles) : consignes et préparations",
-   "description": "Consignes de la salle de TP et mode d'emploi des appareils (GBF, oscilloscope, multimètre), prise en main de PLECS et PSpice, puis pour chaque TP (simulation RLC, instrumentation et ordre 1, bobine réelle) : ce qu'il faut préparer, la théorie, les réglages et les résultats attendus chiffrés. Compte rendu de la séance mesure, signaux et filtre RC, avec son bilan PSpice.",
-   "pages": 46,
-   "pdf": "docs/tp-courants-faibles.pdf",
-   "fiche": "docs/tp-courants-faibles/fiche-revision.pdf",
+   "titre": "TP1 de circuits (courants faibles) : simulation du RLC sous PLECS et PSpice",
+   "description": "Consignes de la salle de TP et mode d'emploi des appareils (GBF, oscilloscope, multimètre), prise en main de PLECS et PSpice, puis le TP1 : ce qu'il faut préparer, le RLC série en filtre passe-bas (PLECS) et en impédance résonante (PSpice), l'impédance d'entrée d'un oscilloscope et la sonde compensée. Annexe sur les fonctions de transfert du second ordre.",
+   "pages": 26,
+   "pdf": "docs/tp1-simulation-rlc.pdf",
+   "fiche": "docs/tp1-simulation-rlc/fiche-revision.pdf",
    "chapitres": [
     {
      "n": 1,
@@ -528,58 +528,58 @@ window.LC = {
      "objectifs": "<ul><li>Savoir ce qui est attendu avant, pendant et après une séance.</li><li>Lire la valeur d'une résistance ; régler correctement le GBF.</li><li>Régler l'oscilloscope sans « autoscale » et faire des mesures fiables.</li><li>Utiliser le multimètre en voltmètre, ampèremètre et ohmmètre.</li></ul>",
      "prerequis": "Aucun.",
      "essentiel": "",
-     "debut": 5,
-     "fin": 9,
+     "debut": 3,
+     "fin": 7,
      "partie": null,
      "sections": [
       {
        "titre": "Déroulement d'un TP",
-       "page": 5
+       "page": 3
       },
       {
        "titre": "Code des couleurs des résistances",
-       "page": 5
+       "page": 3
       },
       {
        "titre": "Le générateur de fonctions (GBF)",
-       "page": 6
+       "page": 4
       },
       {
        "titre": "L'oscilloscope",
-       "page": 7
+       "page": 5
       },
       {
        "titre": "Le multimètre",
-       "page": 8
+       "page": 6
       },
       {
        "titre": "La plaquette de câblage",
-       "page": 9
+       "page": 7
       }
      ],
      "methodes": [
       {
        "num": "1.1",
        "titre": "Avant, pendant et après une séance",
-       "page": 5
+       "page": 3
       },
       {
        "num": "1.2",
        "titre": "Mettre en route le GBF",
-       "page": 6
+       "page": 4
       },
       {
        "num": "1.3",
        "titre": "Régler l'oscilloscope sans autoscale",
-       "page": 7
+       "page": 5
       },
       {
        "num": "1.4",
        "titre": "Câbler et vérifier un montage",
-       "page": 9
+       "page": 7
       }
      ],
-     "pdf": "docs/tp-courants-faibles/chapitre-01.pdf"
+     "pdf": "docs/tp1-simulation-rlc/chapitre-01.pdf"
     },
     {
      "n": 2,
@@ -588,45 +588,45 @@ window.LC = {
      "objectifs": "<ul><li>Saisir un circuit et régler les composants.</li><li>Faire une simulation temporelle et afficher des signaux sur l'oscilloscope.</li><li>Appliquer un échelon, un signal carré ou sinusoïdal ; comparer plusieurs simulations.</li><li>Faire une analyse fréquentielle (AC Sweep) et obtenir un diagramme de Bode.</li></ul>",
      "prerequis": "Chapitre 1.",
      "essentiel": "",
-     "debut": 10,
-     "fin": 12,
+     "debut": 8,
+     "fin": 10,
      "partie": null,
      "sections": [
       {
        "titre": "Saisir un schéma",
-       "page": 10
+       "page": 8
       },
       {
        "titre": "Simulation temporelle",
-       "page": 10
+       "page": 8
       },
       {
        "titre": "Échelon, signal carré, sinusoïde",
-       "page": 11
+       "page": 9
       },
       {
        "titre": "Analyse fréquentielle (AC Sweep)",
-       "page": 11
+       "page": 9
       }
      ],
      "methodes": [
       {
        "num": "2.1",
        "titre": "Saisir un circuit dans PLECS",
-       "page": 10
+       "page": 8
       },
       {
        "num": "2.2",
        "titre": "Simuler et visualiser une tension",
-       "page": 11
+       "page": 9
       },
       {
        "num": "2.3",
        "titre": "Tracer un diagramme de Bode dans PLECS",
-       "page": 12
+       "page": 10
       }
      ],
-     "pdf": "docs/tp-courants-faibles/chapitre-02.pdf"
+     "pdf": "docs/tp1-simulation-rlc/chapitre-02.pdf"
     },
     {
      "n": 3,
@@ -635,58 +635,58 @@ window.LC = {
      "objectifs": "<ul><li>Organiser un projet en schématiques.</li><li>Choisir les bonnes bibliothèques, sources et facteurs d'échelle.</li><li>Faire une analyse temporelle, fréquentielle, en continu, paramétrique et de Fourier.</li></ul>",
      "prerequis": "Chapitre 1.",
      "essentiel": "",
-     "debut": 13,
-     "fin": 16,
+     "debut": 11,
+     "fin": 14,
      "partie": null,
      "sections": [
       {
        "titre": "Projet et schématiques",
-       "page": 13
+       "page": 11
       },
       {
        "titre": "Bibliothèques, masse et facteurs d'échelle",
-       "page": 13
+       "page": 11
       },
       {
        "titre": "Les sources",
-       "page": 14
+       "page": 12
       },
       {
        "titre": "Analyse temporelle (Time Domain)",
-       "page": 14
+       "page": 12
       },
       {
        "titre": "Analyse fréquentielle (AC Sweep)",
-       "page": 15
+       "page": 13
       },
       {
        "titre": "Analyses en continu, paramétrique et de Fourier",
-       "page": 15
+       "page": 13
       }
      ],
      "methodes": [
       {
        "num": "3.1",
        "titre": "Créer un projet PSpice",
-       "page": 13
+       "page": 11
       },
       {
        "num": "3.2",
        "titre": "Faire une analyse temporelle",
-       "page": 15
+       "page": 13
       },
       {
        "num": "3.3",
        "titre": "Tracer un diagramme de Bode dans PSpice",
-       "page": 15
+       "page": 13
       },
       {
        "num": "3.4",
        "titre": "Analyse paramétrique (plusieurs valeurs d'un composant)",
-       "page": 16
+       "page": 14
       }
      ],
-     "pdf": "docs/tp-courants-faibles/chapitre-03.pdf"
+     "pdf": "docs/tp1-simulation-rlc/chapitre-03.pdf"
     },
     {
      "n": 4,
@@ -695,153 +695,37 @@ window.LC = {
      "objectifs": "<ul><li>Simuler un circuit quelconque : réponse temporelle, fréquentielle, analyse paramétrique.</li><li>Distinguer, pour un filtre d'ordre 2, la coupure à §I-3dB, la fréquence propre et la fréquence du maximum de gain.</li><li>Connaître les propriétés d'une impédance à la résonance.</li><li>Comprendre et régler une sonde passive compensée.</li></ul>",
      "prerequis": "Chapitres 2 et 3 ; annexe du chapitre 8.",
      "essentiel": "",
-     "debut": 17,
-     "fin": 26,
+     "debut": 15,
+     "fin": 24,
      "partie": null,
      "sections": [
       {
        "titre": "À préparer : le RLC série en filtre passe-bas",
-       "page": 17
+       "page": 15
       },
       {
        "titre": "Pendant la séance : simulations PLECS",
-       "page": 19
+       "page": 17
       },
       {
        "titre": "PSpice : impédance du RLC série et résonance",
-       "page": 20
+       "page": 18
       },
       {
        "titre": "Pour aller plus loin : impédance d'entrée d'un oscilloscope",
-       "page": 22
+       "page": 20
       },
       {
        "titre": "Sonde passive : pont diviseur compensé",
-       "page": 24
+       "page": 22
       },
       {
        "titre": "Bilan à savoir (réutilisé au TP3)",
-       "page": 26
+       "page": 24
       }
      ],
      "methodes": [],
-     "pdf": "docs/tp-courants-faibles/chapitre-04.pdf"
-    },
-    {
-     "n": 5,
-     "titre": "TP2 — Instrumentation et circuits RC d'ordre 1",
-     "intro": "Ce TP fait passer de la simulation au banc de mesure. On apprend à se servir du multimètre, de l'alimentation, du GBF et de l'oscilloscope, puis on caractérise un circuit RC du premier ordre de deux façons : en fréquence (diagramme de Bode) et dans le temps (réponse à un échelon). La dernière partie relie le Bode au spectre des signaux.",
-     "objectifs": "<ul><li>Utiliser les appareils de la salle, sans « autoscale ».</li><li>Mesurer une fréquence de coupure à §I-3dB et un déphasage ; relever un diagramme de Bode.</li><li>Distinguer régime transitoire et régime permanent ; mesurer une constante de temps et un temps de montée.</li><li>Lire un Bode pour prévoir la réponse à un signal donné ; utiliser la FFT de l'oscilloscope.</li></ul>",
-     "prerequis": "Chapitre 1.",
-     "essentiel": "",
-     "debut": 27,
-     "fin": 33,
-     "partie": null,
-     "sections": [
-      {
-       "titre": "À préparer : la théorie utile",
-       "page": 27
-      },
-      {
-       "titre": "Pendant la séance",
-       "page": 29
-      }
-     ],
-     "methodes": [
-      {
-       "num": "5.1",
-       "titre": "Relever le Bode d'un système d'ordre 1",
-       "page": 31
-      }
-     ],
-     "pdf": "docs/tp-courants-faibles/chapitre-05.pdf"
-    },
-    {
-     "n": 6,
-     "titre": "Bilan — Mesure, signaux et filtre RC",
-     "intro": "Compte rendu court de la séance : pour chaque partie, ce qu'on a fait, comment, pourquoi, et ce qu'il faut en retenir. La simulation PSpice du filtre RC est détaillée dans un bilan séparé de cinq pages (procédure complète, diagrammes de Bode tracés, réponses justifiées) : <a href=\"https://le-colle-cours.github.io/docs/tp-courants-faibles/bilan-rc-bode.pdf\" target=\"_blank\" rel=\"noopener\"><span>bilan RC et Bode sous PSpice (PDF)</span></a>.",
-     "objectifs": "<ul><li>Comprendre pourquoi un voltmètre peut fausser une mesure, et estimer sa résistance d'entrée.</li><li>Calculer valeur moyenne et valeur efficace d'une sinusoïde, d'une sinusoïde décalée et d'un créneau.</li><li>Mesurer $\\tau$ et $f_0$ d'un RC, et vérifier leur cohérence.</li><li>Simuler un RC sous PSpice et exploiter son diagramme de Bode.</li></ul>",
-     "prerequis": "Chapitres 3 et 5.",
-     "essentiel": "",
-     "debut": 34,
-     "fin": 37,
-     "partie": null,
-     "sections": [
-      {
-       "titre": "Mesure au voltmètre : la résistance d'entrée",
-       "page": 34
-      },
-      {
-       "titre": "Valeur moyenne et valeur efficace",
-       "page": 35
-      },
-      {
-       "titre": "Rappels sur le RC du premier ordre",
-       "page": 36
-      },
-      {
-       "titre": "Simulation PSpice du filtre RC",
-       "page": 36
-      }
-     ],
-     "methodes": [],
-     "pdf": "docs/tp-courants-faibles/chapitre-06.pdf",
-     "annexes": [
-      {
-       "titre": "Bilan PSpice : circuit RC et Bode (PDF)",
-       "pdf": "docs/tp-courants-faibles/bilan-rc-bode.pdf"
-      }
-     ]
-    },
-    {
-     "n": 7,
-     "titre": "TP3 — Caractérisation d'une bobine réelle",
-     "intro": "Une bobine réelle n'est pas une inductance pure : son fil a une résistance $R_L$, et ses spires forment entre elles une petite capacité $C_L$. Ce TP réutilise les méthodes des TP1 et TP2 (résonance, réponse indicielle, Bode) pour <em>mesurer</em> $R_L$, $L$ et $C_L$, puis montre l'effet de $R_L$ sur un filtre passe-haut.",
-     "objectifs": "<ul><li>Choisir une méthode de mesure temporelle ou fréquentielle adaptée à la grandeur cherchée.</li><li>Mesurer $R_L$ (résonance, continu), $L$ (réponse indicielle) et $C_L$ (filtre réjecteur).</li><li>Expliquer les conséquences de la non-idéalité de la bobine sur un montage.</li></ul>",
-     "prerequis": "TP1 (résonance, second ordre) et TP2 (Bode, temps de montée) : chapitres 4 et 5.",
-     "essentiel": "",
-     "debut": 38,
-     "fin": 44,
-     "partie": null,
-     "sections": [
-      {
-       "titre": "À préparer : la bobine réelle",
-       "page": 38
-      },
-      {
-       "titre": "Pendant la séance : mesurer RL",
-       "page": 39
-      },
-      {
-       "titre": "Pendant la séance : mesurer L",
-       "page": 41
-      },
-      {
-       "titre": "Pendant la séance : la bobine dans un filtre passe-haut",
-       "page": 42
-      },
-      {
-       "titre": "Pour aller plus loin : mesurer CL",
-       "page": 43
-      },
-      {
-       "titre": "Ce qui est évalué",
-       "page": 43
-      }
-     ],
-     "methodes": [
-      {
-       "num": "7.1",
-       "titre": "Mesurer $R_L$ à la résonance",
-       "page": 40
-      },
-      {
-       "num": "7.2",
-       "titre": "Mesurer $L$ par la réponse indicielle",
-       "page": 41
-      }
-     ],
-     "pdf": "docs/tp-courants-faibles/chapitre-07.pdf"
+     "pdf": "docs/tp1-simulation-rlc/chapitre-04.pdf"
     },
     {
      "n": 8,
@@ -850,27 +734,374 @@ window.LC = {
      "objectifs": "<ul><li>Reconnaître les formes standards passe-bas, passe-haut, passe-bande, coupe-bande.</li><li>Relier $m$ et $Q$ à l'allure du Bode : maximum, coupure, bande passante.</li></ul>",
      "prerequis": "Diagrammes de Bode d'ordre 1.",
      "essentiel": "",
-     "debut": 45,
-     "fin": 46,
+     "debut": 25,
+     "fin": 26,
      "partie": null,
      "sections": [
       {
        "titre": "Dénominateur commun",
-       "page": 45
+       "page": 25
       },
       {
        "titre": "Les quatre filtres",
-       "page": 45
+       "page": 25
       }
      ],
      "methodes": [
       {
        "num": "8.1",
        "titre": "Caractériser un filtre du second ordre à partir de mesures",
-       "page": 46
+       "page": 26
       }
      ],
-     "pdf": "docs/tp-courants-faibles/chapitre-08.pdf"
+     "pdf": "docs/tp1-simulation-rlc/chapitre-08.pdf"
+    }
+   ]
+  },
+  {
+   "id": "tp2-instrumentation-rc",
+   "matiere": "electricite",
+   "titre": "TP2 de circuits (courants faibles) : instrumentation et circuits RC d'ordre 1",
+   "description": "Consignes de la salle de TP et mode d'emploi des appareils, rappels PSpice, puis le TP2 : ce qu'il faut préparer, la théorie utile, les réglages et les résultats attendus chiffrés (Bode, constante de temps, FFT). Compte rendu de la séance mesure, signaux et filtre RC, avec son bilan PSpice.",
+   "pages": 22,
+   "pdf": "docs/tp2-instrumentation-rc.pdf",
+   "fiche": "docs/tp2-instrumentation-rc/fiche-revision.pdf",
+   "chapitres": [
+    {
+     "n": 1,
+     "titre": "Consignes et matériel de la salle de TP",
+     "intro": "Les trois TP de circuits reposent sur les mêmes appareils et les mêmes règles de travail. Ce chapitre les regroupe : ce qu'on attend d'un étudiant en séance, puis le mode d'emploi de chaque appareil, avec les pièges qui font perdre du temps.",
+     "objectifs": "<ul><li>Savoir ce qui est attendu avant, pendant et après une séance.</li><li>Lire la valeur d'une résistance ; régler correctement le GBF.</li><li>Régler l'oscilloscope sans « autoscale » et faire des mesures fiables.</li><li>Utiliser le multimètre en voltmètre, ampèremètre et ohmmètre.</li></ul>",
+     "prerequis": "Aucun.",
+     "essentiel": "",
+     "debut": 3,
+     "fin": 7,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Déroulement d'un TP",
+       "page": 3
+      },
+      {
+       "titre": "Code des couleurs des résistances",
+       "page": 3
+      },
+      {
+       "titre": "Le générateur de fonctions (GBF)",
+       "page": 4
+      },
+      {
+       "titre": "L'oscilloscope",
+       "page": 5
+      },
+      {
+       "titre": "Le multimètre",
+       "page": 6
+      },
+      {
+       "titre": "La plaquette de câblage",
+       "page": 7
+      }
+     ],
+     "methodes": [
+      {
+       "num": "1.1",
+       "titre": "Avant, pendant et après une séance",
+       "page": 3
+      },
+      {
+       "num": "1.2",
+       "titre": "Mettre en route le GBF",
+       "page": 4
+      },
+      {
+       "num": "1.3",
+       "titre": "Régler l'oscilloscope sans autoscale",
+       "page": 5
+      },
+      {
+       "num": "1.4",
+       "titre": "Câbler et vérifier un montage",
+       "page": 7
+      }
+     ],
+     "pdf": "docs/tp2-instrumentation-rc/chapitre-01.pdf"
+    },
+    {
+     "n": 3,
+     "titre": "Démarrer avec PSpice",
+     "intro": "OrCAD PSpice est le simulateur de référence en électronique. On dessine le schéma dans <em>Capture</em>, on définit un <em>profil de simulation</em>, puis on exploite les courbes dans la fenêtre <em>PSpice</em>. Le choix de la <em>source</em> dépend du type d'analyse : c'est l'erreur la plus fréquente des débutants.",
+     "objectifs": "<ul><li>Organiser un projet en schématiques.</li><li>Choisir les bonnes bibliothèques, sources et facteurs d'échelle.</li><li>Faire une analyse temporelle, fréquentielle, en continu, paramétrique et de Fourier.</li></ul>",
+     "prerequis": "Chapitre 1.",
+     "essentiel": "",
+     "debut": 8,
+     "fin": 11,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Projet et schématiques",
+       "page": 8
+      },
+      {
+       "titre": "Bibliothèques, masse et facteurs d'échelle",
+       "page": 8
+      },
+      {
+       "titre": "Les sources",
+       "page": 9
+      },
+      {
+       "titre": "Analyse temporelle (Time Domain)",
+       "page": 9
+      },
+      {
+       "titre": "Analyse fréquentielle (AC Sweep)",
+       "page": 10
+      },
+      {
+       "titre": "Analyses en continu, paramétrique et de Fourier",
+       "page": 10
+      }
+     ],
+     "methodes": [
+      {
+       "num": "3.1",
+       "titre": "Créer un projet PSpice",
+       "page": 8
+      },
+      {
+       "num": "3.2",
+       "titre": "Faire une analyse temporelle",
+       "page": 10
+      },
+      {
+       "num": "3.3",
+       "titre": "Tracer un diagramme de Bode dans PSpice",
+       "page": 10
+      },
+      {
+       "num": "3.4",
+       "titre": "Analyse paramétrique (plusieurs valeurs d'un composant)",
+       "page": 11
+      }
+     ],
+     "pdf": "docs/tp2-instrumentation-rc/chapitre-03.pdf"
+    },
+    {
+     "n": 5,
+     "titre": "TP2 — Instrumentation et circuits RC d'ordre 1",
+     "intro": "Ce TP fait passer de la simulation au banc de mesure. On apprend à se servir du multimètre, de l'alimentation, du GBF et de l'oscilloscope, puis on caractérise un circuit RC du premier ordre de deux façons : en fréquence (diagramme de Bode) et dans le temps (réponse à un échelon). La dernière partie relie le Bode au spectre des signaux.",
+     "objectifs": "<ul><li>Utiliser les appareils de la salle, sans « autoscale ».</li><li>Mesurer une fréquence de coupure à §I-3dB et un déphasage ; relever un diagramme de Bode.</li><li>Distinguer régime transitoire et régime permanent ; mesurer une constante de temps et un temps de montée.</li><li>Lire un Bode pour prévoir la réponse à un signal donné ; utiliser la FFT de l'oscilloscope.</li></ul>",
+     "prerequis": "Chapitre 1.",
+     "essentiel": "",
+     "debut": 12,
+     "fin": 18,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "À préparer : la théorie utile",
+       "page": 12
+      },
+      {
+       "titre": "Pendant la séance",
+       "page": 14
+      }
+     ],
+     "methodes": [
+      {
+       "num": "5.1",
+       "titre": "Relever le Bode d'un système d'ordre 1",
+       "page": 16
+      }
+     ],
+     "pdf": "docs/tp2-instrumentation-rc/chapitre-05.pdf"
+    },
+    {
+     "n": 6,
+     "titre": "Bilan — Mesure, signaux et filtre RC",
+     "intro": "Compte rendu court de la séance : pour chaque partie, ce qu'on a fait, comment, pourquoi, et ce qu'il faut en retenir. La simulation PSpice du filtre RC est détaillée dans un bilan séparé de cinq pages (procédure complète, diagrammes de Bode tracés, réponses justifiées) : <a href=\"https://le-colle-cours.github.io/docs/tp2-instrumentation-rc/bilan-rc-bode.pdf\" target=\"_blank\" rel=\"noopener\"><span>bilan RC et Bode sous PSpice (PDF)</span></a>.",
+     "objectifs": "<ul><li>Comprendre pourquoi un voltmètre peut fausser une mesure, et estimer sa résistance d'entrée.</li><li>Calculer valeur moyenne et valeur efficace d'une sinusoïde, d'une sinusoïde décalée et d'un créneau.</li><li>Mesurer $\\tau$ et $f_0$ d'un RC, et vérifier leur cohérence.</li><li>Simuler un RC sous PSpice et exploiter son diagramme de Bode.</li></ul>",
+     "prerequis": "Chapitres 3 et 5.",
+     "essentiel": "",
+     "debut": 19,
+     "fin": 22,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Mesure au voltmètre : la résistance d'entrée",
+       "page": 19
+      },
+      {
+       "titre": "Valeur moyenne et valeur efficace",
+       "page": 20
+      },
+      {
+       "titre": "Rappels sur le RC du premier ordre",
+       "page": 21
+      },
+      {
+       "titre": "Simulation PSpice du filtre RC",
+       "page": 21
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp2-instrumentation-rc/chapitre-06.pdf",
+     "annexes": [
+      {
+       "titre": "Bilan PSpice : circuit RC et Bode (PDF)",
+       "pdf": "docs/tp2-instrumentation-rc/bilan-rc-bode.pdf"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tp3-bobine-reelle",
+   "matiere": "electricite",
+   "titre": "TP3 de circuits (courants faibles) : caractérisation d'une bobine réelle",
+   "description": "Consignes de la salle de TP et mode d'emploi des appareils, puis le TP3 : ce qu'il faut préparer, la mesure de la résistance, de l'inductance et de la capacité parasite d'une bobine réelle, son effet sur un filtre passe-haut et ce qui est évalué. Annexe sur les fonctions de transfert du second ordre.",
+   "pages": 16,
+   "pdf": "docs/tp3-bobine-reelle.pdf",
+   "fiche": "docs/tp3-bobine-reelle/fiche-revision.pdf",
+   "chapitres": [
+    {
+     "n": 1,
+     "titre": "Consignes et matériel de la salle de TP",
+     "intro": "Les trois TP de circuits reposent sur les mêmes appareils et les mêmes règles de travail. Ce chapitre les regroupe : ce qu'on attend d'un étudiant en séance, puis le mode d'emploi de chaque appareil, avec les pièges qui font perdre du temps.",
+     "objectifs": "<ul><li>Savoir ce qui est attendu avant, pendant et après une séance.</li><li>Lire la valeur d'une résistance ; régler correctement le GBF.</li><li>Régler l'oscilloscope sans « autoscale » et faire des mesures fiables.</li><li>Utiliser le multimètre en voltmètre, ampèremètre et ohmmètre.</li></ul>",
+     "prerequis": "Aucun.",
+     "essentiel": "",
+     "debut": 3,
+     "fin": 7,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Déroulement d'un TP",
+       "page": 3
+      },
+      {
+       "titre": "Code des couleurs des résistances",
+       "page": 3
+      },
+      {
+       "titre": "Le générateur de fonctions (GBF)",
+       "page": 4
+      },
+      {
+       "titre": "L'oscilloscope",
+       "page": 5
+      },
+      {
+       "titre": "Le multimètre",
+       "page": 6
+      },
+      {
+       "titre": "La plaquette de câblage",
+       "page": 7
+      }
+     ],
+     "methodes": [
+      {
+       "num": "1.1",
+       "titre": "Avant, pendant et après une séance",
+       "page": 3
+      },
+      {
+       "num": "1.2",
+       "titre": "Mettre en route le GBF",
+       "page": 4
+      },
+      {
+       "num": "1.3",
+       "titre": "Régler l'oscilloscope sans autoscale",
+       "page": 5
+      },
+      {
+       "num": "1.4",
+       "titre": "Câbler et vérifier un montage",
+       "page": 7
+      }
+     ],
+     "pdf": "docs/tp3-bobine-reelle/chapitre-01.pdf"
+    },
+    {
+     "n": 7,
+     "titre": "TP3 — Caractérisation d'une bobine réelle",
+     "intro": "Une bobine réelle n'est pas une inductance pure : son fil a une résistance $R_L$, et ses spires forment entre elles une petite capacité $C_L$. Ce TP réutilise les méthodes des TP1 et TP2 (résonance, réponse indicielle, Bode) pour <em>mesurer</em> $R_L$, $L$ et $C_L$, puis montre l'effet de $R_L$ sur un filtre passe-haut.",
+     "objectifs": "<ul><li>Choisir une méthode de mesure temporelle ou fréquentielle adaptée à la grandeur cherchée.</li><li>Mesurer $R_L$ (résonance, continu), $L$ (réponse indicielle) et $C_L$ (filtre réjecteur).</li><li>Expliquer les conséquences de la non-idéalité de la bobine sur un montage.</li></ul>",
+     "prerequis": "TP1 (résonance, second ordre) et TP2 (Bode, temps de montée) : chapitre 4 du livre TP1 et chapitre 5 du livre TP2.",
+     "essentiel": "",
+     "debut": 8,
+     "fin": 14,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "À préparer : la bobine réelle",
+       "page": 8
+      },
+      {
+       "titre": "Pendant la séance : mesurer RL",
+       "page": 9
+      },
+      {
+       "titre": "Pendant la séance : mesurer L",
+       "page": 11
+      },
+      {
+       "titre": "Pendant la séance : la bobine dans un filtre passe-haut",
+       "page": 12
+      },
+      {
+       "titre": "Pour aller plus loin : mesurer CL",
+       "page": 13
+      },
+      {
+       "titre": "Ce qui est évalué",
+       "page": 13
+      }
+     ],
+     "methodes": [
+      {
+       "num": "7.1",
+       "titre": "Mesurer $R_L$ à la résonance",
+       "page": 10
+      },
+      {
+       "num": "7.2",
+       "titre": "Mesurer $L$ par la réponse indicielle",
+       "page": 11
+      }
+     ],
+     "pdf": "docs/tp3-bobine-reelle/chapitre-07.pdf"
+    },
+    {
+     "n": 8,
+     "titre": "Annexe : fonctions de transfert du second ordre",
+     "intro": "Les quatre filtres du second ordre partagent le même dénominateur ; seul le numérateur change. Cette annexe donne les formes standards et les résultats à connaître pour caractériser un filtre à partir de ses mesures.",
+     "objectifs": "<ul><li>Reconnaître les formes standards passe-bas, passe-haut, passe-bande, coupe-bande.</li><li>Relier $m$ et $Q$ à l'allure du Bode : maximum, coupure, bande passante.</li></ul>",
+     "prerequis": "Diagrammes de Bode d'ordre 1.",
+     "essentiel": "",
+     "debut": 15,
+     "fin": 16,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Dénominateur commun",
+       "page": 15
+      },
+      {
+       "titre": "Les quatre filtres",
+       "page": 15
+      }
+     ],
+     "methodes": [
+      {
+       "num": "8.1",
+       "titre": "Caractériser un filtre du second ordre à partir de mesures",
+       "page": 16
+      }
+     ],
+     "pdf": "docs/tp3-bobine-reelle/chapitre-08.pdf"
     }
    ]
   },

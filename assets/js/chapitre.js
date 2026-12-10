@@ -7,7 +7,8 @@ const M = matiere(L.matiere);
 cadre(M.id);
 const titreTexte = document.createElement('div'); titreTexte.innerHTML = C.titre;
 document.title = `${titreTexte.textContent} — ${L.titre} — Le Collé`;
-const prec = L.chapitres.find(c => c.n === C.n - 1), suiv = L.chapitres.find(c => c.n === C.n + 1);
+// voisins dans l'ordre du livre (les numéros peuvent sauter : livres de TP qui gardent la numérotation du carnet)
+const iC = L.chapitres.indexOf(C), prec = L.chapitres[iC - 1], suiv = L.chapitres[iC + 1];
 const ligne = (num, titre, page) => `<li><span><span class="num">${num}</span><a href="${urlLecteur(L, C, page)}">${titre}</a></span><span class="tag">p. ${page}</span></li>`;
 $('#contenu').innerHTML = `
   <p class="kicker"><a href="${urlMatiere(M.id)}">${esc(M.titre)}</a> · <a href="${urlMatiere(M.id)}#${L.id}">${esc(L.titre)}</a>${C.partie ? ' · ' + esc(titrePartie(C.partie)) : ''}</p>

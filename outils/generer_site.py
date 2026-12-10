@@ -14,7 +14,7 @@ FICHES = Path('/home/claude/fiches/out')
 ANNEXES_DIR = Path('/home/claude/final/annexes')
 # Documents complémentaires rattachés à un chapitre : livre -> [(texte contenu dans le titre du chapitre, fichier, libellé)]
 ANNEXES = {
-    'tp-courants-faibles': [('Mesure, signaux et filtre RC', 'bilan-rc-bode.pdf', 'Bilan PSpice : circuit RC et Bode (PDF)')],
+    # tp-courants-faibles : séparé en trois livres (tp1-…, tp2-…, tp3-…) par outils/decouper_tp.py, voir LIVRES
     'be-logique-armoire': [('La fiche de synthèse', 'rapport-be-logique.pdf', 'Rapport à rendre (PDF)'),
                            ('La fiche de synthèse', 'fiche-synthese-be-logique.pdf', 'Fiche de synthèse A4 à rendre (PDF)')],
 }
@@ -41,8 +41,9 @@ LIVRES = [
      "Signaux, dipôles, lois de Kirchhoff et théorèmes généraux, transformée de Laplace et fonctions de transfert, quadripôles."),
     (2, 'metrologie-circuits-puissance', 'electricite', 'Métrologie et circuits de puissance',
      "Unités et incertitudes, instruments et mesures électriques, puissance en monophasé et systèmes triphasés."),
-    (16, 'tp-courants-faibles', 'electricite', "TP de circuits (courants faibles) : consignes et préparations",
-     "Consignes de la salle de TP et mode d'emploi des appareils (GBF, oscilloscope, multimètre), prise en main de PLECS et PSpice, puis pour chaque TP (simulation RLC, instrumentation et ordre 1, bobine réelle) : ce qu'il faut préparer, la théorie, les réglages et les résultats attendus chiffrés. Compte rendu de la séance mesure, signaux et filtre RC, avec son bilan PSpice."),
+    # (16, 'tp-courants-faibles') : retiré le 10/12/2026, remplacé dans data/livres.js par tp1-simulation-rlc,
+    # tp2-instrumentation-rc et tp3-bobine-reelle, assemblés par outils/decouper_tp.py à partir du PDF du carnet.
+    # Une régénération complète les ferait disparaître : relancer decouper_tp.py ensuite (mode d'emploi en tête du script).
     ('4a', 'logique-combinatoire', 'numerique', 'Logique combinatoire',
      "Conception des systèmes logiques, partie I : algèbre de Boole, tables de vérité, Karnaugh, états indéterminés ; codage et numération binaire (complément à 2, virgule fixe et flottante, codes)."),
     ('4b', 'logique-sequentielle', 'numerique', 'Logique séquentielle',
