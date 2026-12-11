@@ -2132,6 +2132,198 @@ window.LC = {
    ]
   },
   {
+   "id": "be-robot-bob",
+   "matiere": "numerique",
+   "titre": "BE RoBoT : piloter un robot avec un processeur NIOS II",
+   "description": "Carnet de bureau d'études : décodage d'adresse sous Quartus, test de chaque périphérique en C (afficheurs, LEDs, switches, joystick, moteurs, ultrasons), boucle de scrutation, conduite au joystick, suivi de ligne et robot esclave. Avec le programme C complet.",
+   "pages": 20,
+   "pdf": "docs/be-robot-bob.pdf",
+   "fiche": null,
+   "chapitres": [
+    {
+     "n": 1,
+     "titre": "Ce qu'il faut savoir du robot",
+     "intro": "Avant les séances, l'essentiel du sujet : la carte, les deux logiciels, la carte mémoire et la façon d'accéder à un périphérique depuis le C. Tout le reste du BE en découle.",
+     "objectifs": "<ul><li>Situer chaque périphérique dans la carte mémoire.</li><li>Connaître l'ordre Quartus puis Eclipse.</li><li>Lire et écrire un registre en C.</li></ul>",
+     "prerequis": "Binaire, hexadécimal, bases du C.",
+     "essentiel": "<ul><li>Ordre obligatoire : Quartus (compiler, télécharger le <code>.sof</code>), puis Eclipse (<code>Build All</code>, Debug).</li><li>Zone robot <code>0x00–0x3F</code> = 8 zones de 8 octets (CS0 à CS7), 4 registres de 16 bits par zone.</li><li>Accès en C : <code>*REGISTRE = valeur;</code> pour écrire, <code>v = *REGISTRE;</code> pour lire, toujours via un pointeur <code>volatile short*</code>.</li></ul>",
+     "debut": 3,
+     "fin": 4,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "La carte et les deux logiciels",
+       "page": 3
+      },
+      {
+       "titre": "La carte mémoire",
+       "page": 3
+      },
+      {
+       "titre": "Accéder à un registre en C",
+       "page": 4
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-robot-bob/chapitre-01.pdf"
+    },
+    {
+     "n": 2,
+     "titre": "Séance 1 : le décodage d'adresse",
+     "intro": "On établit les équations des signaux de sélection, on les dessine sous Quartus, puis on vérifie à l'oscilloscope que chaque CS s'active au bon moment.",
+     "objectifs": "<ul><li>Écrire l'équation d'un signal de sélection à partir d'une plage d'adresses.</li><li>Intégrer un signal de validation (ROB_ENABLE).</li><li>Vérifier le décodage à l'oscilloscope.</li></ul>",
+     "prerequis": "Chapitre 1, algèbre de Boole, De Morgan.",
+     "essentiel": "<ul><li>ROB_ENABLE $=\\overline{A_{31}}\\cdots\\overline{A_6}$ ; CS_RAM $=A_{31}+\\dots+A_{16}+\\overline{A_{15}}$.</li><li>ZONE_i : somme de A5, A4, A3, en complémentant les bits à 1 dans $i$.</li><li>CS_i $=\\overline{\\text{ROB\\_ENABLE}}+\\text{ZONE\\_i}$ (table : CS_i = 0 seulement si ROB_ENABLE = 1 et ZONE_i = 0).</li></ul>",
+     "debut": 5,
+     "fin": 7,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "La méthode",
+       "page": 5
+      },
+      {
+       "titre": "Sous Quartus",
+       "page": 6
+      },
+      {
+       "titre": "Vérifier à l'oscilloscope",
+       "page": 6
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-robot-bob/chapitre-02.pdf"
+    },
+    {
+     "n": 3,
+     "titre": "Séances 1–2 : tester les périphériques",
+     "intro": "Un périphérique à la fois : on écrit une petite fonction d'accès, on la teste avec un <code>main</code> minimal, et on ne passe au suivant que lorsqu'il marche. Ces fonctions forment la bibliothèque des chapitres suivants.",
+     "objectifs": "<ul><li>Écrire les fonctions d'accès à chaque périphérique.</li><li>Isoler un bit par masquage et décalage.</li><li>Régler le PWM des moteurs et lire une distance.</li></ul>",
+     "prerequis": "Chapitres 1 et 2.",
+     "essentiel": "<ul><li>Tester un bit : <code>(v &amp; masque) &gt;&gt; n</code>. Capteurs de ligne : inverser (0 = ligne vue).</li><li>Joystick : tester le bouton d'abord (priorité à l'arrêt), les diagonales avant les directions simples.</li><li>Moteurs : période 1000, STOP = 150 (1,5 ms), consigne entre 100 et 200, contrôle = 7 écrit en dernier.</li><li>Distance : <code>*ECHO &amp; 0x03FF</code> (cm) ; afficheurs limités à 0–99.</li></ul>",
+     "debut": 8,
+     "fin": 10,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Afficheurs, LEDs, switches",
+       "page": 8
+      },
+      {
+       "titre": "Joystick : le masquage",
+       "page": 8
+      },
+      {
+       "titre": "Capteurs de ligne",
+       "page": 9
+      },
+      {
+       "titre": "Moteurs : un PWM de 10 ms",
+       "page": 9
+      },
+      {
+       "titre": "Capteurs de distance à ultrasons",
+       "page": 10
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-robot-bob/chapitre-03.pdf"
+    },
+    {
+     "n": 4,
+     "titre": "Séance 2 : boucle de scrutation et joystick",
+     "intro": "On assemble les fonctions dans une seule boucle bien rangée, on ajoute les switches de contrôle (marche, mode, affichage), puis les deux conduites au joystick avec la sécurité anti-collision.",
+     "objectifs": "<ul><li>Structurer la boucle en trois temps.</li><li>Décoder RUN, MODE et le choix d'affichage dans les switches.</li><li>Réaliser JOY0 (suivi direct) et JOY1 (ordre mémorisé) avec la sécurité à 30 cm.</li></ul>",
+     "prerequis": "Chapitre 3.",
+     "essentiel": "<ul><li>Boucle : lectures, puis algorithme (sans lecture), puis affectations.</li><li>RUN = bit 9, MODE = bits 8–7 (mis à jour seulement à l'arrêt), SW0 = choix d'affichage.</li><li>JOY0 : consigne = f(code). JOY1 : consigne = f(memo), memo effacé par 9 et par la sécurité.</li><li>Sécurité : obstacle à moins de 30 cm sur un capteur, alors tout est bloqué sauf la marche arrière.</li></ul>",
+     "debut": 11,
+     "fin": 13,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "La boucle en trois temps",
+       "page": 11
+      },
+      {
+       "titre": "Les switches et les LEDs de contrôle",
+       "page": 11
+      },
+      {
+       "titre": "JOY0 : le robot suit le joystick",
+       "page": 12
+      },
+      {
+       "titre": "La sécurité à 30 cm",
+       "page": 12
+      },
+      {
+       "titre": "JOY1 : l'ordre mémorisé",
+       "page": 12
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-robot-bob/chapitre-04.pdf"
+    },
+    {
+     "n": 5,
+     "titre": "Séance 3 : suivi de ligne et robot esclave",
+     "intro": "Les deux modes autonomes : suivre une ligne noire en comptant les barres qui la coupent, puis suivre un robot maître en gardant 50 cm d'écart.",
+     "objectifs": "<ul><li>Écrire une loi de suivi de ligne à trois capteurs.</li><li>Compter un événement sur un front, pas sur un niveau.</li><li>Réguler une distance par une commande proportionnelle saturée.</li></ul>",
+     "prerequis": "Chapitre 4.",
+     "essentiel": "<ul><li>Ligne : centre = tout droit, gauche = tourner à gauche, droite = tourner à droite, rien = garder la dernière consigne.</li><li>Compter un événement sur son front (variable <code>surBarre</code>), jamais sur son niveau.</li><li>Esclave : $v = d_C - 50$ saturé à $\\pm V$ ; perte si $d_C = 0$ ou $d_C &gt; 90$, recalculée à chaque tour.</li></ul>",
+     "debut": 14,
+     "fin": 15,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Mode 2 : suivi de ligne",
+       "page": 14
+      },
+      {
+       "titre": "Mode 3 : le robot esclave",
+       "page": 14
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-robot-bob/chapitre-05.pdf"
+    },
+    {
+     "n": 6,
+     "titre": "Le programme complet et les pannes",
+     "intro": "Le programme qui réalise tout le cahier des charges, puis les pannes les plus fréquentes avec leur remède.",
+     "objectifs": "<ul><li>Disposer d'un programme de référence complet.</li><li>Diagnostiquer une panne à partir de son symptôme.</li></ul>",
+     "prerequis": "Chapitres 1 à 5.",
+     "essentiel": "<ul><li>Programme de référence : boucle lecture / algorithme / affectation, quatre modes, sécurité commune.</li><li>Temps de cycle : une écriture CS1 par tour, période mesurée sur la broche de test.</li><li>À régler sur le robot : sens et côté des moteurs, vitesses, code d'affichage de « A ».</li></ul>",
+     "debut": 16,
+     "fin": 20,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le programme",
+       "page": 16
+      },
+      {
+       "titre": "Mesurer le temps de cycle",
+       "page": 19
+      },
+      {
+       "titre": "Les pannes classiques",
+       "page": 19
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-robot-bob/chapitre-06.pdf",
+     "annexes": [
+      {
+       "titre": "Programme C (robot_bob.c)",
+       "pdf": "docs/be-robot-bob/robot_bob.c",
+       "lien": "Télécharger le programme C"
+      }
+     ]
+    }
+   ]
+  },
+  {
    "id": "architecture-assembleur",
    "matiere": "numerique",
    "titre": "Architecture et programmation en assembleur",

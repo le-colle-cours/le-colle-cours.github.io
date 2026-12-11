@@ -55,6 +55,9 @@ LIVRES = [
      "Compte rendu illustré des séances 1 à 3 (MA7, MCV, MD20, MA20), préparation détaillée des séances 4 à 6 (MCC, chef d'orchestre), fiche de synthèse et boîte à outils Quartus : composants, bus, constantes, bascules, compilation, recherche de pannes."),
     (15, 'be-eros', 'numerique', "BE EROS : programmer un processeur en assembleur",
      "Carnet de bureau d'études : langage machine et assembleur, micro-instructions, modes d'adressage, premiers programmes, puis entrées/sorties et pilotage de PINGOO. Programmes vérifiés sur simulateur."),
+    # (17, 'be-robot-bob') : publié le 11/12/2026 par un script à part (robot/publier.py, hors dépôt), qui insère
+    # l'entrée dans data/livres.js et joint docs/be-robot-bob/robot_bob.c au chapitre 6. Une régénération complète
+    # la ferait disparaître : relancer ce script ensuite.
     (10, 'architecture-assembleur', 'numerique', 'Architecture et programmation en assembleur',
      "Codage, architecture de Von Neumann, processeur EROS et micro-instructions, modes d'adressage, mémoire et décodage, interfaçage, interruptions."),
     (3, 'raffinage-algorithme', 'numerique', "Du raffinage à l'algorithme",
