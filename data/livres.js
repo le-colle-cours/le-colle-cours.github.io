@@ -960,7 +960,7 @@ window.LC = {
    "matiere": "electricite",
    "titre": "TP3 de circuits (courants faibles) : caractérisation d'une bobine réelle",
    "description": "Guide de séance pas à pas : ce qui est évalué, les gestes sur le GBF, l'oscilloscope et le multimètre, les rappels de la préparation (résonance, bobine réelle, filtre passe-haut), puis chaque mesure dans l'ordre ($R_L$ à la résonance et en continu, L par la réponse indicielle, simulation et relevé de Bode du filtre) avec schéma, réglages, courbe attendue, valeurs et réponses types pour l'oral.",
-   "pages": 21,
+   "pages": 22,
    "pdf": "docs/tp3-bobine-reelle.pdf",
    "fiche": "docs/tp3-bobine-reelle/fiche-revision.pdf",
    "chapitres": [
@@ -1175,7 +1175,7 @@ window.LC = {
      "prerequis": "Chapitre 3 (fonctions de transfert).",
      "essentiel": "<ul><li>$f_c=R/(2\\pi L)\\approx7$ kHz.</li><li>Plateau à $20\\log\\frac{R_L}{R+R_L}$ en très basse fréquence ; mesurer de 10 Hz à 30 kHz.</li></ul>",
      "debut": 16,
-     "fin": 17,
+     "fin": 18,
      "partie": null,
      "sections": [
       {
@@ -1183,29 +1183,31 @@ window.LC = {
        "page": 16
       },
       {
-       "titre": "Les étapes sous PSpice",
+       "titre": "Le projet PSpice à apporter",
        "page": 16
       },
       {
-       "titre": "Les courbes attendues",
+       "titre": "Le profil de simulation et les traces",
        "page": 17
       },
       {
-       "titre": "Les trois justifications demandées",
+       "titre": "Le contrôle à faire chez soi",
        "page": 17
+      },
+      {
+       "titre": "Les courbes attendues",
+       "page": 18
+      },
+      {
+       "titre": "Les trois justifications demandées",
+       "page": 18
       }
      ],
      "methodes": [
       {
        "num": "7.1",
-       "titre": "Tracer le Bode du filtre",
-       "page": 16
-      }
-     ],
-     "annexes": [
-      {
-       "titre": "Le projet PSpice à apporter en séance (PDF)",
-       "pdf": "docs/tp3-bobine-reelle/projet-pspice.pdf"
+       "titre": "En séance : passer à la vraie bobine",
+       "page": 17
       }
      ],
      "pdf": "docs/tp3-bobine-reelle/chapitre-07.pdf"
@@ -1217,24 +1219,24 @@ window.LC = {
      "objectifs": "<ul><li>Relever un Bode en gain.</li><li>Mesurer les petites tensions en très basse fréquence.</li><li>Annoter le relevé.</li></ul>",
      "prerequis": "Chapitre 7 ; relevé de Bode du TP2.",
      "essentiel": "<ul><li>Points serrés autour de $f_1$ et $f_c$, au moins 3 points sur le plateau.</li><li>Annoter asymptotes, plateau, $f_1$, $f_2$, $f_c$, pentes.</li></ul>",
-     "debut": 18,
-     "fin": 19,
+     "debut": 19,
+     "fin": 20,
      "partie": null,
      "sections": [
       {
        "titre": "Les étapes",
-       "page": 18
+       "page": 19
       },
       {
        "titre": "Le relevé à la main",
-       "page": 18
+       "page": 19
       }
      ],
      "methodes": [
       {
        "num": "8.1",
        "titre": "Relever le Bode du filtre",
-       "page": 18
+       "page": 19
       }
      ],
      "pdf": "docs/tp3-bobine-reelle/chapitre-08.pdf"
@@ -1246,21 +1248,21 @@ window.LC = {
      "objectifs": "<ul><li>Retenir les formules du TP.</li><li>Répondre en une phrase à chaque question de la grille.</li></ul>",
      "prerequis": "Chapitres 3 à 8.",
      "essentiel": "<ul><li>Trois mesures de $R_L$ (résonance, continu, plateau) qui doivent concorder.</li><li>Toujours justifier : modèle utilisé, choix de fréquence, cohérence.</li></ul>",
-     "debut": 20,
-     "fin": 21,
+     "debut": 21,
+     "fin": 22,
      "partie": null,
      "sections": [
       {
        "titre": "Les formules",
-       "page": 20
+       "page": 21
       },
       {
        "titre": "Pour retenir",
-       "page": 20
+       "page": 21
       },
       {
        "titre": "Questions d'oral et réponses courtes",
-       "page": 21
+       "page": 22
       }
      ],
      "methodes": [],
