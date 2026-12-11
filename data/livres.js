@@ -1202,6 +1202,12 @@ window.LC = {
        "page": 16
       }
      ],
+     "annexes": [
+      {
+       "titre": "Le projet PSpice à apporter en séance (PDF)",
+       "pdf": "docs/tp3-bobine-reelle/projet-pspice.pdf"
+      }
+     ],
      "pdf": "docs/tp3-bobine-reelle/chapitre-07.pdf"
     },
     {
