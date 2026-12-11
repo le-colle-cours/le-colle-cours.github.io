@@ -2173,7 +2173,7 @@ window.LC = {
      "intro": "On établit les équations des signaux de sélection, on les dessine sous Quartus, puis on vérifie à l'oscilloscope que chaque CS s'active au bon moment.",
      "objectifs": "<ul><li>Écrire l'équation d'un signal de sélection à partir d'une plage d'adresses.</li><li>Intégrer un signal de validation (ROB_ENABLE).</li><li>Vérifier le décodage à l'oscilloscope.</li></ul>",
      "prerequis": "Chapitre 1, algèbre de Boole, De Morgan.",
-     "essentiel": "<ul><li>ROB_ENABLE $=\\overline{A_{31}}\\cdots\\overline{A_6}$ ; CS_RAM $=A_{31}+\\dots+A_{16}+\\overline{A_{15}}$.</li><li>ZONE_i : somme de A5, A4, A3, en complémentant les bits à 1 dans $i$.</li><li>CS_i $=\\overline{\\text{ROB\\_ENABLE}}+\\text{ZONE\\_i}$ (table : CS_i = 0 seulement si ROB_ENABLE = 1 et ZONE_i = 0).</li></ul>",
+     "essentiel": "<ul><li>ROB_ENABLE $=\\overline{A_{31}}\\cdots\\overline{A_6}$ ; CS_RAM $=A_{31}+\\dots+A_{16}+\\overline{A_{15}}$.</li><li>$\\text{ZONE}_i$ (actif à 1) : produit de A5, A4, A3, en complémentant les bits à 0 dans $i$ ; $\\overline{\\text{ZONE}_i}$ : son complément, une somme (De Morgan).</li><li>$\\text{CS}_i=\\overline{\\text{ROB\\_ENABLE}}+\\overline{\\text{ZONE}_i}$ (table : $\\text{CS}_i = 0$ seulement si ROB_ENABLE = 1 et $\\text{ZONE}_i = 1$).</li></ul>",
      "debut": 5,
      "fin": 7,
      "partie": null,
