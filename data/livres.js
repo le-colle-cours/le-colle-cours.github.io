@@ -9,7 +9,7 @@ window.LC = {
   {
    "id": "numerique",
    "titre": "Numérique et informatique",
-   "description": "Logique, circuits numériques, architecture des processeurs et conception d'algorithmes."
+   "description": "Logique, circuits numériques, architecture des processeurs, conception d'algorithmes et programmation en C."
   },
   {
    "id": "physique",
@@ -2854,6 +2854,317 @@ window.LC = {
       }
      ],
      "pdf": "docs/raffinage-algorithme/chapitre-05.pdf"
+    }
+   ]
+  },
+  {
+   "id": "langage-c",
+   "matiere": "numerique",
+   "titre": "Le langage C : de l'algorithme au programme",
+   "description": "Cours complet de programmation en C : chaîne de compilation, types et opérateurs, entrées-sorties, structures, pointeurs, tableaux et chaînes, structures de contrôle, fonctions (passage par valeur et par adresse, prototypes, projets en plusieurs fichiers) et fichiers. Exemples commentés, schémas de la mémoire, petits exercices corrigés et fiche des erreurs fréquentes.",
+   "pages": 27,
+   "pdf": "docs/langage-c.pdf",
+   "fiche": "docs/langage-c/fiche-revision.pdf",
+   "chapitres": [
+    {
+     "n": 1,
+     "titre": "De l'algorithme au programme C",
+     "intro": "Ce qu'est le langage C, pourquoi on le compile, comment un fichier source devient un exécutable et à quoi ressemble un premier programme.",
+     "objectifs": "<ul><li>Situer le C et expliquer sa rapidité et sa portabilité.</li><li>Distinguer compilé et interprété ; décrire la chaîne de compilation.</li><li>Lire, compiler et exécuter un premier programme.</li></ul>",
+     "prerequis": "Notions d'algorithme : variables, instructions, tests, boucles.",
+     "essentiel": "<ul><li>Compilé : traduit en code machine avant l'exécution, donc rapide.</li><li>Préprocesseur, compilateur, éditeur de liens : <code>gcc -Wall prog.c -o prog</code>.</li></ul>",
+     "debut": 3,
+     "fin": 5,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Un langage né avec UNIX",
+       "page": 3
+      },
+      {
+       "titre": "Langage compilé et langage interprété",
+       "page": 4
+      },
+      {
+       "titre": "À quoi ressemble un programme C",
+       "page": 4
+      },
+      {
+       "titre": "Compiler et exécuter",
+       "page": 5
+      }
+     ],
+     "methodes": [
+      {
+       "num": "1.1",
+       "titre": "Du fichier source à l'exécution",
+       "page": 5
+      }
+     ],
+     "pdf": "docs/langage-c/chapitre-01.pdf"
+    },
+    {
+     "n": 2,
+     "titre": "Variables, types et opérateurs",
+     "intro": "Les variables vivent en mémoire : leur type fixe la place et les bornes. On voit les types, le code ASCII et tous les opérateurs.",
+     "objectifs": "<ul><li>Déclarer des variables de bons types.</li><li>Comprendre qu'un caractère est un nombre.</li><li>Utiliser les opérateurs arithmétiques, relationnels, logiques et bit à bit.</li></ul>",
+     "prerequis": "Chapitre 1.",
+     "essentiel": "<ul><li>Entiers : <code>/</code> est une division entière ; <code>%</code> donne le reste.</li><li><code>=</code> affecte, <code>==</code> compare ; 0 est faux, tout le reste est vrai.</li></ul>",
+     "debut": 6,
+     "fin": 8,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "La mémoire et les variables",
+       "page": 6
+      },
+      {
+       "titre": "Déclarer une variable",
+       "page": 7
+      },
+      {
+       "titre": "Les caractères sont des nombres",
+       "page": 7
+      },
+      {
+       "titre": "Les opérateurs",
+       "page": 7
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/langage-c/chapitre-02.pdf"
+    },
+    {
+     "n": 3,
+     "titre": "Afficher et lire : printf et scanf",
+     "intro": "Faire dialoguer le programme et l'utilisateur : <code>printf</code> pour afficher, <code>scanf</code> pour lire.",
+     "objectifs": "<ul><li>Afficher texte et variables avec les bons formats.</li><li>Lire une valeur au clavier, en comprenant le <code>&amp;</code>.</li></ul>",
+     "prerequis": "Chapitres 1 et 2.",
+     "essentiel": "<ul><li>Formats : <code>%d</code>, <code>%f</code>, <code>%c</code>, <code>%s</code> ; <code>%lf</code> pour lire un double.</li><li><code>scanf</code> reçoit l'adresse : <code>&amp;n</code> (pas de <code>&amp;</code> pour une chaîne).</li></ul>",
+     "debut": 9,
+     "fin": 10,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Afficher avec printf",
+       "page": 9
+      },
+      {
+       "titre": "Lire avec scanf",
+       "page": 10
+      },
+      {
+       "titre": "Un programme complet",
+       "page": 10
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/langage-c/chapitre-03.pdf"
+    },
+    {
+     "n": 4,
+     "titre": "Les structures : créer ses propres types",
+     "intro": "Regrouper des variables de types différents sous un seul nom avec <code>struct</code> et <code>typedef</code>.",
+     "objectifs": "<ul><li>Définir une structure et un type.</li><li>Accéder aux champs ; faire un tableau de structures.</li></ul>",
+     "prerequis": "Chapitre 2.",
+     "essentiel": "<ul><li><code>typedef struct { ... } Nom;</code> crée un type ; champ : <code>variable.champ</code>.</li></ul>",
+     "debut": 11,
+     "fin": 12,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Pourquoi une structure",
+       "page": 11
+      },
+      {
+       "titre": "Définir un type avec typedef",
+       "page": 11
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/langage-c/chapitre-04.pdf"
+    },
+    {
+     "n": 5,
+     "titre": "Les pointeurs",
+     "intro": "Un pointeur est une variable qui contient une adresse. Il permet à une fonction de modifier une variable et sous-tend les tableaux.",
+     "objectifs": "<ul><li>Expliquer adresse et pointeur.</li><li>Utiliser <code>&amp;</code> et <code>*</code>.</li><li>Éviter le pointeur non initialisé.</li></ul>",
+     "prerequis": "Chapitre 2 (la mémoire).",
+     "essentiel": "<ul><li><code>&amp;v</code> : adresse de <code>v</code> ; <code>*p</code> : contenu de la case pointée.</li><li>Un pointeur doit contenir une adresse valide avant d'être utilisé.</li></ul>",
+     "debut": 13,
+     "fin": 14,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Une adresse, une variable",
+       "page": 13
+      },
+      {
+       "titre": "Déclarer et utiliser un pointeur",
+       "page": 13
+      },
+      {
+       "titre": "À quoi servent les pointeurs",
+       "page": 14
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/langage-c/chapitre-05.pdf"
+    },
+    {
+     "n": 6,
+     "titre": "Tableaux et chaînes de caractères",
+     "intro": "Cases contiguës de même type ; le nom du tableau est l'adresse de la première. Les chaînes sont des tableaux de caractères terminés par un zéro.",
+     "objectifs": "<ul><li>Déclarer et parcourir des tableaux.</li><li>Utiliser <code>tab[i]</code> ≡ <code>*(tab+i)</code>.</li><li>Manipuler les chaînes.</li></ul>",
+     "prerequis": "Chapitres 2 et 5.",
+     "essentiel": "<ul><li>Indices de 0 à N−1, sans aucune vérification.</li><li>Une chaîne de n caractères occupe n+1 cases (le <code>'\\0'</code> final).</li></ul>",
+     "debut": 15,
+     "fin": 17,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Déclarer un tableau",
+       "page": 15
+      },
+      {
+       "titre": "Tableaux et pointeurs",
+       "page": 15
+      },
+      {
+       "titre": "Parcourir un tableau",
+       "page": 16
+      },
+      {
+       "titre": "Tableaux à plusieurs dimensions",
+       "page": 16
+      },
+      {
+       "titre": "Les chaînes de caractères",
+       "page": 16
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/langage-c/chapitre-06.pdf"
+    },
+    {
+     "n": 7,
+     "titre": "Les structures de contrôle",
+     "intro": "Traduire en C les tests, choix multiples et boucles d'un algorithme, et choisir la bonne boucle.",
+     "objectifs": "<ul><li>Écrire <code>if</code>, <code>switch</code>, <code>for</code>, <code>while</code>, <code>do while</code>.</li><li>Choisir la boucle adaptée.</li></ul>",
+     "prerequis": "Chapitres 2 et 3.",
+     "essentiel": "<ul><li>Toujours des accolades après un <code>if</code> ; <code>break</code> à chaque <code>case</code>.</li><li><code>for</code> : nombre de tours connu ; <code>while</code> : test avant ; <code>do while</code> : au moins un tour.</li></ul>",
+     "debut": 18,
+     "fin": 20,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "De l'algorithme au C",
+       "page": 18
+      },
+      {
+       "titre": "Le test if",
+       "page": 18
+      },
+      {
+       "titre": "Le choix multiple switch",
+       "page": 19
+      },
+      {
+       "titre": "La boucle for : nombre de tours connu",
+       "page": 19
+      },
+      {
+       "titre": "Les boucles while et do while : nombre de tours inconnu",
+       "page": 19
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/langage-c/chapitre-07.pdf"
+    },
+    {
+     "n": 8,
+     "titre": "Les fonctions",
+     "intro": "Découper un programme en sous-programmes : définition, appel, passage par valeur ou par adresse, prototypes, variables statiques et fichiers multiples.",
+     "objectifs": "<ul><li>Écrire et appeler une fonction.</li><li>Choisir le passage par valeur ou par adresse.</li><li>Organiser un projet en <code>.c</code> et <code>.h</code>.</li></ul>",
+     "prerequis": "Chapitres 5 et 6.",
+     "essentiel": "<ul><li>Par valeur pour lire, par adresse pour modifier ; un tableau est toujours passé par adresse.</li><li>Prototype avant l'appel ; <code>.h</code> pour les prototypes, <code>.c</code> pour le code.</li></ul>",
+     "debut": 21,
+     "fin": 23,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Définir une fonction",
+       "page": 21
+      },
+      {
+       "titre": "Passage par valeur et passage par adresse",
+       "page": 22
+      },
+      {
+       "titre": "Prototypes",
+       "page": 22
+      },
+      {
+       "titre": "Variables statiques",
+       "page": 23
+      },
+      {
+       "titre": "Organiser un projet en plusieurs fichiers",
+       "page": 23
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/langage-c/chapitre-08.pdf"
+    },
+    {
+     "n": 9,
+     "titre": "Lire et écrire dans un fichier",
+     "intro": "Conserver des données sur le disque : ouvrir, écrire, lire, fermer, en mode texte ou binaire.",
+     "objectifs": "<ul><li>Utiliser <code>fopen</code> et <code>fclose</code>.</li><li>Écrire et lire en texte et en binaire.</li></ul>",
+     "prerequis": "Chapitres 3 et 5.",
+     "essentiel": "<ul><li><code>fopen</code>, tester <code>NULL</code>, lire ou écrire, <code>fclose</code>.</li><li>Texte : <code>fprintf</code>/<code>fscanf</code> ; binaire : <code>fwrite</code>/<code>fread</code>.</li></ul>",
+     "debut": 24,
+     "fin": 25,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Ouvrir et fermer",
+       "page": 24
+      },
+      {
+       "titre": "Mode texte",
+       "page": 24
+      },
+      {
+       "titre": "Mode binaire",
+       "page": 25
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/langage-c/chapitre-09.pdf"
+    },
+    {
+     "n": 10,
+     "titre": "Fiche mémo et erreurs fréquentes",
+     "intro": "La syntaxe essentielle sur une page et les erreurs qui font perdre le plus de temps.",
+     "objectifs": "<ul><li>Retrouver vite la syntaxe.</li><li>Reconnaître les erreurs classiques avant de compiler.</li></ul>",
+     "prerequis": "Chapitres 1 à 9.",
+     "essentiel": "<ul><li>Compiler avec <code>-Wall</code> et lire les avertissements.</li><li>Le C ne vérifie ni les indices ni les formats : c'est à vous de le faire.</li></ul>",
+     "debut": 26,
+     "fin": 27,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "La syntaxe en un coup d'œil",
+       "page": 26
+      },
+      {
+       "titre": "Les erreurs qui reviennent",
+       "page": 27
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/langage-c/chapitre-10.pdf"
     }
    ]
   },

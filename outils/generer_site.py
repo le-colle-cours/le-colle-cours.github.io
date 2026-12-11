@@ -58,6 +58,8 @@ LIVRES = [
     # (17, 'be-robot-bob') : publié le 11/12/2026 par un script à part (robot/publier.py, hors dépôt), qui insère
     # l'entrée dans data/livres.js et joint docs/be-robot-bob/robot_bob.c au chapitre 6. Une régénération complète
     # la ferait disparaître : relancer ce script ensuite.
+    # (18, 'langage-c') : publié le 11/12/2026 par un script à part (c-sources/publier.py, hors dépôt), qui insère
+    # l'entrée après raffinage-algorithme dans data/livres.js. Une régénération complète la ferait disparaître.
     (10, 'architecture-assembleur', 'numerique', 'Architecture et programmation en assembleur',
      "Codage, architecture de Von Neumann, processeur EROS et micro-instructions, modes d'adressage, mémoire et décodage, interfaçage, interruptions."),
     (3, 'raffinage-algorithme', 'numerique', "Du raffinage à l'algorithme",
