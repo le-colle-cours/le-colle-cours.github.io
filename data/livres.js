@@ -3934,6 +3934,359 @@ window.LC = {
    ]
   },
   {
+   "id": "tp-propagation-lignes",
+   "matiere": "physique",
+   "titre": "TP de propagation dans les lignes : câbles coaxiaux, échos et défauts",
+   "description": "Guide de séance pour les deux TP de propagation sur câbles coaxiaux : rappels de la préparation, réglages du générateur d'impulsions, de l'oscilloscope et de l'export, puis chaque mesure pas à pas (impédance caractéristique, vitesse et permittivité, atténuation par FFT, surtension en bout de ligne, câbles en cascade et charge inconnue, position et nature d'un défaut, atténuation par paramètres S) avec schémas, courbes attendues, valeurs et réponses types, plus la liste de ce que doit contenir le rapport.",
+   "pages": 24,
+   "pdf": "docs/tp-propagation-lignes.pdf",
+   "fiche": "docs/tp-propagation-lignes/fiche-revision.pdf",
+   "chapitres": [
+    {
+     "n": 1,
+     "titre": "Les deux TP en un coup d'œil",
+     "intro": "Les deux TP en un coup d'œil : ce qu'on mesure sur les câbles noir (50 Ω) et gris (75 Ω), ce qui est évalué et le déroulé.",
+     "objectifs": "<ul><li>Savoir ce que chaque TP demande de mesurer.</li><li>Connaître ce qui est évalué et le déroulé de la séance.</li></ul>",
+     "prerequis": "Livre « Propagation dans les lignes », chapitres 1 à 3.",
+     "essentiel": "<ul><li>Deux câbles coaxiaux de 30 m : noir (RG58, 50 Ω) et gris (RG59, 75 Ω).</li><li>Préparation écrite, attitude en séance, protocoles justifiés et rapport.</li></ul>",
+     "debut": 3,
+     "fin": 4,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Ce qui est mesuré",
+       "page": 3
+      },
+      {
+       "titre": "Ce qui est évalué",
+       "page": 3
+      },
+      {
+       "titre": "Déroulé",
+       "page": 4
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp-propagation-lignes/chapitre-01.pdf"
+    },
+    {
+     "n": 2,
+     "titre": "Rappels pour la préparation",
+     "intro": "Les formules à connaître avant la séance : câble coaxial, propagation, réflexion et transmission, diagramme en treillis, spectre d'une impulsion.",
+     "objectifs": "<ul><li>Écrire $Z_c$, $\\gamma$, $v_\\varphi$, $v_g$ d'un coaxial.</li><li>Écrire réflexion et transmission, et leur propagation.</li><li>Connaître le spectre d'une impulsion et d'un train d'impulsions.</li></ul>",
+     "prerequis": "Livre « Propagation dans les lignes », chapitres 1 et 2 ; transformée de Fourier.",
+     "essentiel": "<ul><li>$\\Gamma=\\frac{Z-Z_0}{Z+Z_0}$ ; $\\Gamma_e=\\Gamma_ue^{-2\\gamma d}$ ; $V_{out}=V_{in}e^{-\\gamma d}$.</li><li>Train d'impulsions : raies aux fréquences $n/T$ sous l'enveloppe sinc.</li></ul>",
+     "debut": 5,
+     "fin": 6,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le câble coaxial",
+       "page": 5
+      },
+      {
+       "titre": "Réflexion et transmission",
+       "page": 6
+      },
+      {
+       "titre": "Propagation d'une impulsion : le diagramme en treillis",
+       "page": 6
+      },
+      {
+       "titre": "Spectre d'une impulsion",
+       "page": 6
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp-propagation-lignes/chapitre-02.pdf"
+    },
+    {
+     "n": 3,
+     "titre": "Les réglages : générateur, oscilloscope, export",
+     "intro": "Générateur en impulsions brèves en High Z, oscilloscope en parallèle sur la ligne, FFT et export des courbes.",
+     "objectifs": "<ul><li>Régler le générateur d'impulsions.</li><li>Visualiser l'entrée de la ligne sans la perturber.</li><li>Exporter une trace ou une FFT.</li></ul>",
+     "prerequis": "Chapitre 2.",
+     "essentiel": "<ul><li>$T=2\\ \\mu$s, $t_0=100$ ns, fronts 20 ns, 0 V à 10 V, High Z.</li><li>Mesurer à l'entrée, curseurs à mi-hauteur des fronts.</li></ul>",
+     "debut": 7,
+     "fin": 8,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le générateur d'impulsions",
+       "page": 7
+      },
+      {
+       "titre": "Visualiser sans perturber la ligne",
+       "page": 7
+      },
+      {
+       "titre": "Voir le spectre : la FFT",
+       "page": 8
+      },
+      {
+       "titre": "Exporter une courbe",
+       "page": 8
+      }
+     ],
+     "methodes": [
+      {
+       "num": "3.1",
+       "titre": "Exporter les données de l'oscilloscope",
+       "page": 8
+      }
+     ],
+     "pdf": "docs/tp-propagation-lignes/chapitre-03.pdf"
+    },
+    {
+     "n": 4,
+     "titre": "TP1 : mesurer l'impédance caractéristique",
+     "intro": "On charge la ligne par une résistance variable jusqu'à ce que l'écho disparaisse : sa valeur est alors l'impédance caractéristique.",
+     "objectifs": "<ul><li>Expliquer la mesure par disparition de l'écho.</li><li>Câbler et mesurer sur les deux câbles.</li><li>Interpréter signe et taille de l'écho.</li></ul>",
+     "prerequis": "Chapitres 2 et 3.",
+     "essentiel": "<ul><li>Écho nul si et seulement si $R=Z_c$ ; $R>Z_c$ : écho positif.</li><li>Mesurer la résistance à l'ohmmètre, hors circuit.</li></ul>",
+     "debut": 9,
+     "fin": 10,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le principe",
+       "page": 9
+      },
+      {
+       "titre": "Le montage",
+       "page": 9
+      },
+      {
+       "titre": "Les étapes",
+       "page": 9
+      }
+     ],
+     "methodes": [
+      {
+       "num": "4.1",
+       "titre": "Mesurer $Z_c$",
+       "page": 9
+      }
+     ],
+     "pdf": "docs/tp-propagation-lignes/chapitre-04.pdf"
+    },
+    {
+     "n": 5,
+     "titre": "TP1 : vitesse de groupe et permittivité",
+     "intro": "Temps d'aller-retour d'une impulsion sur le câble en circuit ouvert : vitesse de groupe, permittivité et constante de phase.",
+     "objectifs": "<ul><li>Déduire $v_g$ d'un temps d'aller-retour.</li><li>En déduire $\\varepsilon_r$.</li><li>Tracer $\\beta(f)$.</li></ul>",
+     "prerequis": "Chapitre 4.",
+     "essentiel": "<ul><li>$v_g=2\\ell/\\Delta t$ ; $\\varepsilon_r=(c/v_g)^2$.</li><li>L'erreur sur $\\varepsilon_r$ est le double de celle sur $\\Delta t$.</li></ul>",
+     "debut": 11,
+     "fin": 12,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le principe",
+       "page": 11
+      },
+      {
+       "titre": "Les étapes",
+       "page": 11
+      }
+     ],
+     "methodes": [
+      {
+       "num": "5.1",
+       "titre": "Mesurer $v_g$ et $\\varepsilon_r$",
+       "page": 11
+      }
+     ],
+     "pdf": "docs/tp-propagation-lignes/chapitre-05.pdf"
+    },
+    {
+     "n": 6,
+     "titre": "TP1 : l'atténuation en fonction de la fréquence",
+     "intro": "Spectre de raies d'un train d'impulsions : le rapport des niveaux à l'entrée et à la sortie d'une ligne adaptée donne $\\alpha(f)$.",
+     "objectifs": "<ul><li>Comprendre le train d'impulsions comme mesure multi-fréquences.</li><li>Extraire $\\alpha(f)$ de deux FFT.</li><li>Comparer à la datasheet.</li></ul>",
+     "prerequis": "Chapitres 2 et 3.",
+     "essentiel": "<ul><li>$\\alpha_{dB/m}=(dBV_{in}-dBV_{out})/\\ell$ aux raies $f_n=n/T$.</li><li>Charge adaptée indispensable.</li></ul>",
+     "debut": 13,
+     "fin": 14,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le principe",
+       "page": 13
+      },
+      {
+       "titre": "Les étapes",
+       "page": 13
+      }
+     ],
+     "methodes": [
+      {
+       "num": "6.1",
+       "titre": "Mesurer $\\alpha(f)$ par FFT",
+       "page": 13
+      }
+     ],
+     "pdf": "docs/tp-propagation-lignes/chapitre-06.pdf"
+    },
+    {
+     "n": 7,
+     "titre": "TP1 : une tension plus grande sur la charge qu'à l'entrée",
+     "intro": "Pourquoi la tension sur la charge peut dépasser celle d'entrée : $v=V_{inc}(1+\\Gamma_u)$, avec un exemple en treillis.",
+     "objectifs": "<ul><li>Expliquer le dépassement.</li><li>Prévoir les niveaux par le treillis.</li><li>Le mettre en évidence à l'oscilloscope.</li></ul>",
+     "prerequis": "Chapitre 2.",
+     "essentiel": "<ul><li>En circuit ouvert, la tension sur la charge est le double de l'incident.</li><li>Aucune puissance n'est créée : le courant diminue.</li></ul>",
+     "debut": 15,
+     "fin": 16,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "L'explication",
+       "page": 15
+      },
+      {
+       "titre": "Un exemple chiffré",
+       "page": 15
+      },
+      {
+       "titre": "Mettre en évidence à l'oscilloscope",
+       "page": 16
+      }
+     ],
+     "methodes": [
+      {
+       "num": "7.1",
+       "titre": "Observer le signal sur la charge",
+       "page": 16
+      }
+     ],
+     "pdf": "docs/tp-propagation-lignes/chapitre-07.pdf"
+    },
+    {
+     "n": 8,
+     "titre": "TP2 : deux câbles en cascade et charge inconnue",
+     "intro": "Deux câbles en cascade et une charge inconnue : échos de l'interface et de la charge, ordre des câbles, mesure par comparaison au circuit ouvert.",
+     "objectifs": "<ul><li>Prévoir les échos d'une interface.</li><li>Justifier l'ordre des câbles.</li><li>Mesurer la charge à moins de 10 %.</li></ul>",
+     "prerequis": "Chapitres 2, 4 et 5.",
+     "essentiel": "<ul><li>Mettre en premier le câble de même impédance que le générateur.</li><li>$\\Gamma_L=A_{charge}/A_{ouvert}$ puis $R=Z_2\\frac{1+\\Gamma_L}{1-\\Gamma_L}$.</li></ul>",
+     "debut": 17,
+     "fin": 18,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Ce qu'on voit à l'entrée",
+       "page": 17
+      },
+      {
+       "titre": "L'ordre des câbles",
+       "page": 17
+      },
+      {
+       "titre": "Mesurer la charge",
+       "page": 18
+      }
+     ],
+     "methodes": [
+      {
+       "num": "8.1",
+       "titre": "Mesurer la charge inconnue",
+       "page": 18
+      }
+     ],
+     "pdf": "docs/tp-propagation-lignes/chapitre-08.pdf"
+    },
+    {
+     "n": 9,
+     "titre": "TP2 : défaut dans un câble : position et nature",
+     "intro": "Localiser un défaut dans un câble et en identifier la nature, inductive ou capacitive, d'après la forme de son écho.",
+     "objectifs": "<ul><li>Détecter et localiser un défaut.</li><li>Atteindre moins de 0,4 % d'erreur de position.</li><li>Distinguer $L$ et $C$ et estimer leur valeur.</li></ul>",
+     "prerequis": "Chapitres 4, 5 et 8.",
+     "essentiel": "<ul><li>$x=\\ell\\,\\Delta t_{def}/\\Delta t_{ouvert}$ (la vitesse s'élimine).</li><li>Inductance : pic positif puis négatif ; capacité : copie arrondie de l'impulsion.</li></ul>",
+     "debut": 19,
+     "fin": 20,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Détecter le défaut et le localiser",
+       "page": 19
+      },
+      {
+       "titre": "La nature du défaut",
+       "page": 19
+      }
+     ],
+     "methodes": [
+      {
+       "num": "9.1",
+       "titre": "Localiser le défaut",
+       "page": 19
+      },
+      {
+       "num": "9.2",
+       "titre": "Identifier et chiffrer chaque défaut",
+       "page": 20
+      }
+     ],
+     "pdf": "docs/tp-propagation-lignes/chapitre-09.pdf"
+    },
+    {
+     "n": 10,
+     "titre": "TP2 : l'atténuation à partir des paramètres S",
+     "intro": "À partir de $S_{21}$ mesuré, extraire $\\alpha(f)$ et $\\beta(f)$ et comparer avec la mesure temporelle.",
+     "objectifs": "<ul><li>Relier $S_{21}$ à $\\alpha$ et $\\beta$.</li><li>Extraire $\\alpha(f)$ d'un fichier de mesure.</li><li>Superposer et comparer.</li></ul>",
+     "prerequis": "Chapitres 2 et 6.",
+     "essentiel": "<ul><li>$\\alpha_{dB/m}=-|S_{21}|_{dB}/\\ell$.</li><li>Ondulations de période $v/(2\\ell)$ dues aux désadaptations.</li></ul>",
+     "debut": 21,
+     "fin": 22,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le principe",
+       "page": 21
+      },
+      {
+       "titre": "Les étapes",
+       "page": 21
+      }
+     ],
+     "methodes": [
+      {
+       "num": "10.1",
+       "titre": "Extraire et comparer",
+       "page": 21
+      }
+     ],
+     "pdf": "docs/tp-propagation-lignes/chapitre-10.pdf"
+    },
+    {
+     "n": 11,
+     "titre": "Rapport et fiche mémo",
+     "intro": "Ce qu'on attend dans le rapport, les formules du TP et les réponses courtes aux questions d'oral.",
+     "objectifs": "<ul><li>Rédiger un rapport complet.</li><li>Retrouver formules, valeurs et justifications.</li></ul>",
+     "prerequis": "Chapitres 1 à 10.",
+     "essentiel": "<ul><li>Captures avec échelles et curseurs ; théorie, protocole et mesure cohérents.</li><li>Chaque mesure : principe, protocole, schéma, résultat, comparaison.</li></ul>",
+     "debut": 23,
+     "fin": 24,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Un bon rapport",
+       "page": 23
+      },
+      {
+       "titre": "Les formules du TP",
+       "page": 23
+      },
+      {
+       "titre": "Questions que l'on vous posera",
+       "page": 24
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp-propagation-lignes/chapitre-11.pdf"
+    }
+   ]
+  },
+  {
    "id": "physique-des-materiaux",
    "matiere": "physique",
    "titre": "Physique des matériaux",
