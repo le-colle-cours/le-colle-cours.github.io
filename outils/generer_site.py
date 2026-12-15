@@ -15,6 +15,7 @@ ANNEXES_DIR = Path('/home/claude/final/annexes')
 # Documents complémentaires rattachés à un chapitre : livre -> [(texte contenu dans le titre du chapitre, fichier, libellé)]
 ANNEXES = {
     # tp-courants-faibles : séparé en trois livres (tp1-…, tp2-…, tp3-…) par outils/decouper_tp.py, voir LIVRES
+    'be-eros': [('Séance 2', 'rapport-be-eros.pdf', 'Rapport du BE (PDF)')],
     'be-logique-armoire': [('La fiche de synthèse', 'rapport-be-logique.pdf', 'Rapport à rendre (PDF)'),
                            ('La fiche de synthèse', 'fiche-synthese-be-logique.pdf', 'Fiche de synthèse A4 à rendre (PDF)')],
 }

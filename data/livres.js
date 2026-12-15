@@ -2132,8 +2132,8 @@ window.LC = {
      "annexes": [
       {
        "titre": "Rapport du BE (PDF)",
-       "lien": "Rapport du BE",
-       "pdf": "docs/be-eros/rapport.pdf"
+       "pdf": "docs/be-eros/rapport-be-eros.pdf",
+       "lien": "Rapport du BE"
       }
      ]
     }
