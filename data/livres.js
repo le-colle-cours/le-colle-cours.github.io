@@ -4,7 +4,7 @@ window.LC = {
   {
    "id": "electricite",
    "titre": "Électricité et électronique",
-   "description": "Circuits linéaires, mesure et puissance électrique, travaux pratiques de courants faibles."
+   "description": "Circuits linéaires, mesure et puissance électrique, travaux pratiques de courants faibles et de courants forts."
   },
   {
    "id": "numerique",
@@ -1267,6 +1267,288 @@ window.LC = {
      ],
      "methodes": [],
      "pdf": "docs/tp3-bobine-reelle/chapitre-09.pdf"
+    }
+   ]
+  },
+  {
+   "id": "tp1-courants-forts-monophase",
+   "matiere": "electricite",
+   "titre": "TP1 de courants forts : régime sinusoïdal monophasé",
+   "description": "Guide de séance du premier TP de courants forts (réseau 230 V, 50 Hz), avec la prédétermination à faire avant d'arriver : règles de sécurité et de câblage, inventaire de la paillasse, lecture des appareils, puis chaque manipulation pas à pas (voltmètre en amont ou en aval, puissances P, Q, S et réactance d'une charge RL, déphasage à l'oscilloscope avec sonde différentielle et pince, identification de l'impédance de ligne, chute de tension, diagramme de Fresnel et bilan de Boucherot) avec schémas, valeurs attendues et réponses types pour l'oral.",
+   "pages": 19,
+   "pdf": "docs/tp1-courants-forts-monophase.pdf",
+   "fiche": "docs/tp1-courants-forts-monophase/fiche-revision.pdf",
+   "chapitres": [
+    {
+     "n": 1,
+     "titre": "Le TP1 en un coup d'œil",
+     "intro": "Les quatre manipulations du TP, ce qui est vérifié (d'abord la prédétermination) et le déroulé de la séance.",
+     "objectifs": "<ul><li>Savoir ce que le TP demande de mesurer et dans quel ordre.</li><li>Savoir ce qui est vérifié et évalué.</li></ul>",
+     "prerequis": "Régime sinusoïdal, impédances complexes, puissances.",
+     "essentiel": "<ul><li>La prédétermination est obligatoire et vérifiée en début de séance.</li><li>4.1 amont/aval ; 4.2 $P$, $Q$, $S$, $X_L$ ; 4.3 impédance de ligne ; 4.4 chute de tension et Boucherot.</li></ul>",
+     "debut": 3,
+     "fin": 4,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Ce qui est mesuré",
+       "page": 3
+      },
+      {
+       "titre": "Ce qui est vérifié et évalué",
+       "page": 3
+      },
+      {
+       "titre": "Déroulé de la séance",
+       "page": 4
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp1-courants-forts-monophase/chapitre-01.pdf"
+    },
+    {
+     "n": 2,
+     "titre": "Sécurité, paillasse et appareils",
+     "intro": "Les règles de câblage et de mise sous tension, le rôle du conducteur de protection, l'inventaire des sources et la lecture d'un appareil de mesure.",
+     "objectifs": "<ul><li>Appliquer les règles de câblage et de mise sous tension.</li><li>Faire l'inventaire des sources de la paillasse.</li><li>Choisir un appareil d'après ses indications.</li></ul>",
+     "prerequis": "Aucun.",
+     "essentiel": "<ul><li>Câbler hors tension, source à zéro, validation avant la mise sous tension, montée progressive.</li><li>Phase noir/rouge/marron, neutre bleu, PE vert-jaune ; carcasses au PE pour que le différentiel déclenche.</li></ul>",
+     "debut": 5,
+     "fin": 6,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Les règles de câblage",
+       "page": 5
+      },
+      {
+       "titre": "La mise sous tension",
+       "page": 5
+      },
+      {
+       "titre": "L'inventaire des sources de la paillasse",
+       "page": 6
+      },
+      {
+       "titre": "Lire un appareil de mesure",
+       "page": 6
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp1-courants-forts-monophase/chapitre-02.pdf"
+    },
+    {
+     "n": 3,
+     "titre": "La prédétermination",
+     "intro": "Tout ce qui se calcule avant la séance : courant du banc à 40 %, choix amont/aval, formules des puissances, tension réduite pour la bobine, point de fonctionnement de la partie 4.4.",
+     "objectifs": "<ul><li>Estimer tensions, courants et puissances pour régler les calibres.</li><li>Préparer les formules d'exploitation.</li><li>Prévoir $E$ et $\\Delta V$ en partie 4.4.</li></ul>",
+     "prerequis": "Chapitres 1 et 2 ; régime sinusoïdal.",
+     "essentiel": "<ul><li>Banc à 40 % : $R\\approx 33\\ \\Omega$, $I\\approx 7$ A sous 230 V ; aval si $R<\\sqrt{R_AR_V}$.</li><li>$|Z_C|=40\\ \\Omega$, $X_C\\approx 35{,}7\\ \\Omega$ ; $E=I\\sqrt{(R_L+R_C)^2+(X_L+X_C)^2}$.</li></ul>",
+     "debut": 7,
+     "fin": 9,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Partie 4.1 : le banc résistif réglé à 40 %",
+       "page": 7
+      },
+      {
+       "titre": "Partie 4.1 : voltmètre en amont ou en aval",
+       "page": 7
+      },
+      {
+       "titre": "Partie 4.2 : les puissances",
+       "page": 8
+      },
+      {
+       "titre": "Partie 4.2 : le déphasage à l'oscilloscope",
+       "page": 8
+      },
+      {
+       "titre": "Partie 4.3 : la bobine à air sous tension réduite",
+       "page": 8
+      },
+      {
+       "titre": "Partie 4.4 : le point de fonctionnement",
+       "page": 9
+      },
+      {
+       "titre": "La feuille à présenter",
+       "page": 9
+      }
+     ],
+     "methodes": [
+      {
+       "num": "3.1",
+       "titre": "Prévoir $E$, $\\Delta V$ et le bilan de puissance",
+       "page": 9
+      }
+     ],
+     "pdf": "docs/tp1-courants-forts-monophase/chapitre-03.pdf"
+    },
+    {
+     "n": 4,
+     "titre": "Mesures de tension et de courant : amont ou aval",
+     "intro": "Charge résistive sur le réseau réglable : relevés de tension et de courant avec le voltmètre en amont puis en aval de l'ampèremètre.",
+     "objectifs": "<ul><li>Câbler et mettre sous tension en sécurité.</li><li>Relever $V$ et $I$ sur plusieurs appareils.</li><li>Justifier le choix du montage aval.</li></ul>",
+     "prerequis": "Chapitres 2 et 3.",
+     "essentiel": "<ul><li>Amont : erreur $R_A/R$ sur $V$ ; aval : erreur $R/R_V$ sur $I$.</li><li>Ici les deux sont négligeables devant la précision des appareils.</li></ul>",
+     "debut": 10,
+     "fin": 11,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le montage",
+       "page": 10
+      },
+      {
+       "titre": "Les étapes",
+       "page": 10
+      },
+      {
+       "titre": "Ce qu'on attend et ce qu'il faut dire",
+       "page": 11
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp1-courants-forts-monophase/chapitre-04.pdf"
+    },
+    {
+     "n": 5,
+     "titre": "Puissances et réactance",
+     "intro": "Inductance à noyau mobile en série avec le banc : relevés au wattmètre de $P$, $Q$, $S$, puis $\\cos\\varphi$ et $X_L$ ; conventions récepteur et générateur.",
+     "objectifs": "<ul><li>Câbler et régler un wattmètre.</li><li>Relever $V$, $I$, $P$, $Q$, $S$ pour une dizaine de positions du noyau.</li><li>En déduire $\\cos\\varphi$ et $X_L$.</li></ul>",
+     "prerequis": "Chapitre 3.",
+     "essentiel": "<ul><li>$\\cos\\varphi=P/S$, $X_L=Q/I^2$, $R=P/I^2$.</li><li>Noyau plongé au départ : $L$ maximale, courant minimal.</li></ul>",
+     "debut": 12,
+     "fin": 13,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le montage",
+       "page": 12
+      },
+      {
+       "titre": "Les étapes",
+       "page": 12
+      },
+      {
+       "titre": "L'exploitation",
+       "page": 13
+      },
+      {
+       "titre": "Convention récepteur, convention générateur",
+       "page": 13
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp1-courants-forts-monophase/chapitre-05.pdf"
+    },
+    {
+     "n": 6,
+     "titre": "Le déphasage à l'oscilloscope",
+     "intro": "Visualiser $v(t)$ et $i(t)$ sur le réseau sans danger et mesurer le déphasage.",
+     "objectifs": "<ul><li>Choisir sonde différentielle et pince de courant.</li><li>Mesurer $\\varphi$ à l'oscilloscope.</li><li>Comparer à $\\arccos(P/S)$.</li></ul>",
+     "prerequis": "Chapitres 3 et 5.",
+     "essentiel": "<ul><li>Jamais la masse d'une sonde ordinaire sur le réseau.</li><li>$|\\varphi|=360^\\circ\\,\\Delta t/T$ avec $T=20$ ms ; $i$ en retard.</li></ul>",
+     "debut": 14,
+     "fin": 14,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le matériel : pourquoi pas une sonde ordinaire",
+       "page": 14
+      },
+      {
+       "titre": "Les étapes",
+       "page": 14
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp1-courants-forts-monophase/chapitre-06.pdf"
+    },
+    {
+     "n": 7,
+     "titre": "Identifier l'impédance de ligne",
+     "intro": "La bobine à air, alimentée sous tension réduite jusqu'à 4 A : $(Z_L,\\varphi_L)$ et $(R_L,X_L)$ à partir de $V$, $I$, $P$, $Q$.",
+     "objectifs": "<ul><li>Câbler le wattmètre sur une petite impédance.</li><li>Travailler à tension réduite.</li><li>Calculer $(Z_L,\\varphi_L)$ et $(R_L,X_L)$.</li></ul>",
+     "prerequis": "Chapitres 3 et 5.",
+     "essentiel": "<ul><li>$Z_L=V/I$, $R_L=P/I^2$, $X_L=Q/I^2$.</li><li>Jamais la bobine directement sur 230 V.</li></ul>",
+     "debut": 15,
+     "fin": 15,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le montage",
+       "page": 15
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp1-courants-forts-monophase/chapitre-07.pdf"
+    },
+    {
+     "n": 8,
+     "titre": "Chute de tension et bilan de puissance",
+     "intro": "Ligne et charge $R_C$, $L_C$ en série sur le réseau : réglage du point de fonctionnement, chute de tension, diagramme de Fresnel et théorème de Boucherot.",
+     "objectifs": "<ul><li>Régler $R_C=18\\ \\Omega$, $V=180$ V, $I=4{,}5$ A.</li><li>Mesurer $E$, $V$, $I$ et les puissances.</li><li>Tracer Fresnel, faire le bilan de Boucherot.</li></ul>",
+     "prerequis": "Chapitres 3 et 7.",
+     "essentiel": "<ul><li>$\\underline E=\\underline V+\\underline Z_L\\underline I$ ; $\\Delta V\\approx I(R_L\\cos\\varphi_C+X_L\\sin\\varphi_C)$.</li><li>$P$ et $Q$ s'additionnent, $S$ non.</li></ul>",
+     "debut": 16,
+     "fin": 17,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Le montage",
+       "page": 16
+      },
+      {
+       "titre": "Régler le point de fonctionnement",
+       "page": 16
+      },
+      {
+       "titre": "Les mesures et le diagramme de Fresnel",
+       "page": 16
+      },
+      {
+       "titre": "Le bilan de Boucherot",
+       "page": 17
+      }
+     ],
+     "methodes": [
+      {
+       "num": "8.1",
+       "titre": "Faire le bilan de puissance",
+       "page": 17
+      }
+     ],
+     "pdf": "docs/tp1-courants-forts-monophase/chapitre-08.pdf"
+    },
+    {
+     "n": 9,
+     "titre": "Fiche mémo et questions d'oral",
+     "intro": "Les formules, les gestes de sécurité et les réponses courtes aux questions d'oral, à relire avant l'examen de TP.",
+     "objectifs": "<ul><li>Retrouver formules et ordres de grandeur.</li><li>Répondre aux questions classiques d'oral.</li></ul>",
+     "prerequis": "Chapitres 1 à 8.",
+     "essentiel": "<ul><li>$S=VI=\\sqrt{P^2+Q^2}$, $R=P/I^2$, $X=Q/I^2$.</li><li>Sécurité : hors tension, PE, validation, sonde différentielle.</li></ul>",
+     "debut": 18,
+     "fin": 19,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Les formules",
+       "page": 18
+      },
+      {
+       "titre": "Les gestes de sécurité",
+       "page": 18
+      },
+      {
+       "titre": "Questions d'oral et réponses courtes",
+       "page": 18
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/tp1-courants-forts-monophase/chapitre-09.pdf"
     }
    ]
   },

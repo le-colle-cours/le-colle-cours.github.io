@@ -31,7 +31,7 @@ def poser_annexes(ident, chapitres, d):
 SITE = Path(sys.argv[1] if len(sys.argv) > 1 else '/home/claude/site')
 
 MATIERES = [
-    ('electricite', 'Électricité et électronique', "Circuits linéaires, mesure et puissance électrique, travaux pratiques de courants faibles."),
+    ('electricite', 'Électricité et électronique', "Circuits linéaires, mesure et puissance électrique, travaux pratiques de courants faibles et de courants forts."),
     ('numerique', 'Numérique et informatique', "Logique, circuits numériques, architecture des processeurs et conception d'algorithmes."),
     ('physique', 'Physique', "Électromagnétisme, propagation dans les lignes et physique des matériaux."),
     ('maths', 'Mathématiques', "Intégration et analyse de Fourier, analyse complexe, probabilités."),
