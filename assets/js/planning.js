@@ -37,14 +37,14 @@ $('#contenu').innerHTML = `
   Le temps donné à chaque module dépend de sa longueur et de sa difficulté (estimée).</p>
   <h2>Les examens</h2>
   <div class="tab-wrap"><table class="tab pl-tab"><thead><tr><th>Examen</th><th>Date</th><th>À réviser</th><th>Difficulté</th><th>Temps</th></tr></thead><tbody>
-  ${P.examens.map(e => `<tr><td><strong>${esc(e.titre)}</strong></td><td>${jourLong(e.date)}, ${esc(e.moment)}</td><td>${pagesDe(e.id)} p.</td><td>${NIVEAU[e.difficulte]}</td><td>${duree(seancesDe(e.id).reduce((a, s) => a + s.min, 0))}</td></tr>`).join('')}
+  ${P.examens.map(e => `<tr><td><strong>${esc(e.titre)}</strong><br><span class="muted">${esc(e.format)}</span></td><td>${jourLong(e.date)}, ${esc(e.moment)}</td><td>${pagesDe(e.id)} p.</td><td>${NIVEAU[e.difficulte]}</td><td>${duree(seancesDe(e.id).reduce((a, s) => a + s.min, 0))}</td></tr>`).join('')}
   </tbody></table></div>
   <h2>Jour par jour</h2>
   ${P.jours.map(j => `<section class="pl-jour${j.date === auj ? ' pl-auj' : ''}" id="j-${j.date}">
     <h3>${jourLong(j.date)}${j.date === auj ? ' <span class="tag">aujourd\'hui</span>' : ''}</h3>
     ${P.examens.filter(e => e.date === j.date).map(e => `<p class="pl-exam"><strong>Examen</strong> ${esc(e.titre)}, ${esc(e.moment)}</p>`).join('')}
     ${j.seances.map(s => `<div class="pl-seance"><p class="pl-quand">${esc(s.moment)}<span class="tag">${duree(s.min)}</span></p>
-      <div><p><strong>${esc(examen(s.examen).titre)}</strong></p><p class="pl-consigne">${esc(s.consigne)}</p><div class="formules">${s.avec.map(liens).join('')}</div></div></div>`).join('')}
+      <div><p><strong>${esc(examen(s.examen).titre)}</strong></p><p class="pl-consigne">${esc(s.consigne)}</p>${s.annale ? `<p class="pl-annale"><strong>Annale</strong> ${esc(s.annale)}</p>` : ''}<div class="formules">${s.avec.map(liens).join('')}</div></div></div>`).join('')}
     ${j.note ? `<p class="muted pl-note">${esc(j.note)}</p>` : ''}
   </section>`).join('')}`;
 renderMath($('#contenu'));

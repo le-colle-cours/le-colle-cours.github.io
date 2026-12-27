@@ -191,7 +191,7 @@ body.reader { height: 100vh; height: 100dvh; overflow: hidden; display: flex; fl
 .pl-jour h3::first-letter { text-transform: uppercase; }
 .pl-auj { border-left: 3px solid var(--ocre); padding-left: 16px; }
 .pl-exam { margin: 4px 0; padding: 6px 12px; border-left: 3px solid var(--ocre); background: var(--soft); }
-.pl-exam strong { color: var(--ocre); }
+.pl-exam strong, .pl-annale strong { color: var(--ocre); }
 .pl-seance { display: grid; grid-template-columns: 8.5em 1fr; gap: 2px 16px; margin-top: 16px; }
 .pl-seance p + p { margin-top: 0; }
 .pl-quand { color: var(--ink-2); }
