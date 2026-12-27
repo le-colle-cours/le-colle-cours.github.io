@@ -15,6 +15,7 @@ lecteur.html      ?livre=<livre>[&n=<n>][&page=<p>]   lecture en ligne (chapitre
 404.html
 data/livres.js    données générées (ne pas modifier à la main)
 data/sujets.js    sujets d'entraînement par livre (maintenu à la main) ; PDF dans docs/sujets/<livre>/
+planning.html     planning de révision ; données dans data/planning.js (maintenu à la main)
 docs/<livre>.pdf  livres complets ; docs/<livre>/chapitre-NN.pdf : un PDF par chapitre
 assets/css/style.css
 assets/js/        app.js (commun), macros.js (macros LaTeX pour KaTeX), une page = un script

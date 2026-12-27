@@ -183,3 +183,21 @@ body.reader { height: 100vh; height: 100dvh; overflow: hidden; display: flex; fl
 .theme-btn:hover { color: var(--accent); border-color: var(--accent); }
 .rd-bar .theme-btn { margin-left: 0; color: var(--ink-2); border: 1px solid var(--line); padding: 0; }
 @media (pointer: coarse) { .theme-btn, .rd-bar .theme-btn { width: 44px; height: 44px; } }
+
+/* planning de révision */
+.pl-tab th { border: 1px solid var(--line); padding: 4px 9px; text-align: left; background: var(--soft); }
+.pl-jour { border-top: 1px solid var(--line); padding: 20px 0; scroll-margin-top: 10px; }
+.pl-jour h3 { margin: 0 0 8px; }
+.pl-jour h3::first-letter { text-transform: uppercase; }
+.pl-auj { border-left: 3px solid var(--ocre); padding-left: 16px; }
+.pl-exam { margin: 4px 0; padding: 6px 12px; border-left: 3px solid var(--ocre); background: var(--soft); }
+.pl-exam strong { color: var(--ocre); }
+.pl-seance { display: grid; grid-template-columns: 8.5em 1fr; gap: 2px 16px; margin-top: 16px; }
+.pl-seance p + p { margin-top: 0; }
+.pl-quand { color: var(--ink-2); }
+.pl-quand .tag { display: block; }
+.pl-consigne { color: var(--ink-2); font-size: 15.5px; }
+.pl-livre { margin-top: 6px; font-size: 15.5px; }
+.pl-livre .pl-titre { color: var(--muted); }
+.pl-note { margin-top: 14px; }
+@media (max-width: 600px) { .pl-seance { grid-template-columns: 1fr; } .pl-quand .tag { display: inline; margin-left: 8px; } }

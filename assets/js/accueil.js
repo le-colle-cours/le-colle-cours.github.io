@@ -6,6 +6,7 @@ $('#contenu').innerHTML = `
   <h1>Les livres de cours</h1>
   <p class="intro">${LC.livres.length} livres de cours approfondis : démonstrations détaillées, intuitions, méthodes et
   schémas. Chaque chapitre se lit en ligne ou se télécharge en PDF.</p>
+  <div class="actions"><a class="btn plein" href="planning.html">Planning de révision</a></div>
   <ul class="matieres">${LC.matieres.map(m => `<li><a class="carte" href="${urlMatiere(m.id)}">
     <h2>${esc(m.titre)}</h2><p>${esc(m.description)}</p>
     <span class="tag">${livresDe(m.id).map(l => esc(l.titre)).join(' · ')} — ${nbChap(m)} chapitres</span></a></li>`).join('')}

@@ -2,13 +2,13 @@
    Pages, scripts et données : réseau d'abord (toujours à jour), cache si hors ligne.
    PDF : cache d'abord (lecture immédiate), mise à jour en arrière-plan. */
 'use strict';
-const APP = 'lc-app-v15';
+const APP = 'lc-app-v16';
 const DOCS = 'lc-docs-v1';
 const COQUILLE = [
-  './', 'index.html', 'matiere.html', 'chapitre.html', 'lecteur.html', '404.html', 'manifest.webmanifest',
-  'data/livres.js', 'data/sujets.js', 'assets/css/style.css',
+  './', 'index.html', 'matiere.html', 'chapitre.html', 'lecteur.html', 'planning.html', '404.html', 'manifest.webmanifest',
+  'data/livres.js', 'data/sujets.js', 'data/planning.js', 'assets/css/style.css',
   'assets/js/app.js', 'assets/js/theme.js', 'assets/js/accueil.js', 'assets/js/matiere.js', 'assets/js/chapitre.js',
-  'assets/js/lecteur.js', 'assets/js/macros.js',
+  'assets/js/lecteur.js', 'assets/js/planning.js', 'assets/js/macros.js',
   'assets/vendor/katex/katex.min.css', 'assets/vendor/katex/katex.min.js', 'assets/vendor/katex/contrib/auto-render.min.js',
   'assets/vendor/pdfjs/pdf.min.js', 'assets/vendor/pdfjs/pdf.worker.min.js',
   'assets/img/favicon.svg', 'assets/img/icon-192.png', 'assets/img/apple-touch-icon.png'
