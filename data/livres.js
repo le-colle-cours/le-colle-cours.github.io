@@ -277,7 +277,7 @@ window.LC = {
    "matiere": "electricite",
    "titre": "Métrologie et circuits de puissance",
    "description": "Unités et incertitudes, instruments et mesures électriques, puissance en monophasé et systèmes triphasés.",
-   "pages": 50,
+   "pages": 57,
    "pdf": "docs/metrologie-circuits-puissance.pdf",
    "fiche": "docs/metrologie-circuits-puissance/fiche-revision.pdf",
    "chapitres": [
@@ -509,6 +509,55 @@ window.LC = {
       }
      ],
      "pdf": "docs/metrologie-circuits-puissance/chapitre-06.pdf"
+    },
+    {
+     "n": 7,
+     "titre": "Exercices types : mesures, lignes et réseaux",
+     "intro": "La démarche par les puissances appliquée au dipôle inconnu, à la ligne, au transport et au triphasé équilibré ou non, puis le pont de Wheatstone et les incertitudes combinées. Énoncés d'entraînement rédigés pour ce livre.",
+     "objectifs": "<ul><li>Identifier un dipôle à partir de $U$, $I$ et $P$.</li><li>Calculer une chute de tension en ligne et la compenser.</li><li>Traiter un problème triphasé complet, avec compensation, et une étoile déséquilibrée.</li><li>Choisir un montage de mesure résistif et combiner des incertitudes, corrélées ou non.</li></ul>",
+     "prerequis": "Chapitres 2, 5 et 6.",
+     "essentiel": "<ul><li>On additionne $P$ et $Q$, jamais $S$.</li><li>$\\Delta V\\approx\\frac{RP+XQ}V$ ; condensateur en parallèle : baisse $I$ et les pertes ; en série : baisse seulement $\\Delta V$.</li><li>Étoile sans neutre déséquilibrée : théorème de Millman, la charge la plus faible est en surtension.</li><li>Quart de pont : $V_d\\approx\\frac E4x$ ; température compensée sur deux branches adjacentes.</li><li>Corrélation positive : favorable à un rapport, défavorable à un produit.</li></ul>",
+     "debut": 51,
+     "fin": 57,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Identifier un dipôle inconnu",
+       "page": 51
+      },
+      {
+       "titre": "La ligne : chute de tension et compensation",
+       "page": 52
+      },
+      {
+       "titre": "Transporter : tension, rendement, section",
+       "page": 53
+      },
+      {
+       "titre": "Un problème triphasé complet",
+       "page": 54
+      },
+      {
+       "titre": "Étoile déséquilibrée sans neutre",
+       "page": 54
+      },
+      {
+       "titre": "Mesurer une petite variation de résistance",
+       "page": 55
+      },
+      {
+       "titre": "Combiner des incertitudes",
+       "page": 56
+      }
+     ],
+     "methodes": [
+      {
+       "num": "7.1",
+       "titre": "Résoudre un réseau par les puissances",
+       "page": 51
+      }
+     ],
+     "pdf": "docs/metrologie-circuits-puissance/chapitre-07.pdf"
     }
    ]
   },
@@ -1683,7 +1732,7 @@ window.LC = {
    "matiere": "numerique",
    "titre": "Logique séquentielle",
    "description": "Conception des systèmes logiques, partie II : asynchrone et synchrone, aléas, machines de Moore et de Mealy, diagrammes d'états, synthèse et initialisation des machines à états.",
-   "pages": 11,
+   "pages": 16,
    "pdf": "docs/logique-sequentielle.pdf",
    "fiche": "docs/logique-sequentielle/fiche-revision.pdf",
    "chapitres": [
@@ -1744,6 +1793,43 @@ window.LC = {
       }
      ],
      "pdf": "docs/logique-sequentielle/chapitre-01.pdf"
+    },
+    {
+     "n": 2,
+     "titre": "Exercices types : du cahier des charges au schéma",
+     "intro": "Passer d'un énoncé à un graphe d'états, du graphe aux équations, et inversement analyser une machine déjà câblée. Énoncés d'entraînement rédigés pour ce livre.",
+     "objectifs": "<ul><li>Traduire un cahier des charges en graphe d'états et le vérifier.</li><li>Obtenir les équations avec deux codages différents.</li><li>Construire un détecteur de séquence, en Moore et en Mealy.</li><li>Retrouver le graphe d'un montage existant.</li></ul>",
+     "prerequis": "Chapitre 1.",
+     "essentiel": "<ul><li>Pour chaque état : une seule flèche vraie à la fois, et toujours au moins une.</li><li>Codage 1 parmi N : l'équation de $D_i$ est la somme des flèches qui arrivent sur l'état $i$.</li><li>Détecteur : un état = la plus longue fin de séquence déjà reçue.</li></ul>",
+     "debut": 12,
+     "fin": 16,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Du texte au graphe",
+       "page": 12
+      },
+      {
+       "titre": "Du graphe aux équations",
+       "page": 14
+      },
+      {
+       "titre": "Détecter une séquence",
+       "page": 15
+      },
+      {
+       "titre": "Analyser une machine déjà câblée",
+       "page": 15
+      }
+     ],
+     "methodes": [
+      {
+       "num": "2.1",
+       "titre": "Vérifier un graphe d'états avant d'aller plus loin",
+       "page": 12
+      }
+     ],
+     "pdf": "docs/logique-sequentielle/chapitre-02.pdf"
     }
    ]
   },
@@ -1752,7 +1838,7 @@ window.LC = {
    "matiere": "numerique",
    "titre": "Fonctions logiques",
    "description": "Conception des systèmes logiques, partie III : logique CMOS, circuits combinatoires, bascules et registres, compteurs, mémoires, composants programmables, et le cours appliqué au BE (armoire à vidéoprojecteurs).",
-   "pages": 50,
+   "pages": 55,
    "pdf": "docs/fonctions-logiques.pdf",
    "fiche": "docs/fonctions-logiques/fiche-revision.pdf",
    "chapitres": [
@@ -2070,6 +2156,51 @@ window.LC = {
       }
      ],
      "pdf": "docs/fonctions-logiques/chapitre-07.pdf"
+    },
+    {
+     "n": 8,
+     "titre": "Exercices types : codeurs, multiplexeurs, compteurs",
+     "intro": "Codeur à priorité inhabituelle, fonction logée dans un multiplexeur ou une mémoire, compteurs en anneau et de Johnson, compteur à cycle quelconque. Énoncés d'entraînement rédigés pour ce livre.",
+     "objectifs": "<ul><li>Écrire les équations d'un codeur prioritaire d'ordre quelconque.</li><li>Réaliser une fonction avec un multiplexeur ou une mémoire.</li><li>Décrire l'anneau et le compteur de Johnson.</li><li>Synthétiser un compteur à cycle quelconque et étudier ses états hors séquence.</li></ul>",
+     "prerequis": "Chapitres 2 à 4.",
+     "essentiel": "<ul><li>Shannon : $F=\\overline A\\,F(0)+A\\,F(1)$, c'est un multiplexeur 2 vers 1.</li><li>Anneau : $n$ états, $F_H/n$ ; Johnson : $2n$ états, $F_H/2n$, un seul bit change à la fois.</li><li>Cycle quelconque : table, Karnaugh, puis toujours vérifier les états hors séquence.</li><li>$f_{max}=1/(T_{bascule}+T_{portes}+T_{setup})$.</li></ul>",
+     "debut": 51,
+     "fin": 55,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Codeur prioritaire d'ordre quelconque",
+       "page": 51
+      },
+      {
+       "titre": "Une fonction dans un multiplexeur ou une mémoire",
+       "page": 52
+      },
+      {
+       "titre": "Compteur en anneau et compteur de Johnson",
+       "page": 52
+      },
+      {
+       "titre": "Compteur à cycle quelconque",
+       "page": 53
+      },
+      {
+       "titre": "Analyser un registre rebouclé",
+       "page": 54
+      },
+      {
+       "titre": "Registre à décalage et multiplexeur",
+       "page": 55
+      }
+     ],
+     "methodes": [
+      {
+       "num": "8.1",
+       "titre": "Équations d'un codeur prioritaire",
+       "page": 51
+      }
+     ],
+     "pdf": "docs/fonctions-logiques/chapitre-08.pdf"
     }
    ]
   },
@@ -2270,7 +2401,7 @@ window.LC = {
    "matiere": "numerique",
    "titre": "Architecture et programmation en assembleur",
    "description": "Codage, architecture de Von Neumann, processeur EROS et micro-instructions, modes d'adressage, mémoire et décodage, interfaçage, interruptions.",
-   "pages": 57,
+   "pages": 62,
    "pdf": "docs/architecture-assembleur.pdf",
    "fiche": "docs/architecture-assembleur/fiche-revision.pdf",
    "chapitres": [
@@ -2609,6 +2740,39 @@ window.LC = {
      ],
      "methodes": [],
      "pdf": "docs/architecture-assembleur/chapitre-08.pdf"
+    },
+    {
+     "n": 9,
+     "titre": "Exercices types : instruction, mémoire, 8255",
+     "intro": "Trois études de bout en bout : ajouter une instruction au processeur, câbler une mémoire avec les boîtiers disponibles, piloter clavier et afficheur avec un 8255. Énoncés d'entraînement rédigés pour ce livre.",
+     "objectifs": "<ul><li>Coder une instruction nouvelle et écrire ses micro-instructions.</li><li>Retrouver une carte mémoire à partir des équations de sélection.</li><li>Associer des boîtiers en largeur et en profondeur ; compter les adresses images.</li><li>Configurer un 8255 et écrire le programme complet.</li></ul>",
+     "prerequis": "Chapitres 3 à 7.",
+     "essentiel": "<ul><li>Nouvelle instruction : 4 cycles de recherche, puis un par transfert.</li><li>$k$ bits d'adresse libres : zone de $2^k$ octets ; $n$ bits ignorés : $2^n$ images.</li><li>Largeur : même sélection, données partagées. Profondeur : mêmes données, sélections différentes.</li><li>8255 : mot de contrôle d'abord, puis PA, PB, PC aux adresses base, $+1$, $+2$.</li></ul>",
+     "debut": 58,
+     "fin": 62,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Ajouter une instruction à EROS",
+       "page": 58
+      },
+      {
+       "titre": "Mémoire : des équations à la carte, et retour",
+       "page": 59
+      },
+      {
+       "titre": "Clavier et afficheur avec un 8255",
+       "page": 60
+      }
+     ],
+     "methodes": [
+      {
+       "num": "9.1",
+       "titre": "Créer une instruction",
+       "page": 58
+      }
+     ],
+     "pdf": "docs/architecture-assembleur/chapitre-09.pdf"
     }
    ]
   },
@@ -3107,7 +3271,7 @@ window.LC = {
    "matiere": "physique",
    "titre": "Électromagnétisme",
    "description": "Outils vectoriels, électrostatique, magnétostatique, induction, inductances, équations de Maxwell, ondes et milieux matériels.",
-   "pages": 64,
+   "pages": 74,
    "pdf": "docs/electromagnetisme.pdf",
    "fiche": "docs/electromagnetisme/fiche-revision.pdf",
    "chapitres": [
@@ -3462,6 +3626,64 @@ window.LC = {
      ],
      "methodes": [],
      "pdf": "docs/electromagnetisme/chapitre-10.pdf"
+    },
+    {
+     "n": 11,
+     "titre": "Exercices types : du cours à la copie",
+     "intro": "Des exercices entièrement corrigés sur les situations les plus fréquentes : conducteurs et condensateurs, force et couple, bobines, cylindres, guides d'ondes, câble coaxial et plasma. Énoncés d'entraînement rédigés pour ce livre.",
+     "objectifs": "<ul><li>Passer d'une convention harmonique à l'autre sans erreur de signe.</li><li>Résoudre un problème de potentiel et en déduire champ, charges et capacité.</li><li>Calculer force et couple sur un circuit ; dimensionner une bobine.</li><li>Trouver $\\gamma$ et la fréquence de coupure d'un guide ; établir la pulsation plasma.</li></ul>",
+     "prerequis": "Chapitres 4 à 10.",
+     "essentiel": "<ul><li>Avec $e^{j\\omega t}$ : $\\partial_t\\to j\\omega$, $\\partial_z\\to-\\gamma$ ; $\\gamma$ imaginaire : propagation, réel : onde évanescente.</li><li>Condensateur : Laplace, puis $\\sigma=\\varepsilon E_n$, puis $C=Q/U$.</li><li>Force sur un circuit fermé en champ uniforme : nulle ; couple $\\vec{\\mathcal M}\\wedge\\vec B$.</li><li>Conducteur parfait : $\\vec E$ tangentiel nul sur les parois, d'où $f_c=\\frac{nc}{2a}$ entre deux plaques ; mode TEM : pas de coupure.</li><li>Plasma : $k^2c^2=\\omega^2-\\omega_p^2$.</li></ul>",
+     "debut": 65,
+     "fin": 74,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Les deux conventions harmoniques",
+       "page": 65
+      },
+      {
+       "titre": "Conducteurs à l'équilibre",
+       "page": 65
+      },
+      {
+       "titre": "Condensateurs : résoudre l'équation de Laplace",
+       "page": 66
+      },
+      {
+       "titre": "Force et couple sur un circuit",
+       "page": 68
+      },
+      {
+       "titre": "Bobines et induction",
+       "page": 69
+      },
+      {
+       "titre": "Cylindres : rotation et cavité",
+       "page": 70
+      },
+      {
+       "titre": "Propagation guidée et fréquence de coupure",
+       "page": 71
+      },
+      {
+       "titre": "Propagation dans un plasma",
+       "page": 73
+      }
+     ],
+     "methodes": [
+      {
+       "num": "11.1",
+       "titre": "Potentiel, champ et capacité d'un condensateur",
+       "page": 67
+      },
+      {
+       "num": "11.2",
+       "titre": "Trouver $\\gamma$ et la fréquence de coupure d'un guide",
+       "page": 71
+      }
+     ],
+     "pdf": "docs/electromagnetisme/chapitre-11.pdf"
     }
    ]
   },
@@ -3470,7 +3692,7 @@ window.LC = {
    "matiere": "physique",
    "titre": "Propagation dans les lignes",
    "description": "Modèle RLCG, propagation, ligne chargée et adaptation, paramètres S, réflectométrie, couplage et diaphonie.",
-   "pages": 25,
+   "pages": 31,
    "pdf": "docs/propagation-lignes.pdf",
    "fiche": "docs/propagation-lignes/fiche-revision.pdf",
    "chapitres": [
@@ -3617,6 +3839,52 @@ window.LC = {
       }
      ],
      "pdf": "docs/propagation-lignes/chapitre-04.pdf"
+    },
+    {
+     "n": 5,
+     "titre": "Exercices types : lignes sans calculatrice",
+     "intro": "Quatre gestes à savoir faire à la main : ramener une impédance, lire une onde stationnaire, suivre des échos, interpréter une matrice $[S]$. Énoncés d'entraînement rédigés pour ce livre.",
+     "objectifs": "<ul><li>Simplifier un circuit de lignes en cascade, en série et en parallèle.</li><li>Lire $\\Gamma$, pertes et ROS sur l'expression de $V(x)$.</li><li>Tracer la tension en un point, ou le long de la ligne à un instant donné.</li><li>Interpréter une matrice $[S]$ : adaptation, passivité, pertes, réciprocité.</li></ul>",
+     "prerequis": "Chapitres 1 à 3.",
+     "essentiel": "<ul><li>$\\lambda/2$ : rien ne change ; $\\lambda/4$ : $Z_c^2/Z_u$ ; $\\lambda/8$ : $\\pm jZ_c$ en court-circuit ou circuit ouvert.</li><li>Échelon : $V_1=E\\frac{Z_c}{R_g+Z_c}$, marches multipliées par $\\Gamma_u$ puis $\\Gamma_g$, valeur finale $E\\frac{R_u}{R_g+R_u}$.</li><li>Condensateur : court-circuit puis ouvert, $\\tau=Z_cC$ ; bobine : l'inverse, $\\tau=L/Z_c$.</li><li>Somme des $|S_{ij}|^2$ d'une colonne : 1 sans pertes, moins de 1 avec pertes, plus de 1 : composant actif ou mesure fausse.</li></ul>",
+     "debut": 26,
+     "fin": 31,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Circuits à plusieurs lignes",
+       "page": 26
+      },
+      {
+       "titre": "Lire l'onde stationnaire",
+       "page": 27
+      },
+      {
+       "titre": "Échelon et impulsion, en un point quelconque",
+       "page": 27
+      },
+      {
+       "titre": "Charges inductive et capacitive",
+       "page": 29
+      },
+      {
+       "titre": "Interpréter une matrice $[S]$",
+       "page": 29
+      }
+     ],
+     "methodes": [
+      {
+       "num": "5.1",
+       "titre": "Simplifier un circuit de lignes",
+       "page": 26
+      },
+      {
+       "num": "5.2",
+       "titre": "Tension en un point $M$ situé à la distance $d$ du générateur",
+       "page": 28
+      }
+     ],
+     "pdf": "docs/propagation-lignes/chapitre-05.pdf"
     }
    ]
   },
@@ -4605,7 +4873,7 @@ window.LC = {
    "matiere": "maths",
    "titre": "Probabilités",
    "description": "Espaces de probabilité, variables et vecteurs aléatoires, lois usuelles, fonction caractéristique, théorèmes limites.",
-   "pages": 25,
+   "pages": 32,
    "pdf": "docs/probabilites.pdf",
    "fiche": "docs/probabilites/fiche-revision.pdf",
    "chapitres": [
@@ -4756,6 +5024,52 @@ window.LC = {
       }
      ],
      "pdf": "docs/probabilites/chapitre-04.pdf"
+    },
+    {
+     "n": 5,
+     "titre": "Exercices types : reconnaître la bonne technique",
+     "intro": "Quelle technique pour quel énoncé ? Réunions d'événements, indicatrices, maximum et minimum, étude complète d'un couple, approximation gaussienne. Énoncés d'entraînement rédigés pour ce livre.",
+     "objectifs": "<ul><li>Borner ou calculer la probabilité d'une réunion.</li><li>Décomposer une variable en somme d'indicatrices.</li><li>Trouver la loi d'un maximum, d'un minimum, d'un produit.</li><li>Mener un changement de variables complet sur un couple.</li><li>Établir une convergence en loi et approcher une probabilité.</li></ul>",
+     "prerequis": "Chapitres 1 à 4.",
+     "essentiel": "<ul><li>$P(\\cup A_i)\\le\\sum P(A_i)$, puis $1-x\\le e^{-x}$.</li><li>$F_{\\max}=\\prod F_i$ ; $1-F_{\\min}=\\prod(1-F_i)$.</li><li>Couple : dessiner le support avant et après transformation ; un support non rectangulaire suffit à exclure l'indépendance.</li><li>Loi de $g(X,Y)$ : compléter en un couple, jacobien, support, marginale.</li><li>$P(S_n>y)\\approx1-\\Phi\\big(\\frac{y-n\\mu}{\\sigma\\sqrt n}\\big)$.</li></ul>",
+     "debut": 26,
+     "fin": 32,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Réunions d'événements",
+       "page": 26
+      },
+      {
+       "titre": "Variables discrètes",
+       "page": 27
+      },
+      {
+       "titre": "Maximum, minimum, attente",
+       "page": 28
+      },
+      {
+       "titre": "Couples de variables à densité",
+       "page": 29
+      },
+      {
+       "titre": "Pour $n$ grand",
+       "page": 31
+      }
+     ],
+     "methodes": [
+      {
+       "num": "5.1",
+       "titre": "Loi d'un maximum ou d'un minimum de variables indépendantes",
+       "page": 29
+      },
+      {
+       "num": "5.2",
+       "titre": "Étude complète d'un couple",
+       "page": 29
+      }
+     ],
+     "pdf": "docs/probabilites/chapitre-05.pdf"
     }
    ]
   },
@@ -4764,7 +5078,7 @@ window.LC = {
    "matiere": "maths",
    "titre": "BE Probabilités avec MATLAB : simuler des variables aléatoires",
    "description": "Carnet de bureau d'études : générateur congruentiel et sa période, validation d'un générateur par histogramme, puis simulation des lois usuelles (Bernoulli, binomiale, Poisson, exponentielle par inversion, gaussienne par Box-Muller), illustration du théorème central limite, lois discrètes quelconques et estimation de probabilités par simulation. Programmes MATLAB commentés et figures.",
-   "pages": 19,
+   "pages": 21,
    "pdf": "docs/be-probabilites-matlab.pdf",
    "fiche": null,
    "chapitres": [
@@ -4971,6 +5285,33 @@ window.LC = {
      ],
      "methodes": [],
      "pdf": "docs/be-probabilites-matlab/chapitre-08.pdf"
+    },
+    {
+     "n": 9,
+     "titre": "Répondre par écrit : pseudo-code et interprétation",
+     "intro": "À l'écrit, on demande un algorithme lisible et une phrase juste sur le résultat : tous les algorithmes du BE en pseudo-code, avec leur justification, et les interprétations attendues.",
+     "objectifs": "<ul><li>Écrire un algorithme de simulation en pseudo-code.</li><li>Justifier en une ligne pourquoi il donne la bonne loi.</li><li>Lire un histogramme et commenter un écart.</li></ul>",
+     "prerequis": "Chapitres 2 à 8.",
+     "essentiel": "<ul><li>Entrées, initialisations, boucle avec arrêt, sortie, vérification.</li><li>Précision en $1/\\sqrt N$ : un chiffre de plus coûte cent fois plus de tirages.</li><li>Interpréter, c'est nommer la cause : fluctuation, période, normalisation, paramètre, rareté.</li></ul>",
+     "debut": 20,
+     "fin": 21,
+     "partie": null,
+     "sections": [
+      {
+       "titre": "Ce que doit contenir un pseudo-code",
+       "page": 20
+      },
+      {
+       "titre": "Les algorithmes du BE sur une page",
+       "page": 20
+      },
+      {
+       "titre": "Interpréter un résultat",
+       "page": 21
+      }
+     ],
+     "methodes": [],
+     "pdf": "docs/be-probabilites-matlab/chapitre-09.pdf"
     }
    ]
   },
