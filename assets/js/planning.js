@@ -10,21 +10,18 @@ const d = new Date();
 const auj = [d.getFullYear(), d.getMonth() + 1, d.getDate()].map(x => String(x).padStart(2, '0')).join('-');
 
 const seancesDe = id => P.jours.flatMap(j => j.seances).filter(s => s.examen === id);
-/* pages de cours distinctes au programme de l'examen */
+/* pages des livres au programme de l'examen (chaque livre est lu en entier ; les fiches ne comptent pas) */
 function pagesDe(id) {
-  const vus = new Map();
-  seancesDe(id).forEach(s => s.avec.forEach(([l, quoi]) => Array.isArray(quoi) && quoi.forEach(n => {
-    const c = livre(l).chapitres.find(x => x.n === n);
-    vus.set(l + n, c.fin - c.debut + 1);
-  })));
-  return [...vus.values()].reduce((a, b) => a + b, 0);
+  const lus = new Set(seancesDe(id).flatMap(s => s.avec).filter(([, quoi]) => quoi !== 'fiche').map(([l]) => l));
+  return [...lus].reduce((a, l) => a + livre(l).chapitres.reduce((x, c) => x + c.fin - c.debut + 1, 0), 0);
 }
-/* liens d'une séance : chapitres dans le lecteur, fiche ou examen blanc en PDF */
+/* liens d'une séance : livre entier ou chapitres dans le lecteur, fiche ou examen blanc en PDF */
 function liens([id, quoi]) {
   const l = livre(id);
   const pdf = (href, texte) => `<li><a href="${href}" target="_blank" rel="noopener">${texte}</a></li>`;
   let items;
-  if (quoi === 'fiche') items = pdf(l.fiche, 'Fiche de révision');
+  if (quoi === 'tout') items = `<li><a href="${urlLecteur(l)}">Livre entier (${l.pages} p.)</a></li>`;
+  else if (quoi === 'fiche') items = pdf(l.fiche, 'Fiche de révision');
   else if (quoi === 'sujet') items = sujetsDe(id).map(s => pdf(s.sujet, `${esc(s.titre)} : sujet`) + pdf(s.corrige, `${esc(s.titre)} : corrigé`)).join('');
   else items = quoi.map(n => l.chapitres.find(c => c.n === n)).map(c => `<li><a href="${urlLecteur(l, c)}">Ch. ${c.n} — ${c.titre}</a></li>`).join('');
   return `<div class="pl-livre"><a class="pl-titre" href="${urlMatiere(l.matiere)}#${l.id}">${esc(l.titre)}</a><ul>${items}</ul></div>`;
@@ -34,7 +31,7 @@ const total = P.jours.flatMap(j => j.seances).reduce((a, s) => a + s.min, 0);
 $('#contenu').innerHTML = `
   <h1>Planning de révision</h1>
   <p class="intro">Du ${jourLong(P.jours[0].date)} au ${jourLong(P.jours[P.jours.length - 1].date)} : ${P.examens.length} examens, environ ${Math.round(total / 60)} h de travail.
-  Le temps donné à chaque module dépend de sa longueur et de sa difficulté (estimée).</p>
+  Chaque livre se lit en entier, en une seule séance ; le reste du temps sert aux annales et aux exercices.</p>
   <h2>Les examens</h2>
   <div class="tab-wrap"><table class="tab pl-tab"><thead><tr><th>Examen</th><th>Date</th><th>À réviser</th><th>Difficulté</th><th>Temps</th></tr></thead><tbody>
   ${P.examens.map(e => `<tr><td><strong>${esc(e.titre)}</strong><br><span class="muted">${esc(e.format)}</span></td><td>${jourLong(e.date)}, ${esc(e.moment)}</td><td>${pagesDe(e.id)} p.</td><td>${NIVEAU[e.difficulte]}</td><td>${duree(seancesDe(e.id).reduce((a, s) => a + s.min, 0))}</td></tr>`).join('')}
