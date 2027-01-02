@@ -16,39 +16,23 @@ window.LC_PLANNING = {
     { id: 'archi', titre: 'Architecture et programmation', date: '2027-01-15', moment: 'matin (2e)', difficulte: 2, format: 'écrit, calculatrice simple' }
   ],
   jours: [
-    { date: '2026-12-29', note: 'Les deux livres du 4 janvier sont lus.', seances: [
-      { moment: 'Matin', examen: 'electromag', min: 210, avec: [['electromagnetisme', 'tout']], consigne: 'Tout le livre d\'une traite. Cocher au passage les démonstrations et exercices qui bloquent, sans s\'arrêter dessus.' },
-      { moment: 'Après-midi', examen: 'metrologie', min: 150, avec: [['metrologie-circuits-puissance', 'tout']], consigne: 'Tout le livre. S\'attarder sur les incertitudes, le bilan de Boucherot et le triphasé.' }
+    { date: '2027-01-02', note: 'Ce soir, les deux livres de lundi sont lus.', seances: [
+      { moment: 'Après-midi', examen: 'electromag', min: 210, avec: [['electromagnetisme', 'tout']], consigne: 'Tout le livre d\'une traite, en commençant maintenant. Cocher ce qui bloque, sans s\'arrêter dessus.' },
+      { moment: 'Soir', examen: 'metrologie', min: 150, avec: [['metrologie-circuits-puissance', 'tout']], consigne: 'Tout le livre. S\'attarder sur les incertitudes, le bilan de Boucherot et le triphasé.' }
     ] },
-    { date: '2026-12-30', note: 'Première semaine : tous les livres sont lus, il ne reste que de l\'entraînement.', seances: [
-      { moment: 'Matin', examen: 'be-logique', min: 75, avec: [['logique-combinatoire', 'tout'], ['logique-sequentielle', 'tout']], consigne: 'Deux livres courts, à la suite : Karnaugh, puis du graphe d\'états aux équations.' },
-      { moment: 'Après-midi', examen: 'be-logique', min: 135, avec: [['fonctions-logiques', 'tout']], consigne: 'Tout le livre : il sert pour le BE du 5 et pour l\'examen du 11.' }
-    ] },
-    { date: '2026-12-31', note: 'Soirée libre.', seances: [
-      { moment: 'Matin', examen: 'electromag', min: 150, annale: '2021-22, avec corrigé', avec: [['electromagnetisme', 'fiche']], consigne: 'En temps réel, avec le fascicule fourni à l\'examen, puis correction.' },
-      { moment: 'Après-midi', examen: 'metrologie', min: 120, annale: '2022-23, avec corrigé', avec: [['metrologie-circuits-puissance', 'fiche']], consigne: 'En temps réel, puis correction.' }
-    ] },
-    { date: '2027-01-01', note: 'Matinée libre, journée légère.', seances: [
-      { moment: 'Après-midi', examen: 'be-logique', min: 75, avec: [['logique-sequentielle', 'sujet']], consigne: 'Examen blanc d\'une heure, puis correction.' },
-      { moment: 'Après-midi', examen: 'be-logique', min: 60, avec: [['fonctions-logiques', [7]]], consigne: 'Refaire seul, sans regarder, l\'afficheur 7 segments et le compteur : équations, puis schéma.' }
-    ] },
-    { date: '2027-01-02', seances: [
-      { moment: 'Matin', examen: 'electromag', min: 150, annale: '2025-26, avec corrigé', avec: [['electromagnetisme', 'fiche']], consigne: 'Sujet récent, en temps réel, puis correction.' },
-      { moment: 'Après-midi', examen: 'metrologie', min: 100, annale: '2020-21, avec corrigé', avec: [['metrologie-circuits-puissance', 'fiche']], consigne: 'En temps réel, puis correction.' },
-      { moment: 'Soir', examen: 'be-logique', min: 75, avec: [['fonctions-logiques', [7]]], consigne: 'Refaire seul le décompteur et la machine à états du code, si possible sous Quartus.' }
-    ] },
-    { date: '2027-01-03', note: 'Veille d\'examens : rien de nouveau, coucher tôt.', seances: [
-      { moment: 'Matin', examen: 'electromag', min: 90, avec: [['electromagnetisme', [11]]], consigne: 'Refaire sans le corrigé les exercices types cochés et les points ratés aux annales.' },
-      { moment: 'Après-midi', examen: 'metrologie', min: 75, avec: [['metrologie-circuits-puissance', [7]]], consigne: 'Refaire les exercices types ratés, puis relire le sujet 2024-25.' },
-      { moment: 'Soir', examen: 'electromag', min: 30, avec: [['electromagnetisme', 'fiche'], ['metrologie-circuits-puissance', 'fiche']], consigne: 'Dernière lecture des deux fiches.' }
+    { date: '2027-01-03', note: 'Veille d\'examens : coucher tôt.', seances: [
+      { moment: 'Matin', examen: 'electromag', min: 150, annale: '2025-26, avec corrigé', avec: [['electromagnetisme', 'fiche']], consigne: 'En temps réel, avec le fascicule fourni à l\'examen, puis correction.' },
+      { moment: 'Après-midi', examen: 'metrologie', min: 120, annale: '2022-23, avec corrigé', avec: [['metrologie-circuits-puissance', 'fiche']], consigne: 'En temps réel, puis correction.' },
+      { moment: 'Fin d\'après-midi', examen: 'electromag', min: 60, avec: [['electromagnetisme', [11]]], consigne: 'Refaire sans le corrigé les exercices cochés samedi et les points ratés à l\'annale.' },
+      { moment: 'Soir', examen: 'metrologie', min: 40, avec: [['metrologie-circuits-puissance', 'fiche'], ['electromagnetisme', 'fiche']], consigne: 'Lire le sujet 2024-25 pour voir le format, puis dernière lecture des deux fiches.' }
     ] },
     { date: '2027-01-04', seances: [
       { moment: 'Midi', examen: 'metrologie', min: 15, avec: [['metrologie-circuits-puissance', 'fiche']], consigne: 'Relecture.' },
       { moment: 'Midi', examen: 'electromag', min: 20, avec: [['electromagnetisme', 'fiche']], consigne: 'Relecture.' },
-      { moment: 'Soir', examen: 'be-logique', min: 60, avec: [['fonctions-logiques', [7]], ['logique-sequentielle', 'fiche']], consigne: 'Refaire de tête un module complet, puis relire la partie débogage.' }
+      { moment: 'Soir', examen: 'be-logique', min: 135, avec: [['fonctions-logiques', 'tout']], consigne: 'Tout le livre, il sert aussi pour l\'examen du 11. Si la fatigue gagne, commencer par le chapitre 7 : c\'est le BE.' }
     ] },
     { date: '2027-01-05', note: 'Soirée de repos.', seances: [
-      { moment: 'Midi', examen: 'be-logique', min: 20, avec: [['logique-combinatoire', 'fiche'], ['logique-sequentielle', 'fiche']], consigne: 'Relecture.' }
+      { moment: 'Midi', examen: 'be-logique', min: 30, avec: [['logique-sequentielle', 'fiche'], ['logique-combinatoire', 'fiche'], ['fonctions-logiques', 'fiche']], consigne: 'Relecture : du graphe d\'états aux équations, puis Karnaugh.' }
     ] },
     { date: '2027-01-06', seances: [
       { moment: 'Midi', examen: 'tp', min: 20, avec: [['tp1-courants-forts-monophase', 'fiche']], consigne: 'Juste après la séance : noter les montages et les réglages, à chaud.' },
